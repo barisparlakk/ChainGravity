@@ -1,94 +1,156 @@
-.panel {
-  margin-top: 1.75rem;
-  max-width: var(--measure);
+.card {
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.15rem 1.25rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
 }
 
 .heading {
-  font-size: var(--text-lg);
-  line-height: 1.25;
-  font-variation-settings: "opsz" 20, "wdth" 98;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.facts {
-  margin: 1rem 0 0;
-  border-top: 1px solid var(--rule);
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border: 1px solid var(--border);
 }
 
-.fact {
-  display: grid;
-  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
-  gap: 0.2rem 1.5rem;
-  padding-block: 0.7rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: var(--text-sm);
+.statusAnchored {
+  background: var(--solana-dim);
+  border-color: var(--solana-border);
+  color: var(--solana);
 }
 
-.fact dt {
-  color: var(--muted);
+.statusPending {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-secondary);
 }
 
-.fact dd {
-  margin: 0;
-  color: var(--ink);
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
-@media (max-width: 639px) {
-  .fact {
-    grid-template-columns: 1fr;
-  }
+.hashBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--bg);
 }
 
-.hash {
+.hashLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hashValue {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--text);
   overflow-wrap: anywhere;
   word-break: break-all;
 }
 
-.wrap {
+.facts {
+  margin: 0.85rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-xs);
+}
+
+.fact dt {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--text);
+  text-align: right;
+  min-width: 0;
+}
+
+.monoVal {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 
-.muted {
-  color: var(--muted);
+.explorerLink {
+  color: var(--accent-bright);
+  text-decoration: none;
+}
+
+.explorerLink:hover {
+  text-decoration: underline;
 }
 
 .note {
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+  margin: 0.85rem 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
 }
 
 .check {
-  margin-top: 1.25rem;
-}
-
-.checkRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
+  margin-top: 0.9rem;
 }
 
 .checkButton {
+  width: 100%;
   min-height: 44px;
-  min-width: 44px;
-  padding: 0.5rem 1.1rem;
-  border: 1px solid var(--solana);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--solana-border);
   border-radius: var(--radius-control);
-  background: var(--solana);
-  color: var(--solana-ink);
+  background: var(--solana-dim);
+  color: var(--solana);
   font: inherit;
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .checkButton:hover:not(:disabled) {
-  opacity: 0.92;
+  background: rgba(20, 241, 149, 0.2);
+  border-color: var(--solana);
 }
 
 .checkButton:focus-visible {
   outline: 2px solid var(--solana);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .checkButton:disabled {
@@ -97,14 +159,14 @@
 }
 
 .checkHelp {
-  flex: 1 1 18rem;
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--text-sm);
+  margin: 0.5rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.45;
 }
 
 .result {
-  margin-top: 1rem;
+  margin-top: 0.85rem;
 }
 
 .result:empty {
@@ -112,46 +174,85 @@
 }
 
 .resultMatch,
-.resultMismatch {
-  padding: 0.25rem 0 0.25rem 1rem;
-  border-left: 3px solid var(--solana);
+.resultMismatch,
+.resultProblemBox {
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
 }
 
-.resultMismatch {
-  border-left-color: var(--warning);
+.resultMatch {
+  background: var(--positive-bg);
+  border-color: var(--positive-border);
 }
 
-.resultTitle {
-  margin: 0;
-  font-weight: 500;
+.resultMismatch,
+.resultProblemBox {
+  background: var(--ghost-bg);
+  border-color: var(--ghost-border);
 }
 
-.resultMismatch .resultTitle {
-  color: var(--warning);
+.resultBadgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.matchBadge {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--solana);
+}
+
+.mismatchBadge {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ghost);
+}
+
+.resultSlot {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
 }
 
 .resultDetail {
-  margin: 0.4rem 0 0;
-  color: var(--muted);
-  font-size: var(--text-sm);
+  margin: 0.45rem 0 0;
+  color: var(--text);
+  font-size: var(--text-xs);
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
+.inlineHash {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  word-break: break-all;
+  color: var(--text-secondary);
+}
+
 .mismatchList {
-  margin: 0.6rem 0 0;
-  font-size: var(--text-sm);
+  margin: 0.55rem 0 0;
+  font-size: var(--text-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .mismatchList dt {
-  color: var(--muted);
+  color: var(--text-secondary);
+  margin-bottom: 0.1rem;
 }
 
 .mismatchList dd {
-  margin: 0 0 0.5rem;
+  margin: 0;
 }
 
 .resultProblem {
   margin: 0;
-  color: var(--warning);
-  font-size: 0.95rem;
+  color: var(--ghost);
+  font-size: var(--text-xs);
+  line-height: 1.45;
 }

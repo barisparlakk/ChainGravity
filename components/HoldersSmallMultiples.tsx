@@ -1,5 +1,11 @@
+import { useId } from "react";
 import type { ChainSide } from "@/lib/types";
-import { formatAxisDate, formatCount, formatSignedPct, plain } from "@/lib/format";
+import {
+  formatAxisDate,
+  formatCount,
+  formatSignedPct,
+  plain,
+} from "@/lib/format";
 import styles from "./HoldersSmallMultiples.module.css";
 
 interface HoldersSmallMultiplesProps {
@@ -11,6 +17,91 @@ interface SeriesPoint {
   time: number;
   iso: string;
   value: number;
+}
+
+interface SplitSeries {
+  segments: SeriesPoint[][];
+  validPoints: SeriesPoint[];
+  hasGaps: boolean;
+}
+
+/**
+ * Splits a holder series into contiguous plotted segments, omitting interior
+ * missing-reading glitches:
+ * - Any run of 0s strictly between > 0 readings.
+ * - Any run of <= 10 readings strictly between >= 100 readings where each point
+ *   drops to <= 5% of the lower surrounding reading (upstream Polygon 8/9 and
+ *   Ethereum 1 missing-reading artifacts).
+ * Leading zeros and series ending at 0 are never touched.
+ */
+function splitSeriesSegments(points: SeriesPoint[]): SplitSeries {
+  const isGap = new Array<boolean>(points.length).fill(false);
+
+  let i = 0;
+  while (i < points.length) {
+    if (points[i].value === 0) {
+      let j = i;
+      while (j < points.length && points[j].value === 0) j++;
+      if (
+        i > 0 &&
+        j < points.length &&
+        points[i - 1].value > 0 &&
+        points[j].value > 0
+      ) {
+        for (let k = i; k < j; k++) isGap[k] = true;
+      }
+      i = j;
+    } else {
+      i++;
+    }
+  }
+
+  i = 0;
+  while (i < points.length) {
+    if (points[i].value <= 10) {
+      let j = i;
+      while (j < points.length && points[j].value <= 10) j++;
+      if (i > 0 && j < points.length) {
+        const minNeighbor = Math.min(points[i - 1].value, points[j].value);
+        if (minNeighbor >= 100) {
+          for (let k = i; k < j; k++) {
+            if (
+              points[k].value === 0 ||
+              points[k].value <= minNeighbor * 0.05
+            ) {
+              isGap[k] = true;
+            }
+          }
+        }
+      }
+      i = j;
+    } else {
+      i++;
+    }
+  }
+
+  const segments: SeriesPoint[][] = [];
+  const validPoints: SeriesPoint[] = [];
+  let current: SeriesPoint[] = [];
+  let hasGaps = false;
+
+  for (let idx = 0; idx < points.length; idx++) {
+    if (isGap[idx]) {
+      hasGaps = true;
+      if (current.length > 0) {
+        segments.push(current);
+        current = [];
+      }
+    } else {
+      current.push(points[idx]);
+      validPoints.push(points[idx]);
+    }
+  }
+  if (current.length > 0) {
+    segments.push(current);
+  }
+
+  return { segments, validPoints, hasGaps };
 }
 
 function parseSeries(chain: ChainSide): SeriesPoint[] {
@@ -25,11 +116,15 @@ function parseSeries(chain: ChainSide): SeriesPoint[] {
     .sort((a, b) => a.time - b.time);
 }
 
-function findD90Point(chain: ChainSide, points: SeriesPoint[]): SeriesPoint | null {
+function findD90Point(
+  chain: ChainSide,
+  points: SeriesPoint[]
+): SeriesPoint | null {
   if (!chain.holders || chain.holders.d90 === null || !chain.holders.latestAt) {
     return null;
   }
-  const targetTime = new Date(chain.holders.latestAt).getTime() - 90 * 86400_000;
+  const targetTime =
+    new Date(chain.holders.latestAt).getTime() - 90 * 86400_000;
   let candidate: SeriesPoint | null = null;
   for (const pt of points) {
     if (pt.time <= targetTime + 3.5 * 86400_000) {
@@ -43,9 +138,13 @@ export function HoldersSmallMultiples({
   solana,
   others,
 }: HoldersSmallMultiplesProps) {
+  const baseId = useId();
+
   const candidates = [
     solana,
-    ...others.filter((c) => c.holders && c.holders.series.length > 0).slice(0, 3),
+    ...others
+      .filter((c) => c.holders && c.holders.series.length > 0)
+      .slice(0, 3),
   ];
 
   const panels = candidates
@@ -90,12 +189,12 @@ export function HoldersSmallMultiples({
   }
   const timeSpan = Math.max(1, globalMaxTime - globalMinTime);
 
-  const svgW = 420;
-  const svgH = 154;
-  const padL = 52;
-  const padR = 14;
-  const padT = 16;
-  const padB = 26;
+  const svgW = 380;
+  const svgH = 148;
+  const padL = 50;
+  const padR = 12;
+  const padT = 18;
+  const padB = 24;
   const plotW = svgW - padL - padR;
   const plotH = svgH - padT - padB;
 
@@ -118,13 +217,18 @@ export function HoldersSmallMultiples({
   return (
     <figure className={styles.figure}>
       <div className={styles.grid}>
-        {panels.map(({ chain, points }) => {
-          const values = points.map((p) => p.value);
+        {panels.map(({ chain, points }, panelIdx) => {
+          const { segments, validPoints, hasGaps } = splitSeriesSegments(points);
+          const values = validPoints.map((p) => p.value);
           const minVal = Math.min(...values);
           const maxVal = Math.max(...values);
           const ySpan = maxVal - minVal;
-          const yMin = Math.max(0, ySpan === 0 ? minVal * 0.8 : minVal - ySpan * 0.12);
-          const yMax = ySpan === 0 ? Math.max(1, maxVal * 1.2) : maxVal + ySpan * 0.12;
+          const yMin = Math.max(
+            0,
+            ySpan === 0 ? minVal * 0.8 : minVal - ySpan * 0.12
+          );
+          const yMax =
+            ySpan === 0 ? Math.max(1, maxVal * 1.2) : maxVal + ySpan * 0.12;
           const yRange = Math.max(1, yMax - yMin);
 
           const toX = (t: number) =>
@@ -132,17 +236,12 @@ export function HoldersSmallMultiples({
           const toY = (v: number) =>
             padT + plotH - ((v - yMin) / yRange) * plotH;
 
-          const pathD = points
-            .map(
-              (pt, idx) =>
-                `${idx === 0 ? "M" : "L"}${toX(pt.time).toFixed(1)},${toY(
-                  pt.value
-                ).toFixed(1)}`
-            )
-            .join(" ");
+          const bottomY = (padT + plotH).toFixed(1);
 
-          const d90Pt = findD90Point(chain, points);
-          const latest = chain.holders?.latest ?? points[points.length - 1].value;
+          const d90Pt = findD90Point(chain, validPoints);
+          const lastValidPt = validPoints[validPoints.length - 1];
+          const latest =
+            chain.holders?.latest ?? points[points.length - 1].value;
           const growth90d =
             chain.holders &&
             chain.holders.latest !== null &&
@@ -151,47 +250,74 @@ export function HoldersSmallMultiples({
               ? chain.holders.latest / chain.holders.d90 - 1
               : null;
 
-          const strokeColor = chain.isSolana ? "var(--solana)" : "var(--other)";
+          const strokeHex = chain.isSolana ? "#14f195" : "#60a5fa";
+          const gradId = `${baseId}-h-${panelIdx}`;
 
           return (
-            <div key={chain.network} className={styles.panel}>
+            <div
+              key={chain.network}
+              className={`${styles.card} ${
+                chain.isSolana ? styles.cardSolana : ""
+              }`}
+            >
               <div className={styles.panelHead}>
-                <span
-                  className={
-                    chain.isSolana ? styles.chainNameSolana : styles.chainName
-                  }
-                >
-                  {chain.networkName}
-                </span>
-                <span className={`${styles.panelStats} tabular`}>
-                  <strong>{formatCount(latest)}</strong>
+                <div className={styles.chainTitle}>
+                  <span
+                    className={styles.chainDot}
+                    style={{ background: strokeHex }}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={
+                      chain.isSolana ? styles.chainNameSolana : styles.chainName
+                    }
+                  >
+                    {chain.networkName}
+                  </span>
+                </div>
+                <div className={`${styles.panelStats} tabular`}>
+                  <strong className={styles.latestCount}>
+                    {formatCount(latest)}
+                  </strong>
                   {growth90d !== null && (
                     <span
-                      className={
-                        growth90d <= -0.1
-                          ? styles.dropText
-                          : styles.changeText
-                      }
+                      className={`${styles.changeBadge} ${
+                        growth90d > 0.0005
+                          ? styles.badgePos
+                          : growth90d < -0.0005
+                          ? styles.badgeNeg
+                          : styles.badgeFlat
+                      }`}
                     >
                       {formatSignedPct(growth90d)} 90d
                     </span>
                   )}
-                </span>
+                </div>
               </div>
 
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
                 role="img"
-                aria-label={`${chain.networkName} holders over time: latest ${formatCount(
-                  latest
-                )}${
+                aria-label={`${
+                  chain.networkName
+                } holders over time: latest ${formatCount(latest)}${
                   growth90d !== null
                     ? `, 90-day change ${formatSignedPct(growth90d)}`
                     : ""
                 }`}
                 className={styles.svg}
               >
-                {/* Y-axis horizontal hairlines & labels */}
+                <defs>
+                  <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={strokeHex} stopOpacity="0.22" />
+                    <stop
+                      offset="100%"
+                      stopColor={strokeHex}
+                      stopOpacity="0.01"
+                    />
+                  </linearGradient>
+                </defs>
+
                 {[yMax, (yMax + yMin) / 2, yMin].map((val, idx) => {
                   const y = toY(val);
                   return (
@@ -201,12 +327,12 @@ export function HoldersSmallMultiples({
                         y1={y}
                         x2={padL + plotW}
                         y2={y}
-                        stroke="var(--rule)"
+                        stroke="#252c3e"
                         strokeWidth="1"
                       />
                       <text
                         x={padL - 8}
-                        y={y + 4}
+                        y={y + 3.5}
                         textAnchor="end"
                         className={styles.axisText}
                       >
@@ -216,10 +342,9 @@ export function HoldersSmallMultiples({
                   );
                 })}
 
-                {/* Shared X-axis start and end dates */}
                 <text
                   x={padL}
-                  y={svgH - 6}
+                  y={svgH - 5}
                   textAnchor="start"
                   className={styles.axisText}
                 >
@@ -227,14 +352,13 @@ export function HoldersSmallMultiples({
                 </text>
                 <text
                   x={padL + plotW}
-                  y={svgH - 6}
+                  y={svgH - 5}
                   textAnchor="end"
                   className={styles.axisText}
                 >
                   {formatAxisDate(globalMaxIso)}
                 </text>
 
-                {/* d90 reference mark */}
                 {d90Pt && (
                   <g>
                     <line
@@ -242,16 +366,16 @@ export function HoldersSmallMultiples({
                       y1={padT}
                       x2={toX(d90Pt.time)}
                       y2={padT + plotH}
-                      stroke="var(--muted)"
+                      stroke="#768096"
                       strokeWidth="1"
                       strokeDasharray="3 3"
                     />
                     <text
                       x={Math.min(
-                        padL + plotW - 32,
+                        padL + plotW - 28,
                         Math.max(padL + 22, toX(d90Pt.time))
                       )}
-                      y={padT - 4}
+                      y={padT - 5}
                       textAnchor="middle"
                       className={styles.d90Label}
                     >
@@ -260,44 +384,80 @@ export function HoldersSmallMultiples({
                   </g>
                 )}
 
-                {/* Series path */}
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke={strokeColor}
-                  strokeWidth="2.2"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                />
+                {segments.map((seg, segIdx) => {
+                  if (seg.length === 1) {
+                    const pt = seg[0];
+                    return (
+                      <circle
+                        key={segIdx}
+                        cx={toX(pt.time)}
+                        cy={toY(pt.value)}
+                        r="2.2"
+                        fill={strokeHex}
+                      />
+                    );
+                  }
+                  const lineD = seg
+                    .map(
+                      (pt, idx) =>
+                        `${idx === 0 ? "M" : "L"}${toX(pt.time).toFixed(
+                          1
+                        )},${toY(pt.value).toFixed(1)}`
+                    )
+                    .join(" ");
+                  const areaD = `${lineD} L${toX(
+                    seg[seg.length - 1].time
+                  ).toFixed(1)},${bottomY} L${toX(seg[0].time).toFixed(
+                    1
+                  )},${bottomY} Z`;
+                  return (
+                    <g key={segIdx}>
+                      <path d={areaD} fill={`url(#${gradId})`} />
+                      <path
+                        d={lineD}
+                        fill="none"
+                        stroke={strokeHex}
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                        strokeLinecap="round"
+                      />
+                    </g>
+                  );
+                })}
 
-                {/* d90 hollow dot */}
                 {d90Pt && (
                   <circle
                     cx={toX(d90Pt.time)}
                     cy={toY(d90Pt.value)}
-                    r="4"
-                    fill="var(--paper)"
-                    stroke={strokeColor}
-                    strokeWidth="2"
+                    r="3.5"
+                    fill="#181c26"
+                    stroke={strokeHex}
+                    strokeWidth="1.8"
                   />
                 )}
 
-                {/* Latest dot */}
                 <circle
-                  cx={toX(points[points.length - 1].time)}
-                  cy={toY(points[points.length - 1].value)}
+                  cx={toX(lastValidPt.time)}
+                  cy={toY(lastValidPt.value)}
                   r="3.5"
-                  fill={strokeColor}
+                  fill={strokeHex}
+                  stroke="#181c26"
+                  strokeWidth="1.2"
                 />
               </svg>
+              {hasGaps && (
+                <p className={styles.gapHint}>
+                  Gaps: the source returned near-zero readings that look like errors, so they are not drawn.
+                </p>
+              )}
             </div>
           );
         })}
       </div>
 
       <figcaption className={styles.caption}>
-        90-day holder change: {captionParts.join("; ")}. Each panel uses its own
-        vertical scale of absolute holders on a shared time axis.
+        90-day holder change: {captionParts.join("; ")}. Each chart uses its own
+        vertical scale on a shared time axis.
       </figcaption>
     </figure>
   );

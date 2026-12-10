@@ -8,60 +8,77 @@ interface AnchorPanelProps {
 }
 
 function shortSignature(sig: string): string {
-  return sig.length > 20 ? `${sig.slice(0, 10)}…${sig.slice(-10)}` : sig;
+  return sig.length > 20 ? `${sig.slice(0, 8)}…${sig.slice(-8)}` : sig;
 }
 
 export async function AnchorPanel({ coinId }: AnchorPanelProps) {
-  const [report, anchors] = await Promise.all([getRawReport(coinId), getAnchors()]);
+  const [report, anchors] = await Promise.all([
+    getRawReport(coinId),
+    getAnchors(),
+  ]);
   if (!report) return null;
 
   const entry = anchors?.entries[coinId];
   const recorded = Boolean(entry && entry.reportHash === report.reportHash);
 
   return (
-    <div className={styles.panel} aria-labelledby="fingerprint-heading">
-      <h3 id="fingerprint-heading" className={styles.heading}>
-        {recorded
-          ? "Fingerprint recorded on Solana devnet"
-          : "This report's fingerprint has not been recorded on chain yet."}
-      </h3>
+    <section
+      className={styles.card}
+      aria-labelledby="fingerprint-heading"
+    >
+      <div className={styles.header}>
+        <h2 id="fingerprint-heading" className={styles.heading}>
+          Devnet fingerprint
+        </h2>
+        <span
+          className={`${styles.statusPill} ${
+            recorded ? styles.statusAnchored : styles.statusPending
+          }`}
+        >
+          <span className={styles.statusDot} aria-hidden="true" />
+          {recorded ? "Devnet anchored" : "Not anchored"}
+        </span>
+      </div>
 
-      <dl className={styles.facts}>
-        <div className={styles.fact}>
-          <dt>Report fingerprint (sha256)</dt>
-          <dd className={`${styles.hash} tabular`}>{report.reportHash}</dd>
-        </div>
-        {recorded && entry && (
-          <>
-            <div className={styles.fact}>
-              <dt>Transaction</dt>
-              <dd className={styles.wrap}>
-                <a
-                  href={explorerTxUrl(entry.signature)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open transaction ${entry.signature} on Solana Explorer, devnet`}
-                >
-                  {shortSignature(entry.signature)}
-                </a>{" "}
-                <span className={styles.muted}>on Solana Explorer, devnet</span>
-              </dd>
-            </div>
-            <div className={styles.fact}>
-              <dt>Slot</dt>
-              <dd className="tabular">{entry.slot.toLocaleString("en-US")}</dd>
-            </div>
-          </>
-        )}
-      </dl>
+      <div className={styles.hashBox}>
+        <span className={styles.hashLabel}>Report SHA-256</span>
+        <code className={`${styles.hashValue} tabular`}>
+          {report.reportHash}
+        </code>
+      </div>
+
+      {recorded && entry && (
+        <dl className={styles.facts}>
+          <div className={styles.fact}>
+            <dt>Devnet tx</dt>
+            <dd className={styles.monoVal}>
+              <a
+                href={explorerTxUrl(entry.signature)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.explorerLink}
+                aria-label={`Open transaction ${entry.signature} on Solana Explorer, devnet`}
+                title={entry.signature}
+              >
+                {shortSignature(entry.signature)}
+              </a>
+            </dd>
+          </div>
+          <div className={styles.fact}>
+            <dt>Solana slot</dt>
+            <dd className={`${styles.monoVal} tabular`}>
+              {entry.slot.toLocaleString("en-US")}
+            </dd>
+          </div>
+        </dl>
+      )}
 
       {recorded && entry ? (
         <>
           <p className={styles.note}>
-            A fingerprint is a short code computed from every number in this report. Change
-            one digit and the code changes. We wrote it to Solana&apos;s public test network
-            (devnet) at snapshot time, so the report can be checked later. It shows the
-            report has not been edited since. It does not show the data is right.
+            Computed from every number in this report and written to Solana
+            devnet at snapshot time. Verifies the report was not edited after
+            capture; does not verify upstream data accuracy.
           </p>
           <AnchorCheck
             report={report}
@@ -71,10 +88,11 @@ export async function AnchorPanel({ coinId }: AnchorPanelProps) {
         </>
       ) : (
         <p className={styles.note}>
-          Until it is, the code above is only a label we computed ourselves, and there is
-          nothing on chain to compare it with.
+          This report&apos;s fingerprint has not been recorded on chain yet.
+          Until it is, the hash above is a local digest with no on-chain record
+          to compare against.
         </p>
       )}
-    </div>
+    </section>
   );
 }

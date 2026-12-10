@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ChainSide } from "@/lib/types";
 import { formatAxisDate, formatShare, plain } from "@/lib/format";
 import styles from "./VolumeShareChart.module.css";
@@ -19,12 +20,19 @@ function dayKey(iso: string): string {
   return iso.slice(0, 10);
 }
 
+function formatPointsDelta(delta: number): string {
+  const pts = delta * 100;
+  const sign = pts > 0 ? "+" : "";
+  return `${sign}${pts.toFixed(1)} pp`;
+}
+
 export function VolumeShareChart({
   solana,
   others,
   solVolumeShare30d,
   solVolumeSharePrev30d,
 }: VolumeShareChartProps) {
+  const gradId = useId();
   const chainsWithVolume = [solana, ...others].filter(
     (c) => c.dailyVolume && c.dailyVolume.length > 0
   );
@@ -78,20 +86,34 @@ export function VolumeShareChart({
     );
   }
 
-  const svgW = 860;
-  const svgH = 220;
-  const padL = 48;
+  const maxShare = Math.max(...points.map((p) => p.share));
+  let yMax = 1;
+  let yTicks: number[] = [0, 0.25, 0.5, 0.75, 1];
+  if (maxShare <= 0.08) {
+    yMax = 0.1;
+    yTicks = [0, 0.025, 0.05, 0.075, 0.1];
+  } else if (maxShare <= 0.22) {
+    yMax = 0.25;
+    yTicks = [0, 0.05, 0.1, 0.15, 0.2, 0.25];
+  } else if (maxShare <= 0.45) {
+    yMax = 0.5;
+    yTicks = [0, 0.1, 0.2, 0.3, 0.4, 0.5];
+  }
+
+  const svgW = 760;
+  const svgH = 224;
+  const padL = 46;
   const padR = 16;
-  const padT = 16;
+  const padT = 18;
   const padB = 30;
   const plotW = svgW - padL - padR;
   const plotH = svgH - padT - padB;
 
   const toX = (idx: number) =>
     padL + (idx / Math.max(1, points.length - 1)) * plotW;
-  const toY = (share: number) => padT + plotH - share * plotH;
+  const toY = (share: number) => padT + plotH - (share / yMax) * plotH;
 
-  const pathD = points
+  const linePath = points
     .map(
       (pt, idx) =>
         `${idx === 0 ? "M" : "L"}${toX(idx).toFixed(1)},${toY(pt.share).toFixed(
@@ -100,6 +122,11 @@ export function VolumeShareChart({
     )
     .join(" ");
 
+  const baselineY = toY(0).toFixed(1);
+  const areaPath = `${linePath} L${toX(points.length - 1).toFixed(
+    1
+  )},${baselineY} L${toX(0).toFixed(1)},${baselineY} Z`;
+
   const first = points[0];
   const mid = points[Math.floor(points.length / 2)];
   const last = points[points.length - 1];
@@ -107,100 +134,170 @@ export function VolumeShareChart({
   const avgShare =
     points.reduce((sum, pt) => sum + pt.share, 0) / points.length;
 
+  const delta30d =
+    solVolumeShare30d !== null && solVolumeSharePrev30d !== null
+      ? solVolumeShare30d - solVolumeSharePrev30d
+      : null;
+
+  const showGhostCutoff = yMax <= 0.5;
+  const cutoffY = toY(0.02);
+
   return (
     <figure className={styles.figure}>
       <div className={styles.summaryRow}>
         {solVolumeShare30d !== null && (
-          <span className={`${styles.stat} tabular`}>
-            Last 30d share: <strong>{formatShare(solVolumeShare30d)}</strong>
-          </span>
+          <div className={styles.statPill}>
+            <span className={styles.statLabel}>Last 30d</span>
+            <strong className={`${styles.statValue} tabular`}>
+              {formatShare(solVolumeShare30d)}
+            </strong>
+          </div>
         )}
         {solVolumeSharePrev30d !== null && (
-          <span className={`${styles.stat} tabular`}>
-            Prior 30d: <strong>{formatShare(solVolumeSharePrev30d)}</strong>
-          </span>
+          <div className={styles.statPill}>
+            <span className={styles.statLabel}>Prior 30d</span>
+            <strong className={`${styles.statValue} tabular`}>
+              {formatShare(solVolumeSharePrev30d)}
+            </strong>
+          </div>
         )}
-        <span className={`${styles.stat} tabular`}>
-          {points.length}-day average: <strong>{formatShare(avgShare)}</strong>
-        </span>
+        {delta30d !== null && (
+          <div
+            className={`${styles.deltaPill} ${
+              delta30d > 0.0005
+                ? styles.deltaPositive
+                : delta30d < -0.0005
+                ? styles.deltaNegative
+                : styles.deltaFlat
+            } tabular`}
+          >
+            {formatPointsDelta(delta30d)} vs prior 30d
+          </div>
+        )}
+        <div className={styles.statPill}>
+          <span className={styles.statLabel}>{points.length}d avg</span>
+          <strong className={`${styles.statValue} tabular`}>
+            {formatShare(avgShare)}
+          </strong>
+        </div>
       </div>
 
-      <svg
-        viewBox={`0 0 ${svgW} ${svgH}`}
-        role="img"
-        aria-label={`Daily Solana share of top-pool volume from ${formatAxisDate(
-          first.iso
-        )} to ${formatAxisDate(last.iso)}, averaging ${formatShare(
-          avgShare
-        )} and ending at ${formatShare(last.share)}.`}
-        className={styles.svg}
-      >
-        {[0, 0.25, 0.5, 0.75, 1].map((tick) => {
-          const y = toY(tick);
-          return (
-            <g key={tick}>
+      <div className={styles.chartFrame}>
+        <svg
+          viewBox={`0 0 ${svgW} ${svgH}`}
+          role="img"
+          aria-label={`Daily Solana share of top-pool volume from ${formatAxisDate(
+            first.iso
+          )} to ${formatAxisDate(last.iso)}, averaging ${formatShare(
+            avgShare
+          )} and ending at ${formatShare(last.share)}.`}
+          className={styles.svg}
+        >
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#14f195" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="#14f195" stopOpacity="0.01" />
+            </linearGradient>
+          </defs>
+
+          {yTicks.map((tick) => {
+            const y = toY(tick);
+            const pct = tick * 100;
+            const label = Number.isInteger(pct)
+              ? `${pct}%`
+              : `${pct.toFixed(1)}%`;
+            return (
+              <g key={tick}>
+                <line
+                  x1={padL}
+                  y1={y}
+                  x2={padL + plotW}
+                  y2={y}
+                  stroke="#1f2433"
+                  strokeWidth="1"
+                />
+                <text
+                  x={padL - 8}
+                  y={y + 4}
+                  textAnchor="end"
+                  className={styles.axisText}
+                >
+                  {label}
+                </text>
+              </g>
+            );
+          })}
+
+          {showGhostCutoff && (
+            <g>
               <line
                 x1={padL}
-                y1={y}
+                y1={cutoffY}
                 x2={padL + plotW}
-                y2={y}
-                stroke="var(--rule)"
-                strokeWidth="1"
+                y2={cutoffY}
+                stroke="#768096"
+                strokeWidth="1.25"
+                strokeDasharray="4 4"
+                opacity="0.85"
               />
               <text
-                x={padL - 8}
-                y={y + 4}
+                x={padL + plotW - 4}
+                y={Math.max(padT + 10, cutoffY - 5)}
                 textAnchor="end"
-                className={styles.axisText}
+                className={styles.cutoffText}
               >
-                {Math.round(tick * 100)}%
+                2%
               </text>
             </g>
-          );
-        })}
+          )}
 
-        {/* X-axis dates */}
-        <text
-          x={padL}
-          y={svgH - 8}
-          textAnchor="start"
-          className={styles.axisText}
-        >
-          {formatAxisDate(first.iso)}
-        </text>
-        <text
-          x={padL + plotW / 2}
-          y={svgH - 8}
-          textAnchor="middle"
-          className={styles.axisText}
-        >
-          {formatAxisDate(mid.iso)}
-        </text>
-        <text
-          x={padL + plotW}
-          y={svgH - 8}
-          textAnchor="end"
-          className={styles.axisText}
-        >
-          {formatAxisDate(last.iso)}
-        </text>
+          {/* X-axis dates */}
+          <text
+            x={padL}
+            y={svgH - 8}
+            textAnchor="start"
+            className={styles.axisText}
+          >
+            {formatAxisDate(first.iso)}
+          </text>
+          <text
+            x={padL + plotW / 2}
+            y={svgH - 8}
+            textAnchor="middle"
+            className={styles.axisText}
+          >
+            {formatAxisDate(mid.iso)}
+          </text>
+          <text
+            x={padL + plotW}
+            y={svgH - 8}
+            textAnchor="end"
+            className={styles.axisText}
+          >
+            {formatAxisDate(last.iso)}
+          </text>
 
-        <path
-          d={pathD}
-          fill="none"
-          stroke="var(--solana)"
-          strokeWidth="2.2"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
+          <path d={areaPath} fill={`url(#${gradId})`} />
 
-        <circle
-          cx={toX(points.length - 1)}
-          cy={toY(last.share)}
-          r="4"
-          fill="var(--solana)"
-        />
-      </svg>
+          <path
+            d={linePath}
+            fill="none"
+            stroke="#14f195"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+
+          <circle
+            cx={toX(points.length - 1)}
+            cy={toY(last.share)}
+            r="4"
+            fill="#14f195"
+            stroke="#12151c"
+            strokeWidth="1.5"
+          />
+        </svg>
+      </div>
 
       <figcaption className={styles.caption}>
         Daily Solana share of summed top-pool trading volume across{" "}

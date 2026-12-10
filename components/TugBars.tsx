@@ -22,6 +22,7 @@ interface BarSpec {
   subtitle?: string;
   total: number;
   chainCount: number;
+  solRawValue: number | null;
   segments: BarSegment[];
   formatValue: (n: number) => string;
   missingReasons: string[];
@@ -48,7 +49,10 @@ function buildBar(
   const solVal = solana ? extract(solana) : null;
   const otherWithVal = nonSolana
     .map((c) => ({ chain: c, value: extract(c) }))
-    .filter((entry): entry is { chain: ChainSide; value: number } => entry.value !== null && entry.value > 0)
+    .filter(
+      (entry): entry is { chain: ChainSide; value: number } =>
+        entry.value !== null && entry.value > 0
+    )
     .sort((a, b) => b.value - a.value);
 
   const missingReasons: string[] = [];
@@ -97,7 +101,7 @@ function buildBar(
       if (remValue > 0) {
         segments.push({
           key: "other-chains",
-          label: `Other chains (${remainder.length})`,
+          label: `Other (${remainder.length})`,
           value: remValue,
           share: remValue / total,
           isSolana: false,
@@ -113,6 +117,7 @@ function buildBar(
     subtitle,
     total,
     chainCount,
+    solRawValue: solVal,
     segments,
     formatValue,
     missingReasons,
@@ -143,7 +148,7 @@ export function TugBars({ solana, others }: TugBarsProps) {
       allChains,
       (c) => c.holders?.latest ?? null,
       formatCount,
-      "Counted per chain; the same wallet holding on two chains is counted once per chain."
+      "Counted per chain; the same wallet on two chains counts once per chain."
     ),
   ];
 
@@ -165,7 +170,7 @@ export function TugBars({ solana, others }: TugBarsProps) {
         return (
           <figure key={bar.id} className={styles.figure}>
             <div className={styles.barHeader}>
-              <div>
+              <div className={styles.barHeadingGroup}>
                 <h3 className={styles.barTitle}>{bar.title}</h3>
                 {bar.subtitle && (
                   <p className={styles.barSubtitle}>{bar.subtitle}</p>
@@ -173,8 +178,8 @@ export function TugBars({ solana, others }: TugBarsProps) {
               </div>
               {bar.total > 0 && (
                 <p className={`${styles.barTotal} tabular`}>
-                  Total across {bar.chainCount} chain
-                  {bar.chainCount === 1 ? "" : "s"}:{" "}
+                  Total ({bar.chainCount}{" "}
+                  {bar.chainCount === 1 ? "chain" : "chains"}):{" "}
                   <strong>{bar.formatValue(bar.total)}</strong>
                 </p>
               )}
@@ -188,8 +193,8 @@ export function TugBars({ solana, others }: TugBarsProps) {
                   aria-label={summary}
                 >
                   {bar.segments.map((seg) => {
-                    const widthPct = Math.max(seg.share * 100, 0.4);
-                    const showInside = seg.share >= 0.19;
+                    const widthPct = Math.max(seg.share * 100, 0.5);
+                    const showInside = seg.share >= 0.18;
                     return (
                       <div
                         key={seg.key}
@@ -211,7 +216,12 @@ export function TugBars({ solana, others }: TugBarsProps) {
 
                 <figcaption className={styles.legend}>
                   {bar.segments.map((seg) => (
-                    <span key={seg.key} className={styles.legendItem}>
+                    <span
+                      key={seg.key}
+                      className={`${styles.legendChip} ${
+                        seg.isSolana ? styles.legendChipSolana : ""
+                      }`}
+                    >
                       <span
                         className={`${styles.swatch} ${seg.toneClass}`}
                         aria-hidden="true"
@@ -221,21 +231,19 @@ export function TugBars({ solana, others }: TugBarsProps) {
                         {formatShare(seg.share)}
                       </span>
                       <span className={`${styles.legendAbs} tabular`}>
-                        ({bar.formatValue(seg.value)})
+                        {bar.formatValue(seg.value)}
                       </span>
                     </span>
                   ))}
                   {bar.segments[0]?.key !== "solana" && (
-                    <span className={styles.legendItem}>
+                    <span className={styles.legendChip}>
                       <span
                         className={`${styles.swatch} ${styles.toneSolanaEmpty}`}
                         aria-hidden="true"
                       />
                       <span className={styles.legendName}>Solana</span>
                       <span className={`${styles.legendPct} tabular`}>
-                        {solana.liquidityUsd === null && bar.id === "liquidity"
-                          ? "Unavailable"
-                          : "0%"}
+                        {bar.solRawValue === null ? "Unavailable" : "0%"}
                       </span>
                     </span>
                   )}
@@ -246,7 +254,9 @@ export function TugBars({ solana, others }: TugBarsProps) {
                 No {bar.title.toLowerCase()} figures were available in this
                 snapshot.
                 {bar.missingReasons.length > 0
-                  ? ` Reported gaps: ${bar.missingReasons.slice(0, 3).join("; ")}.`
+                  ? ` Reported gaps: ${bar.missingReasons
+                      .slice(0, 3)
+                      .join("; ")}.`
                   : ""}
               </p>
             )}

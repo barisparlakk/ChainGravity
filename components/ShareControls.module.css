@@ -2,42 +2,43 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
-  margin-top: 1.5rem;
+  gap: 0.5rem;
 }
 
-.copyButton,
-.shareLink {
+.actionBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   min-height: 44px;
-  padding: 0.5rem 1rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--text);
   font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.copyButton {
-  border: 1px solid var(--solana);
-  background: var(--solana);
-  color: var(--solana-ink);
-}
-
-.copyButton:hover {
-  opacity: 0.92;
-}
-
-.shareLink {
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink);
-}
-
-.shareLink:hover {
-  border-color: var(--ink);
-  background: var(--paper-subtle);
+.actionBtn:hover {
+  background: var(--surface-3);
+  border-color: var(--text-muted);
   text-decoration: none;
+}
+
+.copiedBtn,
+.copiedBtn:hover {
+  background: var(--solana-dim);
+  border-color: var(--solana-border);
+  color: var(--solana);
+}
+
+.icon {
+  flex-shrink: 0;
+  opacity: 0.9;
 }
