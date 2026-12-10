@@ -1,22 +1,93 @@
 .page {
-  padding-top: clamp(1.75rem, 4vw, 3rem);
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
   padding-bottom: 4rem;
 }
 
-.inner {
-  padding-left: var(--headline-indent);
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
 }
 
-.headline {
-  max-width: 22ch;
+.breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: none;
 }
 
-.lead {
-  margin-top: 1rem;
-  color: var(--muted);
-  max-width: 62ch;
+.breadcrumbLink:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.breadcrumbSep {
+  color: var(--text-muted);
+}
+
+.breadcrumbCurrent {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.headerMain {
+  min-width: 0;
+  flex: 1 1 28rem;
+}
+
+.pageTitle {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 0.55rem;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  max-width: 75ch;
+  line-height: 1.55;
+}
+
+.snapshotChip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: var(--text-xs);
+  color: var(--text);
+  max-width: 100%;
+}
+
+.chipLabel {
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .body {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 719px) {
+  .pageTitle {
+    font-size: 1.375rem;
+  }
 }

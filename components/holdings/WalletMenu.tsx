@@ -99,17 +99,65 @@ export function WalletMenu({ onAddress }: WalletMenuProps) {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        {target ? "Waiting for wallet" : "Connect wallet"}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+          className={styles.buttonIcon}
+        >
+          <rect
+            x="1.75"
+            y="3.25"
+            width="12.5"
+            height="9.5"
+            rx="2"
+            stroke="currentColor"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M10.25 8h4"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          <circle cx="10.75" cy="8" r="0.9" fill="currentColor" />
+        </svg>
+        <span>{target ? "Waiting for wallet…" : "Connect wallet"}</span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+          className={open ? styles.chevronOpen : styles.chevron}
+        >
+          <path
+            d="M3.5 5.25 7 8.75l3.5-3.5"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </button>
 
       {open && (
         <div id={panelId} className={styles.walletPanel}>
           {installed.length > 0 ? (
             <>
-              <p className={styles.walletNote}>
-                Only your public address is read. Nothing is signed and nothing
-                is sent.
-              </p>
+              <div className={styles.walletPanelHeader}>
+                <span className={styles.walletPanelTitle}>
+                  Detected Solana wallets
+                </span>
+                <p className={styles.walletNote}>
+                  Reads your public address only, then disconnects. Nothing is
+                  signed or sent.
+                </p>
+              </div>
               <ul className={styles.walletList}>
                 {installed.map((w) => (
                   <li key={w.adapter.name}>
@@ -121,7 +169,10 @@ export function WalletMenu({ onAddress }: WalletMenuProps) {
                       {/* Wallet icons are data URIs supplied by the wallet itself. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={w.adapter.icon} alt="" width={24} height={24} />
-                      <span>{w.adapter.name}</span>
+                      <span className={styles.walletOptionName}>
+                        {w.adapter.name}
+                      </span>
+                      <span className={styles.walletOptionHint}>Read-only</span>
                     </button>
                   </li>
                 ))}
@@ -130,8 +181,8 @@ export function WalletMenu({ onAddress }: WalletMenuProps) {
           ) : (
             <p className={styles.walletNote}>
               {mounted
-                ? "No Solana wallet found in this browser. Paste an address instead."
-                : "Looking for wallets in this browser."}
+                ? "No Solana wallet found in this browser. Paste a public address above instead."
+                : "Looking for wallets in this browser…"}
             </p>
           )}
         </div>
