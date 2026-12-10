@@ -1,5 +1,7 @@
 # ChainGravity
 
+**Live:** https://chaingravity.vercel.app
+
 When a token expands to Solana from another chain, does anything actually move over: the liquidity, the trading, the holders? Or is the Solana mint a **ghost bridge**, a token that exists on Solana but barely lives there?
 
 ChainGravity measures that for 146 multi-chain tokens. It sets each token's Solana side against every other chain it trades on, checks the Solana mint on chain, and publishes one report per token with its sources, timestamps and a fingerprint recorded on Solana devnet.
