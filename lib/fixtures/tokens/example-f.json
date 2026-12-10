@@ -1,0 +1,123 @@
+{
+  "id": "example-f",
+  "symbol": "EXF",
+  "name": "Example Token F",
+  "image": null,
+  "marketCapUsd": 165000000,
+  "marketCapRank": 188,
+  "priceUsd": null,
+  "categories": [
+    "Real World Assets (RWA)",
+    "Tokenized Treasury"
+  ],
+  "group": "tokenized-asset",
+  "primaryPlatform": "ethereum",
+  "origin": {
+    "platform": null,
+    "evidence": "unknown",
+    "detail": "No Wormhole WrappedMeta account and insufficient pool history to determine origin",
+    "earliestPoolByNetwork": {
+      "eth": "2024-02-10T00:00:00.000Z",
+      "solana": null
+    },
+    "disputed": false
+  },
+  "solana": {
+    "network": "solana",
+    "networkName": "Solana",
+    "assetPlatform": "solana",
+    "address": "ExF6666666666666666666666666666666666666666",
+    "isSolana": true,
+    "liquidityUsd": null,
+    "volume24hUsd": null,
+    "topPool": null,
+    "holders": null,
+    "dailyVolume": null,
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/ExF6666666666666666666666666666666666666666",
+    "gaps": [
+      "GeckoTerminal returned no liquidity or volume for this Solana mint",
+      "holders_chart returned no points",
+      "ohlcv/day unavailable without an indexed pool"
+    ],
+    "sources": [
+      {
+        "provider": "geckoterminal",
+        "path": "GET /onchain/networks/solana/tokens/ExF666...6666?include=top_pools",
+        "fetchedAt": "2026-12-10T08:00:00.000Z"
+      }
+    ]
+  },
+  "others": [
+    {
+      "network": "eth",
+      "networkName": "Ethereum",
+      "assetPlatform": "ethereum",
+      "address": "0x111166666666666666666666666666666666ffff",
+      "isSolana": false,
+      "liquidityUsd": 840000,
+      "volume24hUsd": 62000,
+      "topPool": {
+        "address": "0xpoolEthF",
+        "name": "EXF / USDC",
+        "dexId": "curve"
+      },
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x111166666666666666666666666666666666ffff",
+      "gaps": [
+        "holders_chart returned HTTP 404 for this contract",
+        "ohlcv/day returned empty candle array"
+      ],
+      "sources": [
+        {
+          "provider": "geckoterminal",
+          "path": "GET /onchain/networks/eth/tokens/0x1111...ffff?include=top_pools",
+          "fetchedAt": "2026-12-10T08:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "mint": {
+    "mint": "ExF6666666666666666666666666666666666666666",
+    "program": "token-2022",
+    "supplyRaw": "1200000000000",
+    "decimals": 6,
+    "supply": 1200000,
+    "mintAuthority": "AuthF66666666666666666666666666666666666666",
+    "freezeAuthority": "AuthF66666666666666666666666666666666666666",
+    "bridge": {
+      "kind": "authority",
+      "authority": "AuthF66666666666666666666666666666666666666",
+      "authorityOwnerProgram": null,
+      "authorityOwnerLabel": null
+    },
+    "supplyValueUsd": null,
+    "slot": 342819441,
+    "checkedAt": "2026-12-10T07:58:12.000Z",
+    "error": null
+  },
+  "metrics": {
+    "solLiquidityShare": null,
+    "solVolumeShare24h": null,
+    "solHolderShare": null,
+    "solHolderShare90dAgo": null,
+    "solHolderGrowth90d": null,
+    "topOtherHolderGrowth90d": null,
+    "solVolumeShare30d": null,
+    "solVolumeSharePrev30d": null,
+    "solSupplyValueUsd": null,
+    "bridgedValueUsd": null,
+    "idleMultiple": null,
+    "chainsCompared": 1,
+    "holderShareChains": []
+  },
+  "regime": "insufficient-data",
+  "regimeReasons": [
+    "Solana DEX liquidity could not be measured because GeckoTerminal returned no reserve data for this mint."
+  ],
+  "flags": [
+    "no-solana-pools"
+  ],
+  "generatedAt": "2026-12-10T08:00:00.000Z",
+  "reportHash": "3e9d7677a74fe0dde352fc13f596b25132269914578fb86c71e89fa99f85d0dd"
+}

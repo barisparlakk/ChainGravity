@@ -1,0 +1,243 @@
+.page {
+  padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.breadcrumb {
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.hero {
+  padding-left: var(--headline-indent);
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lead {
+  margin-top: 1rem;
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+.section {
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hero + .section {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 2.5rem;
+}
+
+.section h2 {
+  margin-bottom: 0.9rem;
+}
+
+.bodyCopy {
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.bodyCopy code,
+.orderedList code {
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.statement {
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--solana);
+  background: var(--paper-subtle);
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  max-width: var(--measure);
+}
+
+.defGrid {
+  margin: 1.25rem 0 0;
+  border-top: 1px solid var(--rule);
+  max-width: 780px;
+}
+
+.defRow {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  gap: 0.35rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 639px) {
+  .defRow {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+.defRow dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.defRow dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.defList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: var(--measure);
+}
+
+.defItem dt {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.defItem dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.975rem;
+}
+
+.defItem dd strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.orderedList,
+.bulletList {
+  margin: 0.85rem 0 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+.orderedList strong,
+.bulletList strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.subHeading {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.0625rem;
+}
+
+.endpointList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.endpointItem {
+  display: grid;
+  grid-template-columns: minmax(220px, 420px) minmax(0, 1fr);
+  gap: 0.35rem 1.5rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 719px) {
+  .endpointItem {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+.endpointName {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.endpointPurpose {
+  color: var(--muted);
+}
+
+.excludedTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.excludedTable thead th {
+  border-bottom: 1px solid var(--ink);
+  padding: 0.55rem 0.5rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.excludedTable thead th:first-child,
+.excludedTable tbody td:first-child {
+  padding-left: 0;
+}
+
+.excludedTable tbody td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.65rem 0.5rem;
+  vertical-align: top;
+}
+
+.excludedSymbol {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.excludedId {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .excludedTable,
+  .excludedTable tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .excludedTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .excludedTable tbody tr {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .excludedTable tbody td {
+    display: block;
+    border: 0;
+    padding: 0.15rem 0;
+    white-space: normal;
+  }
+}

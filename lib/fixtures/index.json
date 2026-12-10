@@ -1,0 +1,888 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T08:00:00.000Z",
+  "thresholds": {
+    "ghostMaxShare": 0.02,
+    "movedInMinShare": 0.25,
+    "fadingHolderDrop": -0.1,
+    "minHomeLiquidityUsd": 50000,
+    "minSideLiquidityUsd": 10000,
+    "universeTopN": 250
+  },
+  "universe": {
+    "rule": "Top 250 tokens by CoinGecko market cap with a mapped Solana address and at least one non-Solana chain with >= $50,000 DEX liquidity.",
+    "candidates": 9,
+    "included": 6,
+    "excluded": [
+      {
+        "id": "example-excluded-1",
+        "symbol": "EXX",
+        "reason": "No non-Solana chain met the $50,000 minimum home liquidity threshold."
+      },
+      {
+        "id": "example-excluded-2",
+        "symbol": "EXY",
+        "reason": "Mapped Solana address failed base58 mint validation."
+      },
+      {
+        "id": "example-excluded-3",
+        "symbol": "EXZ",
+        "reason": "CoinGecko platforms map contained only a single chain."
+      }
+    ]
+  },
+  "headline": {
+    "text": "In this fixture sample, 2 of 4 non-Solana crypto tokens with a Solana mint hold under 2% of their DEX liquidity on Solana.",
+    "numbers": {
+      "totalScoped": 4,
+      "ghostAt1pct": 2,
+      "ghostAt2pct": 2,
+      "ghostAt5pct": 2
+    },
+    "scope": "group=crypto, origin≠solana (fixture sample)"
+  },
+  "counts": {
+    "moved-in": 1,
+    "outpost": 1,
+    "ghost-bridge": 2,
+    "solana-native": 1,
+    "insufficient-data": 1
+  },
+  "calls": {
+    "coingecko": 42,
+    "rpc": 12,
+    "failed": 1
+  },
+  "tokens": [
+    {
+      "id": "example-a",
+      "symbol": "EXA",
+      "name": "Example Token A",
+      "image": null,
+      "marketCapUsd": 1850000000,
+      "marketCapRank": 28,
+      "priceUsd": 0.42,
+      "categories": [
+        "Decentralized Finance (DeFi)",
+        "Ethereum Ecosystem"
+      ],
+      "group": "crypto",
+      "primaryPlatform": "ethereum",
+      "origin": {
+        "platform": "ethereum",
+        "evidence": "wormhole-meta",
+        "detail": "Wormhole WrappedMeta: chain 2 (Ethereum), 0x1111…aaaa",
+        "earliestPoolByNetwork": {
+          "eth": "2020-09-14T00:00:00.000Z",
+          "arbitrum": "2022-03-11T00:00:00.000Z",
+          "polygon_pos": "2021-07-02T00:00:00.000Z",
+          "base": "2023-11-18T00:00:00.000Z",
+          "optimism": "2022-08-20T00:00:00.000Z",
+          "solana": "2022-05-04T00:00:00.000Z"
+        },
+        "disputed": false
+      },
+      "mint": {
+        "mint": "ExA1111111111111111111111111111111111111111",
+        "program": "spl-token",
+        "supplyRaw": "1250000000000000",
+        "decimals": 8,
+        "supply": 12500000,
+        "mintAuthority": "WormholeAuth1111111111111111111111111111111",
+        "freezeAuthority": null,
+        "bridge": {
+          "kind": "wormhole-portal",
+          "originChainId": 2,
+          "originChainName": "Ethereum",
+          "originAddress": "0x111111111111111111111111111111111111aaaa",
+          "matchesCoingecko": true
+        },
+        "supplyValueUsd": 5250000,
+        "slot": 342819410,
+        "checkedAt": "2026-12-10T07:58:12.000Z",
+        "error": null
+      },
+      "metrics": {
+        "solLiquidityShare": 0.004022217965906914,
+        "solVolumeShare24h": 0.0038701732782126835,
+        "solHolderShare": 0.015353082218269008,
+        "solHolderShare90dAgo": 0.019957475276708773,
+        "solHolderGrowth90d": -0.1435446398937935,
+        "topOtherHolderGrowth90d": 0.0923544562705958,
+        "solVolumeShare30d": 0.0038517692220277895,
+        "solVolumeSharePrev30d": 0.004722193616777034,
+        "solSupplyValueUsd": 5250000,
+        "bridgedValueUsd": 5250000,
+        "idleMultiple": 12.5,
+        "chainsCompared": 6,
+        "holderShareChains": [
+          "solana",
+          "eth",
+          "arbitrum",
+          "base",
+          "polygon_pos"
+        ]
+      },
+      "regime": "ghost-bridge",
+      "regimeReasons": [
+        "Solana holds 0.4% of DEX liquidity (< 2% ghost-bridge threshold).",
+        "Solana accounts for 0.4% of 24h DEX volume across compared chains."
+      ],
+      "flags": [
+        "fading"
+      ],
+      "generatedAt": "2026-12-10T08:00:00.000Z",
+      "reportHash": "12bc0d7ae9b44f835de946acb99afe8176298a187e809c7a11d13a95c85880b2",
+      "solana": {
+        "network": "solana",
+        "networkName": "Solana",
+        "assetPlatform": "solana",
+        "address": "ExA1111111111111111111111111111111111111111",
+        "isSolana": true,
+        "liquidityUsd": 420000,
+        "volume24hUsd": 88000,
+        "topPool": {
+          "address": "PoolExASol1111",
+          "name": "EXA / USDC",
+          "dexId": "raydium"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/ExA1111111111111111111111111111111111111111",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExA111...1111?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExA111...1111/holders_chart?days=max",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExA111...1111/ohlcv/day",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "solana-rpc",
+            "path": "getAccountInfo ExA1111111111111111111111111111111111111111",
+            "fetchedAt": "2026-12-10T07:58:12.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 5161,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 5289,
+          "d90": 6026,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "topOther": {
+        "network": "eth",
+        "networkName": "Ethereum",
+        "assetPlatform": "ethereum",
+        "address": "0x111111111111111111111111111111111111aaaa",
+        "isSolana": false,
+        "liquidityUsd": 78000000,
+        "volume24hUsd": 16500000,
+        "topPool": {
+          "address": "0xpoolEthA",
+          "name": "EXA / WETH",
+          "dexId": "uniswap_v3"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x111111111111111111111111111111111111aaaa",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/eth/tokens/0x1111...aaaa?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/eth/tokens/0x1111...aaaa/holders_chart?days=max",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 230714,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 218553,
+          "d90": 211208,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "otherChainCount": 5
+    },
+    {
+      "id": "example-b",
+      "symbol": "EXB",
+      "name": "Example Token B",
+      "image": null,
+      "marketCapUsd": 490000000,
+      "marketCapRank": 92,
+      "priceUsd": 1.6,
+      "categories": [
+        "Infrastructure"
+      ],
+      "group": "crypto",
+      "primaryPlatform": "ethereum",
+      "origin": {
+        "platform": "ethereum",
+        "evidence": "coingecko-primary-platform",
+        "detail": "CoinGecko primary platform: ethereum (no Wormhole WrappedMeta PDA found)",
+        "earliestPoolByNetwork": {
+          "eth": "2021-04-08T00:00:00.000Z",
+          "bsc": "2021-09-12T00:00:00.000Z",
+          "solana": null
+        },
+        "disputed": false
+      },
+      "mint": {
+        "mint": "ExB2222222222222222222222222222222222222222",
+        "program": "spl-token",
+        "supplyRaw": "850000000000",
+        "decimals": 6,
+        "supply": 850000,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "bridge": {
+          "kind": "fixed-supply"
+        },
+        "supplyValueUsd": 1360000,
+        "slot": 342819415,
+        "checkedAt": "2026-12-10T07:58:12.000Z",
+        "error": null
+      },
+      "metrics": {
+        "solLiquidityShare": 0,
+        "solVolumeShare24h": 0,
+        "solHolderShare": 0.004380061107193983,
+        "solHolderShare90dAgo": 0.004736278046026021,
+        "solHolderGrowth90d": -0.0024330900243308973,
+        "topOtherHolderGrowth90d": 0.09651838654087674,
+        "solVolumeShare30d": null,
+        "solVolumeSharePrev30d": null,
+        "solSupplyValueUsd": 1360000,
+        "bridgedValueUsd": null,
+        "idleMultiple": null,
+        "chainsCompared": 3,
+        "holderShareChains": [
+          "solana",
+          "eth",
+          "bsc"
+        ]
+      },
+      "regime": "ghost-bridge",
+      "regimeReasons": [
+        "Solana holds 0% of DEX liquidity (< 2% ghost-bridge threshold).",
+        "No active DEX pools were found on Solana despite an existing SPL mint."
+      ],
+      "flags": [
+        "no-solana-pools"
+      ],
+      "generatedAt": "2026-12-10T08:00:00.000Z",
+      "reportHash": "c28d99f0ec53b6d1aa708b5a54a055dfc112b772efdf743b515a3160b6823fb9",
+      "solana": {
+        "network": "solana",
+        "networkName": "Solana",
+        "assetPlatform": "solana",
+        "address": "ExB2222222222222222222222222222222222222222",
+        "isSolana": true,
+        "liquidityUsd": 0,
+        "volume24hUsd": 0,
+        "topPool": null,
+        "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/ExB2222222222222222222222222222222222222222",
+        "gaps": [
+          "No active DEX pools on Solana",
+          "ohlcv/day skipped because no top pool exists"
+        ],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExB222...2222?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "solana-rpc",
+            "path": "getAccountInfo ExB2222222222222222222222222222222222222222",
+            "fetchedAt": "2026-12-10T07:58:12.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 410,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 399,
+          "d90": 411,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "topOther": {
+        "network": "eth",
+        "networkName": "Ethereum",
+        "assetPlatform": "ethereum",
+        "address": "0x111122222222222222222222222222222222bbbb",
+        "isSolana": false,
+        "liquidityUsd": 24500000,
+        "volume24hUsd": 4800000,
+        "topPool": {
+          "address": "0xpoolEthB",
+          "name": "EXB / USDC",
+          "dexId": "uniswap_v3"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x111122222222222222222222222222222222bbbb",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/eth/tokens/0x1111...bbbb?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 75083,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 71045,
+          "d90": 68474,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "otherChainCount": 2
+    },
+    {
+      "id": "example-c",
+      "symbol": "EXC",
+      "name": "Example Token C",
+      "image": null,
+      "marketCapUsd": 780000000,
+      "marketCapRank": 64,
+      "priceUsd": 0.64,
+      "categories": [
+        "Gaming",
+        "Cross-chain"
+      ],
+      "group": "crypto",
+      "primaryPlatform": "ethereum",
+      "origin": {
+        "platform": "ethereum",
+        "evidence": "earliest-pool",
+        "detail": "Earliest top pool: eth, 2023-02-19 (Solana pool created 11 days later)",
+        "earliestPoolByNetwork": {
+          "eth": "2023-02-19T00:00:00.000Z",
+          "solana": "2023-03-02T00:00:00.000Z",
+          "bsc": "2023-05-14T00:00:00.000Z"
+        },
+        "disputed": true
+      },
+      "mint": {
+        "mint": "ExC3333333333333333333333333333333333333333",
+        "program": "token-2022",
+        "supplyRaw": "42000000000000000",
+        "decimals": 9,
+        "supply": 42000000,
+        "mintAuthority": "AuthC33333333333333333333333333333333333333",
+        "freezeAuthority": "FrzC333333333333333333333333333333333333333",
+        "bridge": {
+          "kind": "authority",
+          "authority": "AuthC33333333333333333333333333333333333333",
+          "authorityOwnerProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+          "authorityOwnerLabel": "Squads v4 Multisig"
+        },
+        "supplyValueUsd": 26880000,
+        "slot": 342819420,
+        "checkedAt": "2026-12-10T07:58:12.000Z",
+        "error": null
+      },
+      "metrics": {
+        "solLiquidityShare": 0.0840630472854641,
+        "solVolumeShare24h": 0.1242603550295858,
+        "solHolderShare": 0.13442198412645168,
+        "solHolderShare90dAgo": 0.1140160093275634,
+        "solHolderGrowth90d": 0.3134054408390692,
+        "topOtherHolderGrowth90d": 0.08647913326531609,
+        "solVolumeShare30d": 0.12968526429075686,
+        "solVolumeSharePrev30d": 0.1164481675734791,
+        "solSupplyValueUsd": 26880000,
+        "bridgedValueUsd": null,
+        "idleMultiple": 5.6,
+        "chainsCompared": 3,
+        "holderShareChains": [
+          "solana",
+          "eth",
+          "bsc"
+        ]
+      },
+      "regime": "outpost",
+      "regimeReasons": [
+        "Solana holds 8.4% of DEX liquidity (between 2% and 25%).",
+        "Solana holds 12.4% of 24h trading volume, showing secondary activity."
+      ],
+      "flags": [
+        "origin-disputed"
+      ],
+      "generatedAt": "2026-12-10T08:00:00.000Z",
+      "reportHash": "ef0991beab23cd0e7d9243fced33af6138ce3b52013247cef99be8e3b8995f16",
+      "solana": {
+        "network": "solana",
+        "networkName": "Solana",
+        "assetPlatform": "solana",
+        "address": "ExC3333333333333333333333333333333333333333",
+        "isSolana": true,
+        "liquidityUsd": 4800000,
+        "volume24hUsd": 2100000,
+        "topPool": {
+          "address": "PoolExCSol3333",
+          "name": "EXC / SOL",
+          "dexId": "orca"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/ExC3333333333333333333333333333333333333333",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExC333...3333?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "solana-rpc",
+            "path": "getAccountInfo ExC3333333333333333333333333333333333333333",
+            "fetchedAt": "2026-12-10T07:58:12.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 20036,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 18030,
+          "d90": 15255,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "topOther": {
+        "network": "eth",
+        "networkName": "Ethereum",
+        "assetPlatform": "ethereum",
+        "address": "0x111133333333333333333333333333333333cccc",
+        "isSolana": false,
+        "liquidityUsd": 38400000,
+        "volume24hUsd": 11200000,
+        "topPool": {
+          "address": "0xpoolEthC",
+          "name": "EXC / WETH",
+          "dexId": "uniswap_v3"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x111133333333333333333333333333333333cccc",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/eth/tokens/0x1111...cccc?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 89452,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 84873,
+          "d90": 82332,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "otherChainCount": 2
+    },
+    {
+      "id": "example-d",
+      "symbol": "EXD",
+      "name": "Example Token D",
+      "image": null,
+      "marketCapUsd": 1240000000,
+      "marketCapRank": 45,
+      "priceUsd": 3.6,
+      "categories": [
+        "DePIN",
+        "Ethereum Ecosystem"
+      ],
+      "group": "crypto",
+      "primaryPlatform": "ethereum",
+      "origin": {
+        "platform": "ethereum",
+        "evidence": "wormhole-meta",
+        "detail": "Wormhole WrappedMeta: chain 2 (Ethereum), 0x1111…dddd",
+        "earliestPoolByNetwork": {
+          "eth": "2021-11-04T00:00:00.000Z",
+          "solana": "2023-07-19T00:00:00.000Z",
+          "base": "2024-04-02T00:00:00.000Z"
+        },
+        "disputed": false
+      },
+      "mint": {
+        "mint": "ExD4444444444444444444444444444444444444444",
+        "program": "spl-token",
+        "supplyRaw": "1800000000000000",
+        "decimals": 8,
+        "supply": 18000000,
+        "mintAuthority": "WormholeAuth1111111111111111111111111111111",
+        "freezeAuthority": null,
+        "bridge": {
+          "kind": "wormhole-portal",
+          "originChainId": 2,
+          "originChainName": "Ethereum",
+          "originAddress": "0x111144444444444444444444444444444444dddd",
+          "matchesCoingecko": true
+        },
+        "supplyValueUsd": 64800000,
+        "slot": 342819426,
+        "checkedAt": "2026-12-10T07:58:12.000Z",
+        "error": null
+      },
+      "metrics": {
+        "solLiquidityShare": 0.41208791208791207,
+        "solVolumeShare24h": 0.5266903914590747,
+        "solHolderShare": 0.3741834486490665,
+        "solHolderShare90dAgo": 0.29450128460450903,
+        "solHolderGrowth90d": 0.49914825521371053,
+        "topOtherHolderGrowth90d": 0.0017372361400267433,
+        "solVolumeShare30d": 0.5255109282880875,
+        "solVolumeSharePrev30d": 0.4620385748894565,
+        "solSupplyValueUsd": 64800000,
+        "bridgedValueUsd": 64800000,
+        "idleMultiple": 2.88,
+        "chainsCompared": 3,
+        "holderShareChains": [
+          "solana",
+          "eth",
+          "base"
+        ]
+      },
+      "regime": "moved-in",
+      "regimeReasons": [
+        "Solana holds 41.2% of DEX liquidity (>= 25% moved-in threshold).",
+        "Solana handles 52.7% of 24h DEX volume and grew holders by 68.8% over 90 days."
+      ],
+      "flags": [],
+      "generatedAt": "2026-12-10T08:00:00.000Z",
+      "reportHash": "e28b1422366fe424e88945abb60cf2eeb149714f17c1285d8f539a310c4603fc",
+      "solana": {
+        "network": "solana",
+        "networkName": "Solana",
+        "assetPlatform": "solana",
+        "address": "ExD4444444444444444444444444444444444444444",
+        "isSolana": true,
+        "liquidityUsd": 22500000,
+        "volume24hUsd": 14800000,
+        "topPool": {
+          "address": "PoolExDSol4444",
+          "name": "EXD / USDC",
+          "dexId": "meteora"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/ExD4444444444444444444444444444444444444444",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExD444...4444?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "solana-rpc",
+            "path": "getAccountInfo ExD4444444444444444444444444444444444444444",
+            "fetchedAt": "2026-12-10T07:58:12.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 58083,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 50582,
+          "d90": 38744,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "topOther": {
+        "network": "eth",
+        "networkName": "Ethereum",
+        "assetPlatform": "ethereum",
+        "address": "0x111144444444444444444444444444444444dddd",
+        "isSolana": false,
+        "liquidityUsd": 24000000,
+        "volume24hUsd": 9200000,
+        "topPool": {
+          "address": "0xpoolEthD",
+          "name": "EXD / WETH",
+          "dexId": "uniswap_v3"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x111144444444444444444444444444444444dddd",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/eth/tokens/0x1111...dddd?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 72655,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 70676,
+          "d90": 72529,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "otherChainCount": 2
+    },
+    {
+      "id": "example-e",
+      "symbol": "EXE",
+      "name": "Example Token E",
+      "image": null,
+      "marketCapUsd": 920000000,
+      "marketCapRank": 54,
+      "priceUsd": 0.92,
+      "categories": [
+        "Solana Ecosystem",
+        "DeFi"
+      ],
+      "group": "crypto",
+      "primaryPlatform": "solana",
+      "origin": {
+        "platform": "solana",
+        "evidence": "coingecko-primary-platform",
+        "detail": "CoinGecko primary platform: solana; earliest top pool on solana (2023-12-07)",
+        "earliestPoolByNetwork": {
+          "solana": "2023-12-07T00:00:00.000Z",
+          "eth": "2024-06-15T00:00:00.000Z",
+          "base": "2024-09-01T00:00:00.000Z"
+        },
+        "disputed": false
+      },
+      "mint": {
+        "mint": "ExE5555555555555555555555555555555555555555",
+        "program": "spl-token",
+        "supplyRaw": "999990000000000",
+        "decimals": 6,
+        "supply": 999990000,
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "bridge": {
+          "kind": "fixed-supply"
+        },
+        "supplyValueUsd": 920000000,
+        "slot": 342819430,
+        "checkedAt": "2026-12-10T07:58:12.000Z",
+        "error": null
+      },
+      "metrics": {
+        "solLiquidityShare": 0.8846153846153846,
+        "solVolumeShare24h": 0.9011627906976745,
+        "solHolderShare": 0.9111797176789288,
+        "solHolderShare90dAgo": 0.9160243705498055,
+        "solHolderGrowth90d": 0.2061914015546118,
+        "topOtherHolderGrowth90d": 0.19074383068411338,
+        "solVolumeShare30d": 0.902932330927092,
+        "solVolumeSharePrev30d": 0.9016114200423422,
+        "solSupplyValueUsd": 920000000,
+        "bridgedValueUsd": null,
+        "idleMultiple": 20,
+        "chainsCompared": 3,
+        "holderShareChains": [
+          "solana",
+          "eth",
+          "base"
+        ]
+      },
+      "regime": "solana-native",
+      "regimeReasons": [
+        "Token originated on Solana; included as a control group to observe outward expansion.",
+        "Solana retains 88.5% of DEX liquidity and 90.1% of 24h volume."
+      ],
+      "flags": [],
+      "generatedAt": "2026-12-10T08:00:00.000Z",
+      "reportHash": "b539b178f37c14a969a91ce982f77a2eb34100d314bb4878cecd1c85f578454b",
+      "solana": {
+        "network": "solana",
+        "networkName": "Solana",
+        "assetPlatform": "solana",
+        "address": "ExE5555555555555555555555555555555555555555",
+        "isSolana": true,
+        "liquidityUsd": 46000000,
+        "volume24hUsd": 31000000,
+        "topPool": {
+          "address": "PoolExESol5555",
+          "name": "EXE / SOL",
+          "dexId": "raydium"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/ExE5555555555555555555555555555555555555555",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExE555...5555?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          },
+          {
+            "provider": "solana-rpc",
+            "path": "getAccountInfo ExE5555555555555555555555555555555555555555",
+            "fetchedAt": "2026-12-10T07:58:12.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 240833,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 221736,
+          "d90": 199664,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "topOther": {
+        "network": "eth",
+        "networkName": "Ethereum",
+        "assetPlatform": "ethereum",
+        "address": "0x111155555555555555555555555555555555eeee",
+        "isSolana": false,
+        "liquidityUsd": 4100000,
+        "volume24hUsd": 2300000,
+        "topPool": {
+          "address": "0xpoolEthE",
+          "name": "EXE / WETH",
+          "dexId": "uniswap_v3"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x111155555555555555555555555555555555eeee",
+        "gaps": [],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/eth/tokens/0x1111...eeee?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          }
+        ],
+        "holders": {
+          "latest": 13559,
+          "latestAt": "2026-12-10T00:00:00.000Z",
+          "d30": 12529,
+          "d90": 11387,
+          "firstAt": "2026-08-13T00:00:00.000Z"
+        }
+      },
+      "otherChainCount": 2
+    },
+    {
+      "id": "example-f",
+      "symbol": "EXF",
+      "name": "Example Token F",
+      "image": null,
+      "marketCapUsd": 165000000,
+      "marketCapRank": 188,
+      "priceUsd": null,
+      "categories": [
+        "Real World Assets (RWA)",
+        "Tokenized Treasury"
+      ],
+      "group": "tokenized-asset",
+      "primaryPlatform": "ethereum",
+      "origin": {
+        "platform": null,
+        "evidence": "unknown",
+        "detail": "No Wormhole WrappedMeta account and insufficient pool history to determine origin",
+        "earliestPoolByNetwork": {
+          "eth": "2024-02-10T00:00:00.000Z",
+          "solana": null
+        },
+        "disputed": false
+      },
+      "mint": {
+        "mint": "ExF6666666666666666666666666666666666666666",
+        "program": "token-2022",
+        "supplyRaw": "1200000000000",
+        "decimals": 6,
+        "supply": 1200000,
+        "mintAuthority": "AuthF66666666666666666666666666666666666666",
+        "freezeAuthority": "AuthF66666666666666666666666666666666666666",
+        "bridge": {
+          "kind": "authority",
+          "authority": "AuthF66666666666666666666666666666666666666",
+          "authorityOwnerProgram": null,
+          "authorityOwnerLabel": null
+        },
+        "supplyValueUsd": null,
+        "slot": 342819441,
+        "checkedAt": "2026-12-10T07:58:12.000Z",
+        "error": null
+      },
+      "metrics": {
+        "solLiquidityShare": null,
+        "solVolumeShare24h": null,
+        "solHolderShare": null,
+        "solHolderShare90dAgo": null,
+        "solHolderGrowth90d": null,
+        "topOtherHolderGrowth90d": null,
+        "solVolumeShare30d": null,
+        "solVolumeSharePrev30d": null,
+        "solSupplyValueUsd": null,
+        "bridgedValueUsd": null,
+        "idleMultiple": null,
+        "chainsCompared": 1,
+        "holderShareChains": []
+      },
+      "regime": "insufficient-data",
+      "regimeReasons": [
+        "Solana DEX liquidity could not be measured because GeckoTerminal returned no reserve data for this mint."
+      ],
+      "flags": [
+        "no-solana-pools"
+      ],
+      "generatedAt": "2026-12-10T08:00:00.000Z",
+      "reportHash": "3e9d7677a74fe0dde352fc13f596b25132269914578fb86c71e89fa99f85d0dd",
+      "solana": {
+        "network": "solana",
+        "networkName": "Solana",
+        "assetPlatform": "solana",
+        "address": "ExF6666666666666666666666666666666666666666",
+        "isSolana": true,
+        "liquidityUsd": null,
+        "volume24hUsd": null,
+        "topPool": null,
+        "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/ExF6666666666666666666666666666666666666666",
+        "gaps": [
+          "GeckoTerminal returned no liquidity or volume for this Solana mint",
+          "holders_chart returned no points",
+          "ohlcv/day unavailable without an indexed pool"
+        ],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/solana/tokens/ExF666...6666?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          }
+        ],
+        "holders": null
+      },
+      "topOther": {
+        "network": "eth",
+        "networkName": "Ethereum",
+        "assetPlatform": "ethereum",
+        "address": "0x111166666666666666666666666666666666ffff",
+        "isSolana": false,
+        "liquidityUsd": 840000,
+        "volume24hUsd": 62000,
+        "topPool": {
+          "address": "0xpoolEthF",
+          "name": "EXF / USDC",
+          "dexId": "curve"
+        },
+        "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x111166666666666666666666666666666666ffff",
+        "gaps": [
+          "holders_chart returned HTTP 404 for this contract",
+          "ohlcv/day returned empty candle array"
+        ],
+        "sources": [
+          {
+            "provider": "geckoterminal",
+            "path": "GET /onchain/networks/eth/tokens/0x1111...ffff?include=top_pools",
+            "fetchedAt": "2026-12-10T08:00:00.000Z"
+          }
+        ],
+        "holders": null
+      },
+      "otherChainCount": 1
+    }
+  ]
+}

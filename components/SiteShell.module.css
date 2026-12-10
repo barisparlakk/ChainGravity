@@ -1,0 +1,112 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.fixtureBanner {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-bottom: 1px solid var(--rule);
+  padding-block: 0.625rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 44px;
+  padding-block: 0.25rem;
+}
+
+.brand:hover .brandName {
+  color: var(--solana);
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+}
+
+.brandName {
+  font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: var(--radius-control);
+}
+
+.navLink:hover {
+  color: var(--solana);
+  background: var(--paper-subtle);
+}
+
+.main {
+  flex: 1;
+}
+
+.footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--rule);
+  padding-block: 2rem 2.75rem;
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+}
+
+.footerNote {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  max-width: 60ch;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 1.25rem;
+  font-size: var(--text-sm);
+}
+
+.footerLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

@@ -1,0 +1,93 @@
+.figure {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+}
+
+@media (max-width: 719px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.panel {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.chainName {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.chainNameSolana {
+  font-weight: 600;
+  color: var(--solana);
+  font-size: 0.95rem;
+}
+
+.panelStats {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+}
+
+.changeText {
+  color: var(--muted);
+}
+
+.dropText {
+  color: var(--warning);
+  font-weight: 500;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.axisText {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.d90Label {
+  fill: var(--muted);
+  font-size: 10.5px;
+}
+
+.caption {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+.empty {
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.emptyGaps {
+  margin-top: 0.4rem;
+}

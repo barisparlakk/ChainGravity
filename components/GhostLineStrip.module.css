@@ -1,0 +1,148 @@
+.wrap {
+  width: 100%;
+}
+
+.caption {
+  margin-top: 0.25rem;
+  font-size: var(--text-base);
+  color: var(--ink);
+  max-width: 75ch;
+}
+
+.caption strong {
+  font-weight: 600;
+}
+
+.readout {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.readoutSymbol {
+  font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--solana);
+}
+
+.readoutName {
+  font-weight: 500;
+}
+
+.readoutMetric {
+  font-weight: 600;
+}
+
+.readoutRegime {
+  color: var(--muted);
+}
+
+.readoutIdle {
+  color: var(--muted);
+}
+
+.stripBand {
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding-block: 0.75rem 0.5rem;
+}
+
+.stripInner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tickLabel {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pinLabel {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ghostRuleLabel {
+  fill: var(--solana);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nodeLink {
+  cursor: pointer;
+}
+
+.nodeLink:focus-visible {
+  outline: none;
+}
+
+
+/* The one motion moment: dots settle onto the axis once on load. Not run for reduced motion. */
+@keyframes settle {
+  from {
+    transform: translateY(var(--dy, 0px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nodeGroup {
+    animation: settle 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-control);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.tooltipSymbol {
+  font-weight: 600;
+}
+
+.footRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.legendNote {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.stripAttribution {
+  margin-top: 0;
+}

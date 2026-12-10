@@ -1,0 +1,43 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.copyButton,
+.shareLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.copyButton {
+  border: 1px solid var(--solana);
+  background: var(--solana);
+  color: var(--solana-ink);
+}
+
+.copyButton:hover {
+  opacity: 0.92;
+}
+
+.shareLink {
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+}
+
+.shareLink:hover {
+  border-color: var(--ink);
+  background: var(--paper-subtle);
+  text-decoration: none;
+}

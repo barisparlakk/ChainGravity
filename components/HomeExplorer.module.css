@@ -1,0 +1,523 @@
+.stripSection {
+  margin-top: 2rem;
+}
+
+.stripHeading {
+  font-size: var(--text-lg);
+  margin-bottom: 0.75rem;
+}
+
+.sectionLead {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  max-width: 62ch;
+}
+
+.explorerSection {
+  margin-top: 3.5rem;
+}
+
+.regimeNote {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.legendBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.legendHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+}
+
+.sectionHeading {
+  font-size: var(--text-xl);
+}
+
+.countNote {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.regimeLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.regimeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.regimeButton:hover {
+  border-color: var(--ink);
+  background: var(--paper-subtle);
+}
+
+.regimeButtonActive {
+  border-color: var(--solana);
+  background: var(--paper-subtle);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--solana);
+}
+
+.regimeCount {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.groupFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0.4rem;
+}
+
+.groupButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.groupButton:hover {
+  color: var(--ink);
+  background: var(--paper-subtle);
+}
+
+.groupButtonActive {
+  color: var(--solana);
+  border-color: var(--rule);
+  background: var(--paper-subtle);
+}
+
+.groupCount {
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.searchWrap {
+  flex: 0 1 260px;
+  min-width: 210px;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.searchInput::placeholder {
+  color: var(--muted);
+}
+
+.searchInput:focus {
+  border-color: var(--solana);
+}
+
+.mobileSortBar {
+  display: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.table thead th {
+  border-bottom: 1px solid var(--ink);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  vertical-align: bottom;
+}
+
+.table thead th:first-child {
+  padding-left: 0;
+}
+
+.table thead th:last-child {
+  padding-right: 0;
+}
+
+.sortIcon {
+  flex: none;
+  margin-left: 0.35rem;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.25;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: var(--ink);
+}
+
+.sortButtonRight {
+  justify-content: flex-end;
+  width: 100%;
+  text-align: right;
+}
+
+.numCol {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table thead .numCol {
+  white-space: normal;
+}
+
+.table thead .numCol .sortButton {
+  text-align: right;
+}
+
+.row td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.7rem 0.5rem;
+  vertical-align: middle;
+}
+
+.row td:first-child {
+  padding-left: 0;
+}
+
+.row td:last-child {
+  padding-right: 0;
+}
+
+.row:hover {
+  background: var(--paper-subtle);
+}
+
+.tokenLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tokenLink:hover .tokenSymbol {
+  color: var(--solana);
+  text-decoration: underline;
+}
+
+.tokenIdentity {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.tokenSymbol {
+  font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.tokenName {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.row td:nth-child(2) {
+  line-height: 1.3;
+  min-width: 8.5rem;
+}
+
+.originPlatform {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.originEvidence {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.row td:nth-child(n + 3):nth-child(-n + 6) {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 720px) {
+  .row td:nth-child(n + 3):nth-child(-n + 6) {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.row td:nth-child(3) {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.row td.warningValue {
+  color: var(--warning);
+  font-weight: 500;
+}
+
+.row td:nth-child(7) {
+  font-size: 0.875rem;
+  color: var(--muted);
+  min-width: 9rem;
+  line-height: 1.3;
+}
+
+.regimeInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.emptyState {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.emptyTitle {
+  font-weight: 600;
+}
+
+.emptyBody {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.resetButton {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--solana);
+  border-radius: var(--radius-control);
+  background: var(--solana);
+  color: var(--solana-ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Stacked list layout below 720px: no horizontal scroll, no card grid */
+@media (max-width: 719px) {
+  .searchWrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .mobileSortBar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mobileSortLabel {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .mobileSortSelect {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.3rem 0.5rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .row td {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  /* Line 1: token on the left, the headline share on the right */
+  .row td:nth-child(1) {
+    grid-column: 1 / 6;
+    grid-row: 1;
+    white-space: normal;
+  }
+
+  .tokenIdentity {
+    min-width: 0;
+  }
+
+  .tokenName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 14rem;
+  }
+
+  .row td:nth-child(3) {
+    grid-column: 5 / 7;
+    grid-row: 1;
+    text-align: right;
+    font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+
+  /* Line 2: regime and origin */
+  .row td:nth-child(8) {
+    grid-column: 1 / 4;
+    grid-row: 2;
+    color: var(--ink);
+  }
+
+  .row td:nth-child(2) {
+    grid-column: 4 / 7;
+    grid-row: 2;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .originPlatform {
+    display: inline;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .originPlatform::before {
+    content: "Started on ";
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .originEvidence {
+    display: none;
+  }
+
+  /* Line 3: the other shares */
+  .row td:nth-child(4) {
+    grid-column: 1 / 3;
+    grid-row: 3;
+  }
+
+  .row td:nth-child(5) {
+    grid-column: 3 / 5;
+    grid-row: 3;
+  }
+
+  .row td:nth-child(6) {
+    grid-column: 5 / 7;
+    grid-row: 3;
+    text-align: right;
+  }
+
+  .row td:nth-child(4)::before {
+    content: "Volume ";
+  }
+
+  .row td:nth-child(5)::before {
+    content: "Holders ";
+  }
+
+  .row td:nth-child(6)::before {
+    content: "90 days ";
+  }
+
+  /* Line 4: bridge check */
+  .row td:nth-child(7) {
+    grid-column: 1 / 7;
+    grid-row: 4;
+  }
+}
