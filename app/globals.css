@@ -251,8 +251,8 @@ span.token-avatar {
   left: -9999px;
   top: 0;
   z-index: 100;
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--accent-bright);
+  color: var(--bg);
   padding: 0.75rem 1.25rem;
   font-weight: 600;
   text-decoration: none;
