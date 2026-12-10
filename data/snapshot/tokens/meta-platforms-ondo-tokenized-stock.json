@@ -1,0 +1,822 @@
+{
+  "id": "meta-platforms-ondo-tokenized-stock",
+  "symbol": "metaon",
+  "name": "Meta Platforms (Ondo Tokenized Stock)",
+  "image": "https://coin-images.coingecko.com/coins/images/68645/large/metaon_160x160.png?1756156152",
+  "marketCapUsd": 8985852,
+  "marketCapRank": 1116,
+  "priceUsd": 644.23,
+  "categories": [
+    "Tokenized Assets",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Tokenized Stocks",
+    "Ethereum Ecosystem",
+    "Real World Assets (RWA)",
+    "Binance Alpha Spotlight",
+    "HyperEVM Ecosystem",
+    "Ondo Tokenized Assets",
+    "Robinhood Ecosystem"
+  ],
+  "group": "tokenized-asset",
+  "primaryPlatform": "ethereum",
+  "origin": {
+    "platform": "ethereum",
+    "evidence": "coingecko-primary-platform",
+    "detail": "Coingecko primary platform: ethereum",
+    "earliestPoolByNetwork": {
+      "solana": null,
+      "eth": "2026-10-28T13:46:11Z",
+      "robinhood": "2026-10-26T12:54:56Z",
+      "bsc": "2026-09-20T05:35:37Z",
+      "hyperevm": null
+    },
+    "disputed": false
+  },
+  "solana": {
+    "network": "solana",
+    "networkName": "Solana",
+    "assetPlatform": "solana",
+    "address": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+    "isSolana": true,
+    "liquidityUsd": 0.38498541691551913,
+    "volume24hUsd": 0,
+    "topPool": null,
+    "holders": {
+      "latest": 369,
+      "latestAt": "2026-12-07T00:00:00.000Z",
+      "d30": 335,
+      "d90": 208,
+      "firstAt": "2026-08-17T00:00:00.000Z",
+      "series": [
+        [
+          "2026-08-17T00:00:00.000Z",
+          170
+        ],
+        [
+          "2026-08-24T00:00:00.000Z",
+          185
+        ],
+        [
+          "2026-08-31T00:00:00.000Z",
+          201
+        ],
+        [
+          "2026-09-07T00:00:00.000Z",
+          208
+        ],
+        [
+          "2026-09-14T00:00:00.000Z",
+          233
+        ],
+        [
+          "2026-09-21T00:00:00.000Z",
+          246
+        ],
+        [
+          "2026-09-28T00:00:00.000Z",
+          278
+        ],
+        [
+          "2026-10-05T00:00:00.000Z",
+          286
+        ],
+        [
+          "2026-10-12T00:00:00.000Z",
+          317
+        ],
+        [
+          "2026-10-19T00:00:00.000Z",
+          324
+        ],
+        [
+          "2026-10-26T00:00:00.000Z",
+          332
+        ],
+        [
+          "2026-11-02T00:00:00.000Z",
+          335
+        ],
+        [
+          "2026-11-09T00:00:00.000Z",
+          347
+        ],
+        [
+          "2026-11-16T00:00:00.000Z",
+          344
+        ],
+        [
+          "2026-11-23T00:00:00.000Z",
+          352
+        ],
+        [
+          "2026-11-30T00:00:00.000Z",
+          357
+        ],
+        [
+          "2026-12-07T00:00:00.000Z",
+          369
+        ]
+      ]
+    },
+    "dailyVolume": null,
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+    "gaps": [
+      "ohlcv/day unavailable (404)"
+    ],
+    "sources": [
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo?include=top_pools",
+        "fetchedAt": "2026-12-10T08:36:23.792Z"
+      },
+      {
+        "provider": "solana-rpc",
+        "path": "getAccountInfo fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+        "fetchedAt": "2026-12-10T08:36:22.783Z"
+      },
+      {
+        "provider": "solana-rpc",
+        "path": "getAccountInfo 9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+        "fetchedAt": "2026-12-10T08:36:23.077Z"
+      },
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo/holders_chart?days=max",
+        "fetchedAt": "2026-12-10T08:36:28.053Z"
+      },
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo/ohlcv/day?limit=90",
+        "fetchedAt": "2026-12-10T08:36:28.053Z"
+      }
+    ]
+  },
+  "others": [
+    {
+      "network": "eth",
+      "networkName": "Ethereum",
+      "assetPlatform": "ethereum",
+      "address": "0x59644165402b611b350645555b50afb581c71eb2",
+      "isSolana": false,
+      "liquidityUsd": 750184.2712690426,
+      "volume24hUsd": 146106.282931355,
+      "topPool": {
+        "address": "0x6692291a3d1ba9532c9d3df049d4c7c058f796e2",
+        "name": "METAon / USDC 1.5%",
+        "dexId": "communityv3"
+      },
+      "holders": {
+        "latest": 796,
+        "latestAt": "2026-12-07T00:00:00.000Z",
+        "d30": 762,
+        "d90": 711,
+        "firstAt": "2025-09-15T00:00:00.000Z",
+        "series": [
+          [
+            "2025-09-15T00:00:00.000Z",
+            26
+          ],
+          [
+            "2025-09-22T00:00:00.000Z",
+            28
+          ],
+          [
+            "2025-09-29T00:00:00.000Z",
+            31
+          ],
+          [
+            "2025-10-06T00:00:00.000Z",
+            31
+          ],
+          [
+            "2025-10-13T00:00:00.000Z",
+            39
+          ],
+          [
+            "2025-10-20T00:00:00.000Z",
+            49
+          ],
+          [
+            "2025-10-27T00:00:00.000Z",
+            49
+          ],
+          [
+            "2025-11-03T00:00:00.000Z",
+            80
+          ],
+          [
+            "2025-11-10T00:00:00.000Z",
+            117
+          ],
+          [
+            "2025-11-17T00:00:00.000Z",
+            122
+          ],
+          [
+            "2025-11-24T00:00:00.000Z",
+            132
+          ],
+          [
+            "2025-12-01T00:00:00.000Z",
+            137
+          ],
+          [
+            "2025-12-08T00:00:00.000Z",
+            137
+          ],
+          [
+            "2025-12-15T00:00:00.000Z",
+            137
+          ],
+          [
+            "2025-12-22T00:00:00.000Z",
+            137
+          ],
+          [
+            "2025-12-29T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-01-19T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-01-26T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-02-02T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-02-09T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-02-16T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-02-23T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-03-02T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-03-09T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-03-16T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-03-23T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-03-30T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-04-06T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-04-13T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-04-20T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-04-27T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-05-04T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-05-11T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-05-18T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-05-25T00:00:00.000Z",
+            137
+          ],
+          [
+            "2026-06-01T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-06-08T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-06-15T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-06-22T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-06-29T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-07-06T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-07-13T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-07-20T00:00:00.000Z",
+            196
+          ],
+          [
+            "2026-07-27T00:00:00.000Z",
+            695
+          ],
+          [
+            "2026-08-03T00:00:00.000Z",
+            677
+          ],
+          [
+            "2026-08-10T00:00:00.000Z",
+            687
+          ],
+          [
+            "2026-08-17T00:00:00.000Z",
+            690
+          ],
+          [
+            "2026-08-24T00:00:00.000Z",
+            697
+          ],
+          [
+            "2026-08-31T00:00:00.000Z",
+            699
+          ],
+          [
+            "2026-09-07T00:00:00.000Z",
+            711
+          ],
+          [
+            "2026-09-14T00:00:00.000Z",
+            710
+          ],
+          [
+            "2026-09-21T00:00:00.000Z",
+            712
+          ],
+          [
+            "2026-09-28T00:00:00.000Z",
+            710
+          ],
+          [
+            "2026-10-05T00:00:00.000Z",
+            718
+          ],
+          [
+            "2026-10-12T00:00:00.000Z",
+            729
+          ],
+          [
+            "2026-10-19T00:00:00.000Z",
+            739
+          ],
+          [
+            "2026-10-26T00:00:00.000Z",
+            748
+          ],
+          [
+            "2026-11-02T00:00:00.000Z",
+            762
+          ],
+          [
+            "2026-11-09T00:00:00.000Z",
+            774
+          ],
+          [
+            "2026-11-16T00:00:00.000Z",
+            787
+          ],
+          [
+            "2026-11-23T00:00:00.000Z",
+            799
+          ],
+          [
+            "2026-11-30T00:00:00.000Z",
+            804
+          ],
+          [
+            "2026-12-07T00:00:00.000Z",
+            796
+          ]
+        ]
+      },
+      "dailyVolume": [
+        [
+          "2026-10-28T00:00:00.000Z",
+          27498.65649090329
+        ],
+        [
+          "2026-10-29T00:00:00.000Z",
+          68630.40146539597
+        ],
+        [
+          "2026-10-30T00:00:00.000Z",
+          29849.19622652897
+        ],
+        [
+          "2026-11-02T00:00:00.000Z",
+          22176.95804666013
+        ],
+        [
+          "2026-11-03T00:00:00.000Z",
+          31341.68126750605
+        ],
+        [
+          "2026-11-04T00:00:00.000Z",
+          128003.9756614178
+        ],
+        [
+          "2026-11-05T00:00:00.000Z",
+          346782.1492900884
+        ],
+        [
+          "2026-11-06T00:00:00.000Z",
+          102112.4418963598
+        ],
+        [
+          "2026-11-08T00:00:00.000Z",
+          2867.85119204987
+        ],
+        [
+          "2026-11-09T00:00:00.000Z",
+          175107.44349001665
+        ],
+        [
+          "2026-11-10T00:00:00.000Z",
+          6727.5836323895965
+        ],
+        [
+          "2026-11-11T00:00:00.000Z",
+          85024.53658183925
+        ],
+        [
+          "2026-11-12T00:00:00.000Z",
+          35559.53422646767
+        ],
+        [
+          "2026-11-13T00:00:00.000Z",
+          33866.55106191493
+        ],
+        [
+          "2026-11-16T00:00:00.000Z",
+          36994.04577619587
+        ],
+        [
+          "2026-11-17T00:00:00.000Z",
+          53463.241406662746
+        ],
+        [
+          "2026-11-18T00:00:00.000Z",
+          27011.591016021837
+        ],
+        [
+          "2026-11-19T00:00:00.000Z",
+          207397.04637274437
+        ],
+        [
+          "2026-11-20T00:00:00.000Z",
+          225088.26892184647
+        ],
+        [
+          "2026-11-21T00:00:00.000Z",
+          5027.670777972886
+        ],
+        [
+          "2026-11-22T00:00:00.000Z",
+          3837.0327564193417
+        ],
+        [
+          "2026-11-23T00:00:00.000Z",
+          207675.85508310213
+        ],
+        [
+          "2026-11-24T00:00:00.000Z",
+          22509.186461157507
+        ],
+        [
+          "2026-11-25T00:00:00.000Z",
+          312913.401133447
+        ],
+        [
+          "2026-11-26T00:00:00.000Z",
+          45974.56566762838
+        ],
+        [
+          "2026-11-27T00:00:00.000Z",
+          150203.8838527246
+        ],
+        [
+          "2026-11-30T00:00:00.000Z",
+          43228.10605143219
+        ],
+        [
+          "2026-12-01T00:00:00.000Z",
+          83887.997502401
+        ],
+        [
+          "2026-12-02T00:00:00.000Z",
+          20324.660255962826
+        ],
+        [
+          "2026-12-03T00:00:00.000Z",
+          70414.39614224748
+        ],
+        [
+          "2026-12-04T00:00:00.000Z",
+          319542.878975358
+        ],
+        [
+          "2026-12-05T00:00:00.000Z",
+          41551.52936411538
+        ],
+        [
+          "2026-12-07T00:00:00.000Z",
+          183727.43763841156
+        ],
+        [
+          "2026-12-08T00:00:00.000Z",
+          90904.38095108913
+        ],
+        [
+          "2026-12-09T00:00:00.000Z",
+          65275.07102088246
+        ],
+        [
+          "2026-12-10T00:00:00.000Z",
+          25747.515127067156
+        ]
+      ],
+      "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x59644165402b611b350645555b50afb581c71eb2",
+      "gaps": [],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/eth/tokens/0x59644165402b611b350645555b50afb581c71eb2?include=top_pools",
+          "fetchedAt": "2026-12-10T08:36:24.185Z"
+        },
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/eth/tokens/0x59644165402b611b350645555b50afb581c71eb2/holders_chart?days=max",
+          "fetchedAt": "2026-12-10T08:36:28.168Z"
+        },
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/eth/tokens/0x59644165402b611b350645555b50afb581c71eb2/ohlcv/day?limit=90",
+          "fetchedAt": "2026-12-10T08:36:28.333Z"
+        }
+      ]
+    },
+    {
+      "network": "robinhood",
+      "networkName": "Robinhood",
+      "assetPlatform": "robinhood",
+      "address": "0x7b5026cfcb4de0cf3d9a39fe2a541514b71437a2",
+      "isSolana": false,
+      "liquidityUsd": 24638.75826974896,
+      "volume24hUsd": 0,
+      "topPool": {
+        "address": "0xf3f6a9d8b0f3caadb5bcc5b81ea798900fc9337e197246c2a033100aa35822be",
+        "name": "METAon / META",
+        "dexId": "uniswap-v4-robinhood"
+      },
+      "holders": {
+        "latest": 12,
+        "latestAt": "2026-12-07T00:00:00.000Z",
+        "d30": 9,
+        "d90": null,
+        "firstAt": "2026-10-26T00:00:00.000Z",
+        "series": [
+          [
+            "2026-10-26T00:00:00.000Z",
+            2
+          ],
+          [
+            "2026-11-02T00:00:00.000Z",
+            9
+          ],
+          [
+            "2026-11-09T00:00:00.000Z",
+            9
+          ],
+          [
+            "2026-11-16T00:00:00.000Z",
+            10
+          ],
+          [
+            "2026-11-23T00:00:00.000Z",
+            12
+          ],
+          [
+            "2026-11-30T00:00:00.000Z",
+            12
+          ],
+          [
+            "2026-12-07T00:00:00.000Z",
+            12
+          ]
+        ]
+      },
+      "dailyVolume": [
+        [
+          "2026-10-27T00:00:00.000Z",
+          425.34827429210634
+        ],
+        [
+          "2026-10-28T00:00:00.000Z",
+          12.583216124845867
+        ],
+        [
+          "2026-10-29T00:00:00.000Z",
+          0.23066130041610897
+        ],
+        [
+          "2026-11-13T00:00:00.000Z",
+          7.08827139031332
+        ],
+        [
+          "2026-11-14T00:00:00.000Z",
+          403.34909751531296
+        ],
+        [
+          "2026-11-17T00:00:00.000Z",
+          38.962214587621304
+        ],
+        [
+          "2026-11-20T00:00:00.000Z",
+          0.5077276605308889
+        ],
+        [
+          "2026-11-21T00:00:00.000Z",
+          1.0169803631009098
+        ],
+        [
+          "2026-11-23T00:00:00.000Z",
+          39.8758181431067
+        ],
+        [
+          "2026-11-24T00:00:00.000Z",
+          0.830684060896588
+        ],
+        [
+          "2026-11-27T00:00:00.000Z",
+          0.5612541768311239
+        ],
+        [
+          "2026-12-04T00:00:00.000Z",
+          6.21350195362468
+        ],
+        [
+          "2026-12-07T00:00:00.000Z",
+          0.160820656519792
+        ],
+        [
+          "2026-12-09T00:00:00.000Z",
+          0.8780368204730169
+        ]
+      ],
+      "geckoterminalUrl": "https://www.geckoterminal.com/robinhood/tokens/0x7b5026cfcb4de0cf3d9a39fe2a541514b71437a2",
+      "gaps": [],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/robinhood/tokens/0x7b5026cfcb4de0cf3d9a39fe2a541514b71437a2?include=top_pools",
+          "fetchedAt": "2026-12-10T08:36:24.514Z"
+        },
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/robinhood/tokens/0x7b5026cfcb4de0cf3d9a39fe2a541514b71437a2/holders_chart?days=max",
+          "fetchedAt": "2026-12-10T08:36:28.334Z"
+        },
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/robinhood/tokens/0x7b5026cfcb4de0cf3d9a39fe2a541514b71437a2/ohlcv/day?limit=90",
+          "fetchedAt": "2026-12-10T08:36:28.355Z"
+        }
+      ]
+    },
+    {
+      "network": "bsc",
+      "networkName": "BNB Chain",
+      "assetPlatform": "binance-smart-chain",
+      "address": "0xd7df5863a3e742f0c767768cdfcb63f09e0422f6",
+      "isSolana": false,
+      "liquidityUsd": 1231.1714878292,
+      "volume24hUsd": 0,
+      "topPool": {
+        "address": "0x339b0eeb555641ea75ce955f04ec11f6b972263586f3b36e7025a09cfbee4064",
+        "name": "METAon / USDT 10.1%",
+        "dexId": "uniswap-v4-bsc"
+      },
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/bsc/tokens/0xd7df5863a3e742f0c767768cdfcb63f09e0422f6",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/bsc/tokens/0xd7df5863a3e742f0c767768cdfcb63f09e0422f6?include=top_pools",
+          "fetchedAt": "2026-12-10T08:36:24.186Z"
+        }
+      ]
+    },
+    {
+      "network": "hyperevm",
+      "networkName": "HyperEVM",
+      "assetPlatform": "hyperevm",
+      "address": "0x46fa18ffe2707bbecc46d457d40efbe6b932f711",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/hyperevm/tokens/0x46fa18ffe2707bbecc46d457d40efbe6b932f711",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/hyperevm/tokens/0x46fa18ffe2707bbecc46d457d40efbe6b932f711?include=top_pools",
+          "fetchedAt": "2026-12-10T08:36:24.513Z"
+        }
+      ]
+    }
+  ],
+  "mint": {
+    "mint": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+    "program": "token-2022",
+    "supplyRaw": "825139543701",
+    "decimals": 9,
+    "supply": 825.139543701,
+    "mintAuthority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+    "freezeAuthority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+    "bridge": {
+      "kind": "authority",
+      "authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+      "authorityOwnerProgram": null,
+      "authorityOwnerLabel": null
+    },
+    "supplyValueUsd": 531579.6482384952,
+    "slot": 479734621,
+    "checkedAt": "2026-12-10T08:36:22.783Z",
+    "error": null
+  },
+  "metrics": {
+    "solLiquidityShare": 4.960803323048045e-7,
+    "solVolumeShare24h": 0,
+    "solHolderShare": 0.31673819742489273,
+    "solHolderShare90dAgo": 0.22633297062023938,
+    "solHolderGrowth90d": 0.7740384615384615,
+    "topOtherHolderGrowth90d": 0.1195499296765119,
+    "solVolumeShare30d": null,
+    "solVolumeSharePrev30d": null,
+    "solSupplyValueUsd": 531579.6482384952,
+    "bridgedValueUsd": null,
+    "idleMultiple": 1380778.6603905172,
+    "chainsCompared": 4,
+    "holderShareChains": [
+      "solana",
+      "eth"
+    ]
+  },
+  "regime": "ghost-bridge",
+  "regimeReasons": [
+    "Solana holds <0.1% of METAON's DEX liquidity (ghost line: 2%)",
+    "Solana holds 0.0% of METAON's 24h DEX volume (ghost line: 2%)"
+  ],
+  "flags": [],
+  "generatedAt": "2026-12-10T08:36:28.749Z",
+  "reportHash": "4f1b1927bce377bef88942e61ce85af4782be49828bc5e96e095e6000fe6cab4"
+}

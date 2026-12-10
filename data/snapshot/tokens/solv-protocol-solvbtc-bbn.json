@@ -1,0 +1,905 @@
+{
+  "id": "solv-protocol-solvbtc-bbn",
+  "symbol": "xsolvbtc",
+  "name": "Solv Protocol Staked BTC",
+  "image": "https://coin-images.coingecko.com/coins/images/39384/large/xSolvBTC.png?1744170824",
+  "marketCapUsd": 44883391,
+  "marketCapRank": null,
+  "priceUsd": 48032,
+  "categories": [
+    "Crypto-Backed Tokens",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Avalanche Ecosystem",
+    "Polygon Ecosystem",
+    "Arbitrum Ecosystem",
+    "Liquid Staking Tokens",
+    "Ethereum Ecosystem",
+    "Mantle Ecosystem",
+    "Linea Ecosystem",
+    "Base Ecosystem",
+    "Restaking",
+    "Berachain Ecosystem",
+    "Stellar Ecosystem",
+    "Merlin Chain Ecosystem",
+    "Rootstock Ecosystem",
+    "Sonic Ecosystem",
+    "Sei Network Ecosystem",
+    "Ink Ecosystem",
+    "Soneium Ecosystem",
+    "HyperEVM Ecosystem",
+    "Corn Ecosystem",
+    "Liquid Staked BTC",
+    "Monad Ecosystem",
+    "BOB Network Ecosystem"
+  ],
+  "group": "liquid-staking",
+  "primaryPlatform": "binance-smart-chain",
+  "origin": {
+    "platform": "binance-smart-chain",
+    "evidence": "coingecko-primary-platform",
+    "detail": "Coingecko primary platform: binance-smart-chain",
+    "earliestPoolByNetwork": {
+      "solana": null,
+      "berachain": null,
+      "bob-network": "2024-10-21T09:15:26Z",
+      "rootstock": null,
+      "bsc": "2024-07-17T10:31:16Z",
+      "soneium": "2025-02-20T15:29:07Z",
+      "eth": "2025-01-10T04:29:11Z",
+      "arbitrum": null,
+      "base": null,
+      "avax": null,
+      "mantle": null,
+      "sonic": null,
+      "linea": null,
+      "polygon_pos": null,
+      "sei-evm": null,
+      "taiko": null,
+      "hyperevm": null,
+      "ink": null,
+      "merlin-chain": null,
+      "monad": null,
+      "stellar": null
+    },
+    "disputed": false
+  },
+  "solana": {
+    "network": "solana",
+    "networkName": "Solana",
+    "assetPlatform": "solana",
+    "address": "SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4",
+    "isSolana": true,
+    "liquidityUsd": 0,
+    "volume24hUsd": 0,
+    "topPool": null,
+    "holders": {
+      "latest": 1,
+      "latestAt": "2026-12-07T00:00:00.000Z",
+      "d30": null,
+      "d90": null,
+      "firstAt": "2026-11-30T00:00:00.000Z",
+      "series": [
+        [
+          "2026-11-30T00:00:00.000Z",
+          1
+        ],
+        [
+          "2026-12-07T00:00:00.000Z",
+          1
+        ]
+      ]
+    },
+    "dailyVolume": null,
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4",
+    "gaps": [
+      "No Solana pools indexed by GeckoTerminal",
+      "ohlcv/day unavailable (404)"
+    ],
+    "sources": [
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4?include=top_pools",
+        "fetchedAt": "2026-12-10T08:32:40.431Z"
+      },
+      {
+        "provider": "solana-rpc",
+        "path": "getAccountInfo SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4",
+        "fetchedAt": "2026-12-10T08:32:39.261Z"
+      },
+      {
+        "provider": "solana-rpc",
+        "path": "getAccountInfo DcUZY1UdSc5mFT97wvfcDu7PB7ax5XJN62efdb4F6eW6",
+        "fetchedAt": "2026-12-10T08:32:39.522Z"
+      },
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4/holders_chart?days=max",
+        "fetchedAt": "2026-12-10T08:32:44.266Z"
+      },
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4/ohlcv/day?limit=90",
+        "fetchedAt": "2026-12-10T08:32:44.425Z"
+      }
+    ]
+  },
+  "others": [
+    {
+      "network": "berachain",
+      "networkName": "Berachain",
+      "assetPlatform": "berachain",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 803853.6745918221,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": {
+        "latest": 1650,
+        "latestAt": "2026-12-07T00:00:00.000Z",
+        "d30": 1678,
+        "d90": 1678,
+        "firstAt": "2025-02-03T00:00:00.000Z",
+        "series": [
+          [
+            "2025-02-03T00:00:00.000Z",
+            25
+          ],
+          [
+            "2025-02-10T00:00:00.000Z",
+            25
+          ],
+          [
+            "2025-02-17T00:00:00.000Z",
+            29
+          ],
+          [
+            "2025-02-24T00:00:00.000Z",
+            73
+          ],
+          [
+            "2025-03-03T00:00:00.000Z",
+            107
+          ],
+          [
+            "2025-03-10T00:00:00.000Z",
+            305
+          ],
+          [
+            "2025-03-17T00:00:00.000Z",
+            369
+          ],
+          [
+            "2025-03-24T00:00:00.000Z",
+            476
+          ],
+          [
+            "2025-03-31T00:00:00.000Z",
+            736
+          ],
+          [
+            "2025-04-07T00:00:00.000Z",
+            955
+          ],
+          [
+            "2025-04-14T00:00:00.000Z",
+            1111
+          ],
+          [
+            "2025-04-21T00:00:00.000Z",
+            1158
+          ],
+          [
+            "2025-04-28T00:00:00.000Z",
+            1157
+          ],
+          [
+            "2025-05-05T00:00:00.000Z",
+            1153
+          ],
+          [
+            "2025-05-12T00:00:00.000Z",
+            1198
+          ],
+          [
+            "2025-05-19T00:00:00.000Z",
+            1218
+          ],
+          [
+            "2025-05-26T00:00:00.000Z",
+            1225
+          ],
+          [
+            "2025-06-02T00:00:00.000Z",
+            1234
+          ],
+          [
+            "2025-06-09T00:00:00.000Z",
+            1303
+          ],
+          [
+            "2025-06-16T00:00:00.000Z",
+            1375
+          ],
+          [
+            "2025-06-23T00:00:00.000Z",
+            1450
+          ],
+          [
+            "2025-06-30T00:00:00.000Z",
+            1459
+          ],
+          [
+            "2025-07-07T00:00:00.000Z",
+            1462
+          ],
+          [
+            "2025-07-14T00:00:00.000Z",
+            1496
+          ],
+          [
+            "2025-07-21T00:00:00.000Z",
+            1569
+          ],
+          [
+            "2025-07-28T00:00:00.000Z",
+            1563
+          ],
+          [
+            "2025-08-04T00:00:00.000Z",
+            1573
+          ],
+          [
+            "2025-08-11T00:00:00.000Z",
+            1581
+          ],
+          [
+            "2025-08-18T00:00:00.000Z",
+            1605
+          ],
+          [
+            "2025-08-25T00:00:00.000Z",
+            1761
+          ],
+          [
+            "2025-09-01T00:00:00.000Z",
+            1746
+          ],
+          [
+            "2025-09-08T00:00:00.000Z",
+            1738
+          ],
+          [
+            "2025-09-15T00:00:00.000Z",
+            1730
+          ],
+          [
+            "2025-09-22T00:00:00.000Z",
+            1727
+          ],
+          [
+            "2025-09-29T00:00:00.000Z",
+            1720
+          ],
+          [
+            "2025-10-06T00:00:00.000Z",
+            1717
+          ],
+          [
+            "2025-10-13T00:00:00.000Z",
+            1718
+          ],
+          [
+            "2025-10-20T00:00:00.000Z",
+            1717
+          ],
+          [
+            "2025-10-27T00:00:00.000Z",
+            1716
+          ],
+          [
+            "2025-11-03T00:00:00.000Z",
+            1714
+          ],
+          [
+            "2025-11-10T00:00:00.000Z",
+            1712
+          ],
+          [
+            "2025-11-17T00:00:00.000Z",
+            1707
+          ],
+          [
+            "2025-11-24T00:00:00.000Z",
+            1706
+          ],
+          [
+            "2025-12-01T00:00:00.000Z",
+            1703
+          ],
+          [
+            "2026-01-12T00:00:00.000Z",
+            1699
+          ],
+          [
+            "2026-02-16T00:00:00.000Z",
+            1689
+          ],
+          [
+            "2026-03-30T00:00:00.000Z",
+            1689
+          ],
+          [
+            "2026-04-27T00:00:00.000Z",
+            1685
+          ],
+          [
+            "2026-05-04T00:00:00.000Z",
+            1685
+          ],
+          [
+            "2026-05-11T00:00:00.000Z",
+            1686
+          ],
+          [
+            "2026-07-27T00:00:00.000Z",
+            1678
+          ],
+          [
+            "2026-08-03T00:00:00.000Z",
+            1678
+          ],
+          [
+            "2026-08-31T00:00:00.000Z",
+            1678
+          ],
+          [
+            "2026-10-26T00:00:00.000Z",
+            1678
+          ],
+          [
+            "2026-11-09T00:00:00.000Z",
+            1678
+          ],
+          [
+            "2026-11-30T00:00:00.000Z",
+            1678
+          ],
+          [
+            "2026-12-07T00:00:00.000Z",
+            1650
+          ]
+        ]
+      },
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/berachain/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "ohlcv/day unavailable (404)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/berachain/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:40.812Z"
+        },
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/berachain/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c/holders_chart?days=max",
+          "fetchedAt": "2026-12-10T08:32:44.565Z"
+        },
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/berachain/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c/ohlcv/day?limit=90",
+          "fetchedAt": "2026-12-10T08:32:44.566Z"
+        }
+      ]
+    },
+    {
+      "network": "bob-network",
+      "networkName": "BOB Network",
+      "assetPlatform": "bob-network",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 4329.799879724965,
+      "volume24hUsd": 0,
+      "topPool": {
+        "address": "0xb091ed2491a179a9f14a34f88587cd08195e592c",
+        "name": "SolvBTC / SolvBTC.BBN 0.05%",
+        "dexId": "oku-trade-bob-network"
+      },
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/bob-network/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/bob-network/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:42.892Z"
+        }
+      ]
+    },
+    {
+      "network": "rootstock",
+      "networkName": "Rootstock",
+      "assetPlatform": "rootstock",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 1604.0430519206777,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/rootstock/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/rootstock/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.652Z"
+        }
+      ]
+    },
+    {
+      "network": "bsc",
+      "networkName": "BNB Chain",
+      "assetPlatform": "binance-smart-chain",
+      "address": "0x1346b618dc92810ec74163e4c27004c921d446a5",
+      "isSolana": false,
+      "liquidityUsd": 518.5649279419418,
+      "volume24hUsd": 5.3249302676,
+      "topPool": {
+        "address": "0x5a5ca75147550079411f6f543b729a4beab4dfeb",
+        "name": "SolvBTC.BBN / SolvBTC 0.05%",
+        "dexId": "pancakeswap-v3-bsc"
+      },
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/bsc/tokens/0x1346b618dc92810ec74163e4c27004c921d446a5",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/bsc/tokens/0x1346b618dc92810ec74163e4c27004c921d446a5?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:40.535Z"
+        }
+      ]
+    },
+    {
+      "network": "soneium",
+      "networkName": "Soneium",
+      "assetPlatform": "soneium",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 320.2400470944667,
+      "volume24hUsd": 17.5840604886,
+      "topPool": {
+        "address": "0x106a57a0fa68effac29cbf046b60cc857c3f0982",
+        "name": "WBTC / SolvBTC.BBN 0.05%",
+        "dexId": "sonex"
+      },
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/soneium/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/soneium/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.224Z"
+        }
+      ]
+    },
+    {
+      "network": "eth",
+      "networkName": "Ethereum",
+      "assetPlatform": "ethereum",
+      "address": "0xd9d920aa40f578ab794426f5c90f6c731d159def",
+      "isSolana": false,
+      "liquidityUsd": 113.69804865802146,
+      "volume24hUsd": 0,
+      "topPool": {
+        "address": "0x8cd64380b991e6d67424b9ae30fd2048947d7ffe",
+        "name": "SolvBTC / SolvBTC.BBN",
+        "dexId": "uniswap_v2"
+      },
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0xd9d920aa40f578ab794426f5c90f6c731d159def",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/eth/tokens/0xd9d920aa40f578ab794426f5c90f6c731d159def?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:42.891Z"
+        }
+      ]
+    },
+    {
+      "network": "arbitrum",
+      "networkName": "Arbitrum",
+      "assetPlatform": "arbitrum-one",
+      "address": "0x346c574c56e1a4aaa8dc88cda8f7eb12b39947ab",
+      "isSolana": false,
+      "liquidityUsd": 75.6851686626905,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/arbitrum/tokens/0x346c574c56e1a4aaa8dc88cda8f7eb12b39947ab",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/arbitrum/tokens/0x346c574c56e1a4aaa8dc88cda8f7eb12b39947ab?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.997Z"
+        }
+      ]
+    },
+    {
+      "network": "base",
+      "networkName": "Base",
+      "assetPlatform": "base",
+      "address": "0xc26c9099bd3789107888c35bb41178079b282561",
+      "isSolana": false,
+      "liquidityUsd": 60.90376643358131,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/base/tokens/0xc26c9099bd3789107888c35bb41178079b282561",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/base/tokens/0xc26c9099bd3789107888c35bb41178079b282561?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.859Z"
+        }
+      ]
+    },
+    {
+      "network": "avax",
+      "networkName": "Avalanche",
+      "assetPlatform": "avalanche",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 18.157421058733476,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/avax/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/avax/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:42.891Z"
+        }
+      ]
+    },
+    {
+      "network": "mantle",
+      "networkName": "Mantle",
+      "assetPlatform": "mantle",
+      "address": "0x1d40bafc49c37cda49f2a5427e2fb95e1e3fcf20",
+      "isSolana": false,
+      "liquidityUsd": 0.05933776940998219,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/mantle/tokens/0x1d40bafc49c37cda49f2a5427e2fb95e1e3fcf20",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/mantle/tokens/0x1d40bafc49c37cda49f2a5427e2fb95e1e3fcf20?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.003Z"
+        }
+      ]
+    },
+    {
+      "network": "sonic",
+      "networkName": "Sonic",
+      "assetPlatform": "sonic",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 0.0509615464939204,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/sonic/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/sonic/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.358Z"
+        }
+      ]
+    },
+    {
+      "network": "linea",
+      "networkName": "Linea",
+      "assetPlatform": "linea",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 0,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/linea/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/linea/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:43.059Z"
+        }
+      ]
+    },
+    {
+      "network": "polygon_pos",
+      "networkName": "Polygon POS",
+      "assetPlatform": "polygon-pos",
+      "address": "0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "isSolana": false,
+      "liquidityUsd": 0,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/polygon_pos/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/polygon_pos/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.784Z"
+        }
+      ]
+    },
+    {
+      "network": "sei-evm",
+      "networkName": "Sei V2",
+      "assetPlatform": "sei-v2",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 0,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/sei-evm/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/sei-evm/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.125Z"
+        }
+      ]
+    },
+    {
+      "network": "taiko",
+      "networkName": "Taiko",
+      "assetPlatform": "taiko",
+      "address": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "isSolana": false,
+      "liquidityUsd": 0,
+      "volume24hUsd": 0,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/taiko/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c",
+      "gaps": [
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/taiko/tokens/0xcc0966d8418d412c599a6421b760a847eb169a8c?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.653Z"
+        }
+      ]
+    },
+    {
+      "network": "hyperevm",
+      "networkName": "HyperEVM",
+      "assetPlatform": "hyperevm",
+      "address": "0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/hyperevm/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/hyperevm/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.125Z"
+        }
+      ]
+    },
+    {
+      "network": "ink",
+      "networkName": "Ink",
+      "assetPlatform": "ink",
+      "address": "0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/ink/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/ink/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.225Z"
+        }
+      ]
+    },
+    {
+      "network": "merlin-chain",
+      "networkName": "Merlin Chain",
+      "assetPlatform": "merlin-chain",
+      "address": "0x1760900aca15b90fa2eca70ce4b4ec441c2cf6c5",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/merlin-chain/tokens/0x1760900aca15b90fa2eca70ce4b4ec441c2cf6c5",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/merlin-chain/tokens/0x1760900aca15b90fa2eca70ce4b4ec441c2cf6c5?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:41.570Z"
+        }
+      ]
+    },
+    {
+      "network": "monad",
+      "networkName": "Monad",
+      "assetPlatform": "monad",
+      "address": "0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/monad/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/monad/tokens/0xc99f5c922dae05b6e2ff83463ce705ef7c91f077?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:42.890Z"
+        }
+      ]
+    },
+    {
+      "network": "stellar",
+      "networkName": "Stellar",
+      "assetPlatform": "stellar",
+      "address": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/stellar/tokens/CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/stellar/tokens/CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J?include=top_pools",
+          "fetchedAt": "2026-12-10T08:32:42.891Z"
+        }
+      ]
+    }
+  ],
+  "mint": {
+    "mint": "SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4",
+    "program": "spl-token",
+    "supplyRaw": "6",
+    "decimals": 8,
+    "supply": 6e-8,
+    "mintAuthority": "DcUZY1UdSc5mFT97wvfcDu7PB7ax5XJN62efdb4F6eW6",
+    "freezeAuthority": "4cPFyaxcDbXozAHtQB2s6Z4yHuCJCdwEHeNnWdmRLCLh",
+    "bridge": {
+      "kind": "authority",
+      "authority": "DcUZY1UdSc5mFT97wvfcDu7PB7ax5XJN62efdb4F6eW6",
+      "authorityOwnerProgram": null,
+      "authorityOwnerLabel": null
+    },
+    "supplyValueUsd": 0.0028819199999999996,
+    "slot": 479733582,
+    "checkedAt": "2026-12-10T08:32:39.261Z",
+    "error": null
+  },
+  "metrics": {
+    "solLiquidityShare": 0,
+    "solVolumeShare24h": 0,
+    "solHolderShare": null,
+    "solHolderShare90dAgo": null,
+    "solHolderGrowth90d": null,
+    "topOtherHolderGrowth90d": -0.016686531585220488,
+    "solVolumeShare30d": null,
+    "solVolumeSharePrev30d": null,
+    "solSupplyValueUsd": 0.0028819199999999996,
+    "bridgedValueUsd": null,
+    "idleMultiple": null,
+    "chainsCompared": 16,
+    "holderShareChains": []
+  },
+  "regime": "ghost-bridge",
+  "regimeReasons": [
+    "Solana holds 0.0% of XSOLVBTC's DEX liquidity (ghost line: 2%)",
+    "Solana holds 0.0% of XSOLVBTC's 24h DEX volume (ghost line: 2%)"
+  ],
+  "flags": [
+    "no-solana-pools"
+  ],
+  "generatedAt": "2026-12-10T08:32:44.879Z",
+  "reportHash": "23e6fc890a42fae82cc638a9840619df0c7815e9037ad11db6b59f778582d5dd"
+}

@@ -1,0 +1,365 @@
+{
+  "id": "usdgo",
+  "symbol": "usdgo",
+  "name": "USDGO",
+  "image": "https://coin-images.coingecko.com/coins/images/102172077/large/USDGO_Primary_Icon.png?1789694084",
+  "marketCapUsd": 971033790,
+  "marketCapRank": 64,
+  "priceUsd": 1,
+  "categories": [
+    "Stablecoins",
+    "USD Stablecoin",
+    "Solana Ecosystem",
+    "Ethereum Ecosystem",
+    "Morph L2 Ecosystem"
+  ],
+  "group": "stablecoin",
+  "primaryPlatform": "solana",
+  "origin": {
+    "platform": "solana",
+    "evidence": "coingecko-primary-platform",
+    "detail": "Coingecko primary platform: solana",
+    "earliestPoolByNetwork": {
+      "solana": "2026-10-12T08:12:43Z",
+      "eth": null,
+      "morph-l2": null
+    },
+    "disputed": false
+  },
+  "solana": {
+    "network": "solana",
+    "networkName": "Solana",
+    "assetPlatform": "solana",
+    "address": "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+    "isSolana": true,
+    "liquidityUsd": 3803563.7463060105,
+    "volume24hUsd": 499444.586871719,
+    "topPool": {
+      "address": "B5UUGqshnzEp5XzkbnMn64rpJy5WMFJFU2JP8zd1yBX8",
+      "name": "USDGO / USDC",
+      "dexId": "jup-lend-amm"
+    },
+    "holders": {
+      "latest": 516,
+      "latestAt": "2026-12-07T00:00:00.000Z",
+      "d30": 338,
+      "d90": null,
+      "firstAt": "2026-10-12T00:00:00.000Z",
+      "series": [
+        [
+          "2026-10-12T00:00:00.000Z",
+          285
+        ],
+        [
+          "2026-10-19T00:00:00.000Z",
+          308
+        ],
+        [
+          "2026-10-26T00:00:00.000Z",
+          319
+        ],
+        [
+          "2026-11-02T00:00:00.000Z",
+          338
+        ],
+        [
+          "2026-11-09T00:00:00.000Z",
+          377
+        ],
+        [
+          "2026-11-16T00:00:00.000Z",
+          389
+        ],
+        [
+          "2026-11-23T00:00:00.000Z",
+          427
+        ],
+        [
+          "2026-11-30T00:00:00.000Z",
+          457
+        ],
+        [
+          "2026-12-07T00:00:00.000Z",
+          516
+        ]
+      ]
+    },
+    "dailyVolume": [
+      [
+        "2026-10-12T00:00:00.000Z",
+        42.111234403344596
+      ],
+      [
+        "2026-10-15T00:00:00.000Z",
+        55.752683790734494
+      ],
+      [
+        "2026-10-20T00:00:00.000Z",
+        500.33358457988095
+      ],
+      [
+        "2026-10-21T00:00:00.000Z",
+        10933.6764718617
+      ],
+      [
+        "2026-10-22T00:00:00.000Z",
+        90.05596675076279
+      ],
+      [
+        "2026-10-23T00:00:00.000Z",
+        2.5948928247221295
+      ],
+      [
+        "2026-10-24T00:00:00.000Z",
+        64.82119136120232
+      ],
+      [
+        "2026-10-25T00:00:00.000Z",
+        2035.21999420665
+      ],
+      [
+        "2026-10-26T00:00:00.000Z",
+        2585.6475381462014
+      ],
+      [
+        "2026-10-27T00:00:00.000Z",
+        40.23901695012519
+      ],
+      [
+        "2026-10-29T00:00:00.000Z",
+        2.0190404170189997
+      ],
+      [
+        "2026-10-30T00:00:00.000Z",
+        1094.3210607184833
+      ],
+      [
+        "2026-11-01T00:00:00.000Z",
+        0.36751941356384576
+      ],
+      [
+        "2026-11-02T00:00:00.000Z",
+        101.21128170160385
+      ],
+      [
+        "2026-11-04T00:00:00.000Z",
+        23.967898146625497
+      ],
+      [
+        "2026-11-07T00:00:00.000Z",
+        616.3544325054158
+      ],
+      [
+        "2026-11-12T00:00:00.000Z",
+        165914.4426649748
+      ],
+      [
+        "2026-11-13T00:00:00.000Z",
+        6042.627935009572
+      ],
+      [
+        "2026-11-21T00:00:00.000Z",
+        505145.93657934136
+      ],
+      [
+        "2026-11-22T00:00:00.000Z",
+        3539.769473825218
+      ],
+      [
+        "2026-11-23T00:00:00.000Z",
+        37966.57295220911
+      ],
+      [
+        "2026-11-24T00:00:00.000Z",
+        106526.36950537284
+      ],
+      [
+        "2026-11-25T00:00:00.000Z",
+        495416.02071059705
+      ],
+      [
+        "2026-11-26T00:00:00.000Z",
+        18074.885398030186
+      ],
+      [
+        "2026-11-27T00:00:00.000Z",
+        19559.06620762061
+      ],
+      [
+        "2026-11-28T00:00:00.000Z",
+        517.3586526353662
+      ],
+      [
+        "2026-11-29T00:00:00.000Z",
+        111295.28048839222
+      ],
+      [
+        "2026-11-30T00:00:00.000Z",
+        1086800.8125166832
+      ],
+      [
+        "2026-12-01T00:00:00.000Z",
+        2055743.4467840656
+      ],
+      [
+        "2026-12-02T00:00:00.000Z",
+        121969.8932755427
+      ],
+      [
+        "2026-12-03T00:00:00.000Z",
+        910002.1022710385
+      ],
+      [
+        "2026-12-04T00:00:00.000Z",
+        579113.1863326065
+      ],
+      [
+        "2026-12-05T00:00:00.000Z",
+        203601.21360320784
+      ],
+      [
+        "2026-12-06T00:00:00.000Z",
+        781783.1256817818
+      ],
+      [
+        "2026-12-07T00:00:00.000Z",
+        316538.50809580064
+      ],
+      [
+        "2026-12-08T00:00:00.000Z",
+        653589.2704014517
+      ],
+      [
+        "2026-12-09T00:00:00.000Z",
+        536869.0386362809
+      ],
+      [
+        "2026-12-10T00:00:00.000Z",
+        76683.88006814008
+      ]
+    ],
+    "geckoterminalUrl": "https://www.geckoterminal.com/solana/tokens/72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+    "gaps": [],
+    "sources": [
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu?include=top_pools",
+        "fetchedAt": "2026-12-10T08:29:30.944Z"
+      },
+      {
+        "provider": "solana-rpc",
+        "path": "getAccountInfo 72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+        "fetchedAt": "2026-12-10T08:29:30.155Z"
+      },
+      {
+        "provider": "solana-rpc",
+        "path": "getAccountInfo C2QJ4HKLWzWRNprAmKoyd6YqXouVHFZuLKujdqtF4ZDt",
+        "fetchedAt": "2026-12-10T08:29:30.677Z"
+      },
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu/holders_chart?days=max",
+        "fetchedAt": "2026-12-10T08:29:35.495Z"
+      },
+      {
+        "provider": "coingecko",
+        "path": "GET /onchain/networks/solana/tokens/72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu/ohlcv/day?limit=90",
+        "fetchedAt": "2026-12-10T08:29:35.571Z"
+      }
+    ]
+  },
+  "others": [
+    {
+      "network": "eth",
+      "networkName": "Ethereum",
+      "assetPlatform": "ethereum",
+      "address": "0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/eth/tokens/0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/eth/tokens/0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5?include=top_pools",
+          "fetchedAt": "2026-12-10T08:29:30.944Z"
+        }
+      ]
+    },
+    {
+      "network": "morph-l2",
+      "networkName": "Morph L2",
+      "assetPlatform": "morph-l2",
+      "address": "0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5",
+      "isSolana": false,
+      "liquidityUsd": null,
+      "volume24hUsd": null,
+      "topPool": null,
+      "holders": null,
+      "dailyVolume": null,
+      "geckoterminalUrl": "https://www.geckoterminal.com/morph-l2/tokens/0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5",
+      "gaps": [
+        "Token endpoint returned no total_reserve_in_usd",
+        "Token endpoint returned no 24h volume",
+        "Holders and daily volume not fetched (liquidity below $10,000 threshold)"
+      ],
+      "sources": [
+        {
+          "provider": "coingecko",
+          "path": "GET /onchain/networks/morph-l2/tokens/0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5?include=top_pools",
+          "fetchedAt": "2026-12-10T08:29:31.050Z"
+        }
+      ]
+    }
+  ],
+  "mint": {
+    "mint": "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+    "program": "token-2022",
+    "supplyRaw": "994462847608287",
+    "decimals": 6,
+    "supply": 994462847.608287,
+    "mintAuthority": "C2QJ4HKLWzWRNprAmKoyd6YqXouVHFZuLKujdqtF4ZDt",
+    "freezeAuthority": "FiV6goxf5fYfw9y7XwuG8bVAG6bqTb1sR1rrLomjkXa3",
+    "bridge": {
+      "kind": "authority",
+      "authority": "C2QJ4HKLWzWRNprAmKoyd6YqXouVHFZuLKujdqtF4ZDt",
+      "authorityOwnerProgram": "11111111111111111111111111111111",
+      "authorityOwnerLabel": "System Program (wallet)"
+    },
+    "supplyValueUsd": 994462847.608287,
+    "slot": 479732702,
+    "checkedAt": "2026-12-10T08:29:30.155Z",
+    "error": null
+  },
+  "metrics": {
+    "solLiquidityShare": 1,
+    "solVolumeShare24h": 1,
+    "solHolderShare": null,
+    "solHolderShare90dAgo": null,
+    "solHolderGrowth90d": null,
+    "topOtherHolderGrowth90d": null,
+    "solVolumeShare30d": null,
+    "solVolumeSharePrev30d": null,
+    "solSupplyValueUsd": 994462847.608287,
+    "bridgedValueUsd": null,
+    "idleMultiple": 261.45554904242135,
+    "chainsCompared": 1,
+    "holderShareChains": []
+  },
+  "regime": "solana-native",
+  "regimeReasons": [
+    "Origin is Solana (Coingecko primary platform: solana)",
+    "Solana holds 100.0% of USDGO's DEX liquidity"
+  ],
+  "flags": [],
+  "generatedAt": "2026-12-10T08:29:35.877Z",
+  "reportHash": "076e7197f854a0d1c320df204e4d0ac3e1f97a923ed4aed3c56db59ea84ed576"
+}
