@@ -8,18 +8,18 @@ ChainGravity measures that for 146 multi-chain tokens. It sets each token's Sola
 
 **Current snapshot (10 Dec 2026, 08:37 UTC).** Of 60 crypto tokens that expanded to Solana from another chain, 17 are ghost bridges: Solana holds under 2% of their DEX liquidity and of their trading. The median token keeps 11.6% of its liquidity on Solana. The cut-off matters, so the site gives the count at three of them: 11 at 1%, 17 at 2%, 22 at 5%.
 
-![Findings page: the ghost line strip plots every token by Solana's share of its DEX liquidity](docs/screenshots/findings.png)
+![Overview: headline finding, summary tiles and every token plotted by Solana's share of its DEX liquidity](docs/screenshots/overview.png)
 
 ## What's in the app
 
-- **Findings** (`/`). The ghost line strip places every token by Solana's share of its DEX liquidity. Ghost bridges are drawn hollow and dashed; tokens that started on Solana are drawn as rings. Below it is a sortable leaderboard you can filter by group (crypto, stablecoin, tokenized asset, liquid staking, wrapped).
-- **Token reports** (`/token/[id]`). Each token gets a page showing where its liquidity, volume and holders sit across chains, Solana's holder history set beside up to three other chains, and 30-day volume share. Each report also covers origin evidence, Wormhole verification, the list of upstream requests behind it, and a "Check it yourself" button for the devnet fingerprint. Every report also has a share card (Open Graph image).
-- **Your tokens** (`/holdings`). Paste a Solana wallet address, or connect a wallet (read only, nothing is signed). It lists which of your SPL tokens are in the study and where each one stands.
-- **Methods** (`/methods`). Explains the universe rule, every threshold, the formulas, what is excluded and why, and known limits.
+- **Overview** (`/`). The headline finding, a chart placing every token by Solana's share of its DEX liquidity, ranked views of the biggest ghost bridges and the biggest tokens that moved in, and a sortable table of every token with search, filters by group (crypto, stablecoin, tokenized asset, liquid staking, wrapped) and CSV export.
+- **Token reports** (`/token/[id]`). Each token gets a page showing where its liquidity, volume and holders sit across chains, Solana's holder history set beside up to three other chains, and 30-day volume share. Each report also covers origin evidence, Wormhole verification, the list of upstream requests behind it, and a "Verify on devnet" button for the devnet fingerprint. Every report also has a share card (Open Graph image).
+- **Your wallet** (`/holdings`). Paste a Solana wallet address, or connect a wallet (read only, nothing is signed). It lists which of your SPL tokens are in the study and where each one stands.
+- **Methodology** (`/methods`). Explains the universe rule, every threshold, the formulas, what is excluded and why, and known limits.
 
-| Token report | Your tokens | 375px, dark |
+| Token report | Your wallet | 375px |
 | --- | --- | --- |
-| ![LINK report: liquidity, volume and holders split across 20 chains](docs/screenshots/token-link.png) | ![Holdings check for a wallet holding LINK and USDC](docs/screenshots/your-tokens.png) | ![Findings strip on a phone in dark mode](docs/screenshots/mobile-dark.png) |
+| ![LINK report: liquidity, volume and holders split across 20 chains](docs/screenshots/token-link.png) | ![Holdings check for a wallet holding LINK and USDC](docs/screenshots/your-wallet.png) | ![Overview on a phone](docs/screenshots/mobile.png) |
 
 ## How regimes are assigned
 
@@ -57,7 +57,7 @@ The current snapshot made 2,710 CoinGecko requests with 0 failures. Every reques
 1. **Mint verification on mainnet (read only).** For every token, the pipeline reads the Solana mint account over RPC and confirms it is a real SPL Token or Token-2022 mint before the token enters the study. It records the decimals, the supply and the mint authority. That supply feeds the "value sitting on Solana" figure.
 2. **Wormhole verification.** When the mint authority is the Wormhole Token Bridge signer, the pipeline derives the bridge's wrapped-asset metadata account (`["meta", mint]` under `wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb`). It decodes the source chain and source token address, then checks them against CoinGecko's address for that chain. 15 tokens are Wormhole wraps; 14 match. For ELON, Wormhole points to a different Ethereum contract than CoinGecko does, and the report shows that disagreement.
 3. **Wallet holdings (read only).** `/api/holdings/[address]` calls `getTokenAccountsByOwner` for both token programs on mainnet and matches the mints against the study. No signing, no transactions, no funded wallet.
-4. **Report fingerprints on devnet.** Each report is hashed (sha256 of its canonical JSON). The hashes are written to Solana devnet as SPL Memo transactions, signed by `9m3tau575WMNerJZ4nvcr6oEhdmEBPJ9evAnc2aEXKsm`, in 38 transactions covering all 146 reports. Records are in [`data/anchors.json`](data/anchors.json). On any token page, "Check it yourself" fetches the transaction from devnet in your browser and recomputes the hash from the report on the page. This shows the report has not been edited since the snapshot. It does not show the data is right.
+4. **Report fingerprints on devnet.** Each report is hashed (sha256 of its canonical JSON). The hashes are written to Solana devnet as SPL Memo transactions, signed by `9m3tau575WMNerJZ4nvcr6oEhdmEBPJ9evAnc2aEXKsm`, in 38 transactions covering all 146 reports. Records are in [`data/anchors.json`](data/anchors.json). On any token page, "Verify on devnet" fetches the transaction from devnet in your browser and recomputes the hash from the report on the page. This shows the report has not been edited since the snapshot. It does not show the data is right.
 
 Nothing in ChainGravity spends real funds or needs a funded wallet from a visitor.
 
@@ -97,7 +97,7 @@ If your network blocks CoinGecko or Solana RPC, Node 24 can route through an HTT
 
 ```
 app/                 Next.js App Router pages, OG images, holdings API route
-components/          UI (ghost line strip, tug bars, charts, anchor check, holdings)
+components/          UI (liquidity chart, token table, chain bars, anchor check, holdings)
 lib/pipeline/        Snapshot pipeline: CoinGecko client, metrics, regimes, origin, grouping, hashing
 lib/solana/          Mainnet RPC client, Wormhole metadata decoding
 lib/anchor/          Canonical JSON, memo format, in-browser verification
