@@ -21,19 +21,13 @@ export function Attribution({ kind, className }: AttributionProps) {
           className={styles.link}
         >
           <span className={styles.label}>On-chain data powered by</span>
-          <picture className={styles.picture}>
-            <source
-              srcSet="/brand/GT-Lockup-1.svg"
-              media="(prefers-color-scheme: dark)"
-            />
-            <img
-              src="/brand/GT-Lockup.svg"
-              alt="GeckoTerminal"
-              width={105}
-              height={20}
-              className={styles.logoGt}
-            />
-          </picture>
+          <img
+            src="/brand/GT-Lockup-1.svg"
+            alt="GeckoTerminal"
+            width={105}
+            height={20}
+            className={styles.logoGt}
+          />
         </a>
       )}
 
@@ -45,19 +39,13 @@ export function Attribution({ kind, className }: AttributionProps) {
           className={styles.link}
         >
           <span className={styles.label}>Data powered by</span>
-          <picture className={styles.picture}>
-            <source
-              srcSet="/brand/CG-Lockup.svg"
-              media="(prefers-color-scheme: dark)"
-            />
-            <img
-              src="/brand/CG-Lockup-2.svg"
-              alt="CoinGecko"
-              width={91}
-              height={20}
-              className={styles.logoCg}
-            />
-          </picture>
+          <img
+            src="/brand/CG-Lockup.svg"
+            alt="CoinGecko"
+            width={91}
+            height={20}
+            className={styles.logoCg}
+          />
         </a>
       )}
     </div>

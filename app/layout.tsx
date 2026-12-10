@@ -1,32 +1,32 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { isUsingFixture } from "@/lib/data";
 import { getSiteUrl } from "@/lib/format";
 import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const inter = Inter({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-body",
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "ChainGravity: where multi-chain tokens actually live on Solana",
+    default: "ChainGravity — Solana Cross-Chain Liquidity & Bridge Observatory",
     template: "%s | ChainGravity",
   },
   description:
-    "Measuring whether multi-chain tokens on Solana carry real DEX liquidity, volume, and holders, or sit as ghost bridges.",
+    "Track whether multi-chain tokens on Solana carry real DEX liquidity, volume, and holders, or sit as ghost bridges.",
   openGraph: {
     siteName: "ChainGravity",
     type: "website",
@@ -49,7 +49,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en" className={`${bricolage.variable} ${ibmPlexSans.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
         <SiteShell showFixtureBanner={fixture}>{children}</SiteShell>
       </body>

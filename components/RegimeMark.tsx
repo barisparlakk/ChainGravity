@@ -1,4 +1,5 @@
 import type { Regime } from "@/lib/types";
+import { formatRegime } from "@/lib/format";
 
 interface RegimeMarkProps {
   regime: Regime;
@@ -6,12 +7,10 @@ interface RegimeMarkProps {
 }
 
 /**
- * One small symbol per regime, reused by the strip legend, the leaderboard and the
- * token report so colour is never the only cue (ghosts are hollow and dashed).
- * The shapes live once in <RegimeSprite /> and are referenced here, which keeps the
- * leaderboard's HTML small.
+ * Semantic status indicator reused across charts, filters, tables and token headers
+ * so colour is never the only differentiator.
  */
-export function RegimeMark({ regime, size = 14 }: RegimeMarkProps) {
+export function RegimeMark({ regime, size = 12 }: RegimeMarkProps) {
   return (
     <svg
       width={size}
@@ -23,6 +22,15 @@ export function RegimeMark({ regime, size = 14 }: RegimeMarkProps) {
     >
       <use href={`#regime-${regime}`} />
     </svg>
+  );
+}
+
+export function RegimeBadge({ regime }: { regime: Regime }) {
+  return (
+    <span className="regime-badge" data-regime={regime}>
+      <RegimeMark regime={regime} size={10} />
+      <span>{formatRegime(regime)}</span>
+    </span>
   );
 }
 
@@ -40,26 +48,47 @@ export function RegimeSprite() {
           <circle
             cx="7"
             cy="7"
-            r="5"
-            fill="var(--paper)"
-            stroke="var(--solana)"
-            strokeWidth="1.75"
-            strokeDasharray="2.4 2"
+            r="4.8"
+            fill="none"
+            stroke="var(--ghost)"
+            strokeWidth="1.8"
+            strokeDasharray="2.4 1.8"
           />
         </symbol>
         <symbol id="regime-outpost" viewBox="0 0 14 14">
-          <circle cx="7" cy="7" r="5" fill="var(--outpost)" stroke="var(--solana)" strokeWidth="1" />
+          <circle cx="7" cy="7" r="4.8" fill="var(--outpost)" />
         </symbol>
         <symbol id="regime-moved-in" viewBox="0 0 14 14">
-          <circle cx="7" cy="7" r="5.5" fill="var(--solana)" />
+          <circle cx="7" cy="7" r="5" fill="var(--moved-in)" />
         </symbol>
         <symbol id="regime-solana-native" viewBox="0 0 14 14">
-          <circle cx="7" cy="7" r="5.5" fill="var(--paper)" stroke="var(--solana)" strokeWidth="1.75" />
-          <circle cx="7" cy="7" r="2.2" fill="var(--solana)" />
+          <circle
+            cx="7"
+            cy="7"
+            r="5"
+            fill="none"
+            stroke="var(--native)"
+            strokeWidth="1.75"
+          />
+          <circle cx="7" cy="7" r="2.2" fill="var(--native)" />
         </symbol>
         <symbol id="regime-insufficient-data" viewBox="0 0 14 14">
-          <circle cx="7" cy="7" r="5" fill="none" stroke="var(--other)" strokeWidth="1.25" />
-          <line x1="4.4" y1="7" x2="9.6" y2="7" stroke="var(--other)" strokeWidth="1.25" />
+          <circle
+            cx="7"
+            cy="7"
+            r="4.8"
+            fill="none"
+            stroke="var(--text-muted)"
+            strokeWidth="1.3"
+          />
+          <line
+            x1="4.4"
+            y1="7"
+            x2="9.6"
+            y2="7"
+            stroke="var(--text-muted)"
+            strokeWidth="1.3"
+          />
         </symbol>
       </defs>
     </svg>
