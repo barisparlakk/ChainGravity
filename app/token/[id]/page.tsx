@@ -26,6 +26,7 @@ import {
   getSiteUrl,
 } from "@/lib/format";
 import { Attribution } from "@/components/Attribution";
+import { AnchorPanel } from "@/components/AnchorPanel";
 import { RegimeMark } from "@/components/RegimeMark";
 import { TokenAvatar } from "@/components/TokenAvatar";
 import { ShareControls } from "@/components/ShareControls";
@@ -646,14 +647,7 @@ export default async function TokenReportPage({ params }: PageProps) {
           )}
         </details>
 
-        <div className={styles.fingerprintRow}>
-          <span className={styles.fingerprintLabel}>
-            Report fingerprint (sha256)
-          </span>
-          <span className={`${styles.fingerprintHash} tabular`}>
-            {report.reportHash}
-          </span>
-        </div>
+        <AnchorPanel coinId={report.id} />
       </section>
     </article>
   );

@@ -1,0 +1,157 @@
+.panel {
+  margin-top: 1.75rem;
+  max-width: var(--measure);
+}
+
+.heading {
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  font-variation-settings: "opsz" 20, "wdth" 98;
+}
+
+.facts {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 0.2rem 1.5rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+
+.fact dt {
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 639px) {
+  .fact {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hash {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.check {
+  margin-top: 1.25rem;
+}
+
+.checkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.checkButton {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--solana);
+  border-radius: var(--radius-control);
+  background: var(--solana);
+  color: var(--solana-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.checkButton:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.checkButton:focus-visible {
+  outline: 2px solid var(--solana);
+  outline-offset: 3px;
+}
+
+.checkButton:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.checkHelp {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.result {
+  margin-top: 1rem;
+}
+
+.result:empty {
+  display: none;
+}
+
+.resultMatch,
+.resultMismatch {
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--solana);
+}
+
+.resultMismatch {
+  border-left-color: var(--warning);
+}
+
+.resultTitle {
+  margin: 0;
+  font-weight: 500;
+}
+
+.resultMismatch .resultTitle {
+  color: var(--warning);
+}
+
+.resultDetail {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.mismatchList {
+  margin: 0.6rem 0 0;
+  font-size: var(--text-sm);
+}
+
+.mismatchList dt {
+  color: var(--muted);
+}
+
+.mismatchList dd {
+  margin: 0 0 0.5rem;
+}
+
+.resultProblem {
+  margin: 0;
+  color: var(--warning);
+  font-size: 0.95rem;
+}
