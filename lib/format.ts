@@ -4,7 +4,13 @@ import type {
   Origin,
   Regime,
   SolanaMintCheck,
+  Thresholds,
 } from "./types";
+
+export type RegimeRuleThresholds = Pick<
+  Thresholds,
+  "ghostMaxShare" | "movedInMinShare" | "fadingHolderDrop"
+>;
 
 const MONTHS = [
   "Jan",
@@ -49,6 +55,14 @@ const PLATFORM_NAMES: Record<string, string> = {
   optimism: "Optimism",
   polygon: "Polygon",
   avax: "Avalanche",
+  polygon_pos: "Polygon",
+  ftm: "Fantom",
+  xdai: "Gnosis",
+  cro: "Cronos",
+  "sui-network": "Sui",
+  "starknet-alpha": "Starknet",
+  "sei-evm": "Sei",
+  "x-layer": "X Layer",
 };
 
 export function formatPlatform(platform: string | null | undefined): string {
@@ -102,6 +116,28 @@ export function formatRegime(regime: Regime): string {
       return "Solana-native";
     case "insufficient-data":
       return "Insufficient data";
+  }
+}
+
+/**
+ * The classification rule for a regime, in plain words. Mirrors
+ * lib/pipeline/regime.ts: liquidity and 24h volume both count, not liquidity alone.
+ */
+export function formatRegimeRule(regime: Regime, thresholds: RegimeRuleThresholds): string {
+  const ghost = formatThresholdPct(thresholds.ghostMaxShare);
+  const movedIn = formatThresholdPct(thresholds.movedInMinShare);
+  const fading = formatThresholdPct(Math.abs(thresholds.fadingHolderDrop));
+  switch (regime) {
+    case "ghost-bridge":
+      return `Solana holds under ${ghost} of the token's DEX liquidity and under ${ghost} of its 24h DEX volume.`;
+    case "moved-in":
+      return `Solana holds ${movedIn} or more of the token's DEX liquidity or of its 24h DEX volume, and Solana holders have not fallen more than ${fading} in 90 days.`;
+    case "outpost":
+      return `Solana holds at least ${ghost} of the token's DEX liquidity or of its 24h DEX volume, but either stays below ${movedIn} on both or its Solana holders fell more than ${fading} in 90 days.`;
+    case "solana-native":
+      return "The token started on Solana. Shown for comparison and left out of the headline.";
+    case "insufficient-data":
+      return "Solana liquidity, or total liquidity across chains, could not be measured in this snapshot.";
   }
 }
 
@@ -174,7 +210,7 @@ export function formatUsd(value: number | null | undefined): string {
   if (abs >= 1) {
     return `${sign}$${Math.round(abs).toLocaleString("en-US")}`;
   }
-  return `${sign}$${abs.toFixed(4)}`;
+  return value < 0 ? ">-$1" : "<$1";
 }
 
 export function formatPrice(value: number | null | undefined): string {
@@ -184,7 +220,11 @@ export function formatPrice(value: number | null | undefined): string {
   if (value >= 100) return `$${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
   if (value >= 1) return `$${value.toFixed(2)}`;
   if (value >= 0.01) return `$${value.toFixed(4)}`;
-  return `$${value.toFixed(6)}`;
+  if (value >= 0.0001) return `$${value.toFixed(6)}`;
+  if (value <= 0) return "$0";
+  // Keep four significant digits so micro-priced tokens never render as $0.000000.
+  const decimals = Math.min(20, 3 - Math.floor(Math.log10(value)));
+  return `$${value.toFixed(decimals)}`;
 }
 
 export function formatCount(value: number | null | undefined): string {
@@ -207,6 +247,7 @@ export function formatSupply(value: number | null | undefined): string {
   if (value === null || value === undefined || !Number.isFinite(value)) {
     return "—";
   }
+  if (value >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(2)}T`;
   if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(2)}B`;
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`;
   return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -241,6 +282,8 @@ export function formatUtcDate(iso: string | null | undefined): string {
   if (!iso) return "Unknown";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
+  // Upstream uses the Unix epoch as a placeholder when it has no date.
+  if (d.getTime() === 0) return "Unknown";
   const day = d.getUTCDate();
   const month = MONTHS[d.getUTCMonth()];
   const year = d.getUTCFullYear();
