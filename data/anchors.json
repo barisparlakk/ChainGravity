@@ -1,0 +1,883 @@
+{
+  "network": "devnet",
+  "signer": "9m3tau575WMNerJZ4nvcr6oEhdmEBPJ9evAnc2aEXKsm",
+  "anchoredAt": "2026-12-10T10:28:33.576Z",
+  "entries": {
+    "tether": {
+      "reportHash": "fc4ed7154826d3452f9154cc96c3779493200de50b0adc542ba27ea39f60e37e",
+      "generatedAt": "2026-12-10T08:28:35.624Z",
+      "signature": "4MG95W4DTVARRK5YLKZasSQrhQyumyhLwPyHptcg7gVdD2sb3pKYQpeBLnqAegyc7P4ADMYZi7kYHDPmHyyrZ43L",
+      "slot": 531512237
+    },
+    "usd-coin": {
+      "reportHash": "b5ac18b3f6a13ba6c8181d35f59d30c5943c71830c177aaa00010f7e558c44ff",
+      "generatedAt": "2026-12-10T08:28:37.058Z",
+      "signature": "4MG95W4DTVARRK5YLKZasSQrhQyumyhLwPyHptcg7gVdD2sb3pKYQpeBLnqAegyc7P4ADMYZi7kYHDPmHyyrZ43L",
+      "slot": 531512237
+    },
+    "usds": {
+      "reportHash": "1f79851721364886c8b041e77efd6f97db5e34b3e415e3ebb7ab100bba3e8674",
+      "generatedAt": "2026-12-10T08:28:34.102Z",
+      "signature": "4MG95W4DTVARRK5YLKZasSQrhQyumyhLwPyHptcg7gVdD2sb3pKYQpeBLnqAegyc7P4ADMYZi7kYHDPmHyyrZ43L",
+      "slot": 531512237
+    },
+    "chainlink": {
+      "reportHash": "4760888b962bcac3f53f02dda6925e8593358319006d7be331fd4e701ddaac2c",
+      "generatedAt": "2026-12-10T08:28:42.688Z",
+      "signature": "4MG95W4DTVARRK5YLKZasSQrhQyumyhLwPyHptcg7gVdD2sb3pKYQpeBLnqAegyc7P4ADMYZi7kYHDPmHyyrZ43L",
+      "slot": 531512237
+    },
+    "ethena-usde": {
+      "reportHash": "c03b977b19b2123f72007fef7dca107bd249e8088f1ce8839a03444bf7f57ea5",
+      "generatedAt": "2026-12-10T08:29:25.839Z",
+      "signature": "GyB5Q1StNAJUxkhiutAdsqLaxdJSCniWMnExSNbQHCZeHSRyFR5gLn7vuwsubaYxqTuVY5ZMCa2m145K6njtnk5",
+      "slot": 531512247
+    },
+    "global-dollar": {
+      "reportHash": "303d7cff7ce9602fccf5f1d744286a0c97d04df0fbbfd9f2904eb717fe1dba75",
+      "generatedAt": "2026-12-10T08:29:26.450Z",
+      "signature": "GyB5Q1StNAJUxkhiutAdsqLaxdJSCniWMnExSNbQHCZeHSRyFR5gLn7vuwsubaYxqTuVY5ZMCa2m145K6njtnk5",
+      "slot": 531512247
+    },
+    "paypal-usd": {
+      "reportHash": "4488b07120e42ba61a54de0d021a4abf3f228be75b1658470cb00e098b6359ef",
+      "generatedAt": "2026-12-10T08:29:27.641Z",
+      "signature": "GyB5Q1StNAJUxkhiutAdsqLaxdJSCniWMnExSNbQHCZeHSRyFR5gLn7vuwsubaYxqTuVY5ZMCa2m145K6njtnk5",
+      "slot": 531512247
+    },
+    "ondo-us-dollar-yield": {
+      "reportHash": "0d922a62a46e5f9d5d17c46a68a0670149c0a2843cf6afab33427ba2656854ae",
+      "generatedAt": "2026-12-10T08:29:28.720Z",
+      "signature": "GyB5Q1StNAJUxkhiutAdsqLaxdJSCniWMnExSNbQHCZeHSRyFR5gLn7vuwsubaYxqTuVY5ZMCa2m145K6njtnk5",
+      "slot": 531512247
+    },
+    "usd1-wlfi": {
+      "reportHash": "4535fe009b7ba677a0fae02284baaf78e8721e19d128ebf1e261b5a8a3a52571",
+      "generatedAt": "2026-12-10T08:29:29.896Z",
+      "signature": "5FUxLhNoubBYVCCgSM9Zqpvh8V8HG4TPC6TmVYZm7SAuRN2Sb5qgEkmSisuLyVKPEvzcrTVseBNkdjbzLD3qCraz",
+      "slot": 531512257
+    },
+    "pax-gold": {
+      "reportHash": "3e3ac3ce9780bc6bcec1315269a7bad2d2ffa34cadc02fd436bd4c58f79c2b09",
+      "generatedAt": "2026-12-10T08:29:32.245Z",
+      "signature": "5FUxLhNoubBYVCCgSM9Zqpvh8V8HG4TPC6TmVYZm7SAuRN2Sb5qgEkmSisuLyVKPEvzcrTVseBNkdjbzLD3qCraz",
+      "slot": 531512257
+    },
+    "open-usd": {
+      "reportHash": "6c3f6cfb3790a10d8b9433b390b3475fbfd30c2533a040bf56a2e6d58e9c0e28",
+      "generatedAt": "2026-12-10T08:29:31.296Z",
+      "signature": "5FUxLhNoubBYVCCgSM9Zqpvh8V8HG4TPC6TmVYZm7SAuRN2Sb5qgEkmSisuLyVKPEvzcrTVseBNkdjbzLD3qCraz",
+      "slot": 531512257
+    },
+    "aave": {
+      "reportHash": "92e56e05533683d3a6cf8a9e402b791a74f49e52f673621b5adeb3dd2e08493c",
+      "generatedAt": "2026-12-10T08:29:36.404Z",
+      "signature": "5FUxLhNoubBYVCCgSM9Zqpvh8V8HG4TPC6TmVYZm7SAuRN2Sb5qgEkmSisuLyVKPEvzcrTVseBNkdjbzLD3qCraz",
+      "slot": 531512257
+    },
+    "ethena": {
+      "reportHash": "cb561481e2bdfdafe28a4468742076e840c707e8c5af15f5ff588e00c96724bb",
+      "generatedAt": "2026-12-10T08:29:37.925Z",
+      "signature": "4nC6usCWKjmkUT5irm2vu6VPPZUyZCtm7TgAywTgaDLfpNt4zb5Pdzv1n4cBdEAtWoc842DDyBWMTJSFhyi84Pe6",
+      "slot": 531512267
+    },
+    "usdgo": {
+      "reportHash": "076e7197f854a0d1c320df204e4d0ac3e1f97a923ed4aed3c56db59ea84ed576",
+      "generatedAt": "2026-12-10T08:29:35.877Z",
+      "signature": "4nC6usCWKjmkUT5irm2vu6VPPZUyZCtm7TgAywTgaDLfpNt4zb5Pdzv1n4cBdEAtWoc842DDyBWMTJSFhyi84Pe6",
+      "slot": 531512267
+    },
+    "jupiter-exchange-solana": {
+      "reportHash": "cd3a42f01b1e79fc14e3902e7dbf2d44822fafbd82a16e9d210afe3dfc5dcdc4",
+      "generatedAt": "2026-12-10T08:29:40.082Z",
+      "signature": "4nC6usCWKjmkUT5irm2vu6VPPZUyZCtm7TgAywTgaDLfpNt4zb5Pdzv1n4cBdEAtWoc842DDyBWMTJSFhyi84Pe6",
+      "slot": 531512267
+    },
+    "render-token": {
+      "reportHash": "c927f824d830dd8e47617a8c36b45fdec326047a68c90ac5c71839264f3e472c",
+      "generatedAt": "2026-12-10T08:29:42.907Z",
+      "signature": "4nC6usCWKjmkUT5irm2vu6VPPZUyZCtm7TgAywTgaDLfpNt4zb5Pdzv1n4cBdEAtWoc842DDyBWMTJSFhyi84Pe6",
+      "slot": 531512267
+    },
+    "injective-protocol": {
+      "reportHash": "1bed48e3d1da8550400e3d73b8543c46f60533367caa56de553c7b0445e183d5",
+      "generatedAt": "2026-12-10T08:29:45.413Z",
+      "signature": "5Y8j21JZWXDeBqWLz8uyhuCpjHmCnyVpjAF8C9VLqXAp9Y1AjUtts5toH7XGjphVohhiR9uQ8aucJXLcVTKqtqRg",
+      "slot": 531512276
+    },
+    "euro-coin": {
+      "reportHash": "5c158d9580e159cd1054ea3d702fa654799a0fe7998a2f68e93c06c5e8cfae0b",
+      "generatedAt": "2026-12-10T08:30:23.756Z",
+      "signature": "5Y8j21JZWXDeBqWLz8uyhuCpjHmCnyVpjAF8C9VLqXAp9Y1AjUtts5toH7XGjphVohhiR9uQ8aucJXLcVTKqtqRg",
+      "slot": 531512276
+    },
+    "pancakeswap-token": {
+      "reportHash": "bb6227935fef79a825181a09f13908fe95c17f915f480ec9b15732881317f0f8",
+      "generatedAt": "2026-12-10T08:30:24.546Z",
+      "signature": "5Y8j21JZWXDeBqWLz8uyhuCpjHmCnyVpjAF8C9VLqXAp9Y1AjUtts5toH7XGjphVohhiR9uQ8aucJXLcVTKqtqRg",
+      "slot": 531512276
+    },
+    "pyth-network": {
+      "reportHash": "284a961aad1ce2b3221bc707228b8024667a53d5238458d6ee09cf2d402e4d57",
+      "generatedAt": "2026-12-10T08:30:28.815Z",
+      "signature": "5Y8j21JZWXDeBqWLz8uyhuCpjHmCnyVpjAF8C9VLqXAp9Y1AjUtts5toH7XGjphVohhiR9uQ8aucJXLcVTKqtqRg",
+      "slot": 531512276
+    },
+    "starknet": {
+      "reportHash": "1d2a1a5b6a556fa4662ab3ca1c3ab032785db2386a3bbd321e5b0c15453f83ae",
+      "generatedAt": "2026-12-10T08:30:30.171Z",
+      "signature": "5tVEfPKrWwXdcvEvgMRaWnbebwemNbuS34aZ8JXu2x35r6BZnaV9n9PRbJpunxr8eP4Q34ZpS8jrwLh5ae57xbmF",
+      "slot": 531512286
+    },
+    "re-protocol-reusd": {
+      "reportHash": "2bc3c6af5833ab694b7bdb761dbdd73edf29b7fcf6b93a4e590de938a1b29b8f",
+      "generatedAt": "2026-12-10T08:30:33.501Z",
+      "signature": "5tVEfPKrWwXdcvEvgMRaWnbebwemNbuS34aZ8JXu2x35r6BZnaV9n9PRbJpunxr8eP4Q34ZpS8jrwLh5ae57xbmF",
+      "slot": 531512286
+    },
+    "apxusd": {
+      "reportHash": "a923fea0f12c446a8e378c9485796bc98eabb3eb6eae9400ccd7b20fce4414be",
+      "generatedAt": "2026-12-10T08:30:33.964Z",
+      "signature": "5tVEfPKrWwXdcvEvgMRaWnbebwemNbuS34aZ8JXu2x35r6BZnaV9n9PRbJpunxr8eP4Q34ZpS8jrwLh5ae57xbmF",
+      "slot": 531512286
+    },
+    "first-digital-usd": {
+      "reportHash": "3034790c501febd6ff0f33c38129f8aedb382388c35b795ec962e8ff8ed2c0ee",
+      "generatedAt": "2026-12-10T08:30:35.591Z",
+      "signature": "5tVEfPKrWwXdcvEvgMRaWnbebwemNbuS34aZ8JXu2x35r6BZnaV9n9PRbJpunxr8eP4Q34ZpS8jrwLh5ae57xbmF",
+      "slot": 531512286
+    },
+    "onyc": {
+      "reportHash": "09d391463023441c6959d115156882da4c6cae34398f6218e20af9baa9309f99",
+      "generatedAt": "2026-12-10T08:30:35.907Z",
+      "signature": "5ZKHehkqmxJB5LviCjVdaSoCQZTckkBi5z7exfG2AzSYues2qTjWUTCDR9BomV23677MYBE9zBzy2TgbzpeFecTk",
+      "slot": 531512296
+    },
+    "spx6900": {
+      "reportHash": "aed7d22befe3464702e04dbcc5abe7af4626012706689ddd4fce131fd4132c69",
+      "generatedAt": "2026-12-10T08:30:36.326Z",
+      "signature": "5ZKHehkqmxJB5LviCjVdaSoCQZTckkBi5z7exfG2AzSYues2qTjWUTCDR9BomV23677MYBE9zBzy2TgbzpeFecTk",
+      "slot": 531512296
+    },
+    "olympus": {
+      "reportHash": "ee1771741e7781a6be7494ba27b8c2a87795676779d9f247e6bc534b6606afee",
+      "generatedAt": "2026-12-10T08:30:38.006Z",
+      "signature": "5ZKHehkqmxJB5LviCjVdaSoCQZTckkBi5z7exfG2AzSYues2qTjWUTCDR9BomV23677MYBE9zBzy2TgbzpeFecTk",
+      "slot": 531512296
+    },
+    "pudgy-penguins": {
+      "reportHash": "8b8f5c731b0f915746679bfca1a88a5c67e9e1e9f4000411da2ea2c500f449f2",
+      "generatedAt": "2026-12-10T08:30:39.508Z",
+      "signature": "5ZKHehkqmxJB5LviCjVdaSoCQZTckkBi5z7exfG2AzSYues2qTjWUTCDR9BomV23677MYBE9zBzy2TgbzpeFecTk",
+      "slot": 531512296
+    },
+    "world-liberty-financial": {
+      "reportHash": "813fcdee839dd7265a8d9ca5dc8d4cd9d8bfd9dff7ee561acae17e5980fec512",
+      "generatedAt": "2026-12-10T08:30:44.033Z",
+      "signature": "4Jrqz61aSYyszujw8w7kDwgM6RFWetmuL8yf8AHhSXpQq874rBy2GmuvPaBfAYGe2ADQyn7pNtnumV3vNdeTN59W",
+      "slot": 531512304
+    },
+    "societe-generale-forge-eurcv": {
+      "reportHash": "828b69bd3f425a58dd3261dd5da19f1f9c12818c7ed71f1c8449768507903065",
+      "generatedAt": "2026-12-10T08:30:43.493Z",
+      "signature": "4Jrqz61aSYyszujw8w7kDwgM6RFWetmuL8yf8AHhSXpQq874rBy2GmuvPaBfAYGe2ADQyn7pNtnumV3vNdeTN59W",
+      "slot": 531512304
+    },
+    "virtual-protocol": {
+      "reportHash": "a578e5b2ad98adfcfa7ebe23c58d349d0e45c7087ecf8e68ad97f73b56e687eb",
+      "generatedAt": "2026-12-10T08:30:45.022Z",
+      "signature": "4Jrqz61aSYyszujw8w7kDwgM6RFWetmuL8yf8AHhSXpQq874rBy2GmuvPaBfAYGe2ADQyn7pNtnumV3vNdeTN59W",
+      "slot": 531512304
+    },
+    "bonk": {
+      "reportHash": "3bc2cd2b1f10535de9a43c261c3ef384dcba3bdb8ee12e9c29e09f9a701a06b0",
+      "generatedAt": "2026-12-10T08:31:23.829Z",
+      "signature": "4Jrqz61aSYyszujw8w7kDwgM6RFWetmuL8yf8AHhSXpQq874rBy2GmuvPaBfAYGe2ADQyn7pNtnumV3vNdeTN59W",
+      "slot": 531512304
+    },
+    "agora-dollar": {
+      "reportHash": "b0d736d7648a794a38e72974a4bc00f1c697355f7dcf36d65cd871cf7f0c6eb5",
+      "generatedAt": "2026-12-10T08:31:28.029Z",
+      "signature": "4pK2CrQxiWHUS6xnBK6m6xCGVprnCgE9UAa7YYz6ZsMxzNsRsVutS48hf7B9fzGpEcupgXdw51NcUmayc5Kk5iF2",
+      "slot": 531512314
+    },
+    "geodnet": {
+      "reportHash": "a35f9efc7f6ed384853f5ead6d35730c1ff442bcb136fe2db6ba9e40cf93a15e",
+      "generatedAt": "2026-12-10T08:31:29.360Z",
+      "signature": "4pK2CrQxiWHUS6xnBK6m6xCGVprnCgE9UAa7YYz6ZsMxzNsRsVutS48hf7B9fzGpEcupgXdw51NcUmayc5Kk5iF2",
+      "slot": 531512314
+    },
+    "gmt-token": {
+      "reportHash": "8ef19ad825cfc1c189a228a353324522901f827b0bb730c451368a0c0528661e",
+      "generatedAt": "2026-12-10T08:31:31.313Z",
+      "signature": "4pK2CrQxiWHUS6xnBK6m6xCGVprnCgE9UAa7YYz6ZsMxzNsRsVutS48hf7B9fzGpEcupgXdw51NcUmayc5Kk5iF2",
+      "slot": 531512314
+    },
+    "dogwifcoin": {
+      "reportHash": "b87fe28613079ea2db2b54289a0d7d402afa4d230dde434e511429ef157ec805",
+      "generatedAt": "2026-12-10T08:31:31.936Z",
+      "signature": "4pK2CrQxiWHUS6xnBK6m6xCGVprnCgE9UAa7YYz6ZsMxzNsRsVutS48hf7B9fzGpEcupgXdw51NcUmayc5Kk5iF2",
+      "slot": 531512314
+    },
+    "apyusd": {
+      "reportHash": "cde483e1952eaaee3e3f84dea99e5694885619ece79814058631623deaa8a257",
+      "generatedAt": "2026-12-10T08:31:32.679Z",
+      "signature": "MDbpWX5NecVzZkdbiBLn3EYjW5FicaJFbDobNmj1Rhoaeafeu23FYjxub958ZMyNtnb15CaHm5zaUYCEVuqahdH",
+      "slot": 531512324
+    },
+    "hastra-auto": {
+      "reportHash": "e869d3a8d16b142d6528d07a775b1b1380c942a8a03d8e8b8a4cf21fbe18eec0",
+      "generatedAt": "2026-12-10T08:31:33.729Z",
+      "signature": "MDbpWX5NecVzZkdbiBLn3EYjW5FicaJFbDobNmj1Rhoaeafeu23FYjxub958ZMyNtnb15CaHm5zaUYCEVuqahdH",
+      "slot": 531512324
+    },
+    "circle-xstock": {
+      "reportHash": "d2e95604b5071c4edcce9816fe9bff1169b3942ae8960fc6321f376ca2a85b82",
+      "generatedAt": "2026-12-10T08:31:34.657Z",
+      "signature": "MDbpWX5NecVzZkdbiBLn3EYjW5FicaJFbDobNmj1Rhoaeafeu23FYjxub958ZMyNtnb15CaHm5zaUYCEVuqahdH",
+      "slot": 531512324
+    },
+    "zama": {
+      "reportHash": "1a71b01009e2d06f141cdf295c2ac02f8fc90d352aff7ccc11c4ffcd8250f6dc",
+      "generatedAt": "2026-12-10T08:31:35.640Z",
+      "signature": "MDbpWX5NecVzZkdbiBLn3EYjW5FicaJFbDobNmj1Rhoaeafeu23FYjxub958ZMyNtnb15CaHm5zaUYCEVuqahdH",
+      "slot": 531512324
+    },
+    "allunity-chf": {
+      "reportHash": "e4b0c984b2b3afb404d6df43383a268dc3d7d5bfcceb272ec34d52a40144673d",
+      "generatedAt": "2026-12-10T08:31:37.401Z",
+      "signature": "3ZYjNoGow7Cbqtf6k3iNSbs1Wez2SseSWThy53FeGA9RFXj1VzCyxpN9v3MSGK8TCiDunZiJp9b4xCtT2yRCE14e",
+      "slot": 531512332
+    },
+    "instadapp": {
+      "reportHash": "4100a67640ade29466766e64e8b9eb7eb7c2826d9fe4623966b5bc8266c5100a",
+      "generatedAt": "2026-12-10T08:31:43.403Z",
+      "signature": "3ZYjNoGow7Cbqtf6k3iNSbs1Wez2SseSWThy53FeGA9RFXj1VzCyxpN9v3MSGK8TCiDunZiJp9b4xCtT2yRCE14e",
+      "slot": 531512332
+    },
+    "basic-attention-token": {
+      "reportHash": "01245f0d007a1674ca6d58d4fb1cc9d4ff2fa93c23301cfe9ed17a9b5b8b619f",
+      "generatedAt": "2026-12-10T08:31:41.900Z",
+      "signature": "3ZYjNoGow7Cbqtf6k3iNSbs1Wez2SseSWThy53FeGA9RFXj1VzCyxpN9v3MSGK8TCiDunZiJp9b4xCtT2yRCE14e",
+      "slot": 531512332
+    },
+    "frax-usd": {
+      "reportHash": "70929ed2065975943027104c38395dcffb29c9047ffefc09a240bbb8af9a9f54",
+      "generatedAt": "2026-12-10T08:31:44.244Z",
+      "signature": "3ZYjNoGow7Cbqtf6k3iNSbs1Wez2SseSWThy53FeGA9RFXj1VzCyxpN9v3MSGK8TCiDunZiJp9b4xCtT2yRCE14e",
+      "slot": 531512332
+    },
+    "useless-3": {
+      "reportHash": "37daaaf4c8d0a2b8099667e8286b35da105d0435b39ed1382f4a10391b5dafb9",
+      "generatedAt": "2026-12-10T08:31:44.884Z",
+      "signature": "3aAPDtQD54iVLf8Pd9xfqnyqcdaYWwa3rdGR7vbxvQXT1wRBpiBAMDRm7AfbDZj7EHmREVqx2xuwQUN5sh8ypmCX",
+      "slot": 531512342
+    },
+    "chiliz": {
+      "reportHash": "1008cecb52f9513827d638fc1d048351376adad64f76ea82d2fd3c0c5a9bbe7a",
+      "generatedAt": "2026-12-10T08:32:26.345Z",
+      "signature": "3aAPDtQD54iVLf8Pd9xfqnyqcdaYWwa3rdGR7vbxvQXT1wRBpiBAMDRm7AfbDZj7EHmREVqx2xuwQUN5sh8ypmCX",
+      "slot": 531512342
+    },
+    "brz": {
+      "reportHash": "f0b18850bf2d4580244a7bff734d761ef0a471945110eb646883f80851f4807c",
+      "generatedAt": "2026-12-10T08:32:26.852Z",
+      "signature": "3aAPDtQD54iVLf8Pd9xfqnyqcdaYWwa3rdGR7vbxvQXT1wRBpiBAMDRm7AfbDZj7EHmREVqx2xuwQUN5sh8ypmCX",
+      "slot": 531512342
+    },
+    "non-playable-coin": {
+      "reportHash": "533850f5a0cc637589592d669c63e20eef4869e18a906617f9dd63085d2eeb58",
+      "generatedAt": "2026-12-10T08:32:29.451Z",
+      "signature": "3aAPDtQD54iVLf8Pd9xfqnyqcdaYWwa3rdGR7vbxvQXT1wRBpiBAMDRm7AfbDZj7EHmREVqx2xuwQUN5sh8ypmCX",
+      "slot": 531512342
+    },
+    "matrixdock-gold": {
+      "reportHash": "867d6446e434270f38a754e9f56c59cfd46c22c557fbde2e535c4f1b8f12ebfc",
+      "generatedAt": "2026-12-10T08:32:30.539Z",
+      "signature": "4EbY8Z4Nua8pJ4QT7tjrZrhDxRJzHQmCx6HSwPKx4onrxcnKN1uytCPfG5oPhCfMFDBPYUqyo4M4zaGQbTFmfKsv",
+      "slot": 531512351
+    },
+    "circle-internet-group-ondo-tokenized-stock": {
+      "reportHash": "fa8cc5fe1a0877db93bb5799c57f21aded9543a4bfbcbd92576910bf3a7b10db",
+      "generatedAt": "2026-12-10T08:32:34.549Z",
+      "signature": "4EbY8Z4Nua8pJ4QT7tjrZrhDxRJzHQmCx6HSwPKx4onrxcnKN1uytCPfG5oPhCfMFDBPYUqyo4M4zaGQbTFmfKsv",
+      "slot": 531512351
+    },
+    "gala": {
+      "reportHash": "7d8f4e50e475cab28228f5be2c626225180eab36178129e77d615f83bba6dbfe",
+      "generatedAt": "2026-12-10T08:32:35.777Z",
+      "signature": "4EbY8Z4Nua8pJ4QT7tjrZrhDxRJzHQmCx6HSwPKx4onrxcnKN1uytCPfG5oPhCfMFDBPYUqyo4M4zaGQbTFmfKsv",
+      "slot": 531512351
+    },
+    "aethir": {
+      "reportHash": "5746e291b410dc8b3dee6a633ac84f6a0ad968a72b003c75f5e9f4828e5bef85",
+      "generatedAt": "2026-12-10T08:32:36.646Z",
+      "signature": "4EbY8Z4Nua8pJ4QT7tjrZrhDxRJzHQmCx6HSwPKx4onrxcnKN1uytCPfG5oPhCfMFDBPYUqyo4M4zaGQbTFmfKsv",
+      "slot": 531512351
+    },
+    "peaq-2": {
+      "reportHash": "2a4844a5e951208eb176e51b1e7ad0951515ccf6c279bf63a19362a3673152fc",
+      "generatedAt": "2026-12-10T08:32:38.742Z",
+      "signature": "438db9Vgb253Pa53qm1YLv8DvEwjGCQYz7jPsvK6xAq9feeFQB5Xj9bediLGmbLHfsW6gzjep2Fc3eN9ePAKohT",
+      "slot": 531512361
+    },
+    "wormhole": {
+      "reportHash": "6b2ca9912bf32c94e2d599a717a6bbace9788ea9bf3181c8ce837bbd3144f1f9",
+      "generatedAt": "2026-12-10T08:32:39.788Z",
+      "signature": "438db9Vgb253Pa53qm1YLv8DvEwjGCQYz7jPsvK6xAq9feeFQB5Xj9bediLGmbLHfsW6gzjep2Fc3eN9ePAKohT",
+      "slot": 531512361
+    },
+    "spdr-s-p-500-etf-ondo-tokenized-etf": {
+      "reportHash": "c85a2c3e58674e15358671a74be940ff9c8f02896149821c8350ed9168614f63",
+      "generatedAt": "2026-12-10T08:32:40.319Z",
+      "signature": "438db9Vgb253Pa53qm1YLv8DvEwjGCQYz7jPsvK6xAq9feeFQB5Xj9bediLGmbLHfsW6gzjep2Fc3eN9ePAKohT",
+      "slot": 531512361
+    },
+    "apecoin": {
+      "reportHash": "8c488743556a27f327d89bbd6ce1249e5bf814162eb1c873ab4317898fa9e1a1",
+      "generatedAt": "2026-12-10T08:32:44.125Z",
+      "signature": "438db9Vgb253Pa53qm1YLv8DvEwjGCQYz7jPsvK6xAq9feeFQB5Xj9bediLGmbLHfsW6gzjep2Fc3eN9ePAKohT",
+      "slot": 531512361
+    },
+    "chip-2": {
+      "reportHash": "d28f1aa0ff87a249054bb78db71309506cefbdcb36bac80ee410da561be4f3f2",
+      "generatedAt": "2026-12-10T08:33:27.884Z",
+      "signature": "2KppueNuAh5A8h2eMEQ3bfuDx8PXEdDkM6UsUrKy94gyASzsXPaEUyYXdZYck4VQ4dQP7ojqRXe9i3WgtGHxGeWt",
+      "slot": 531512372
+    },
+    "baby-doge-coin": {
+      "reportHash": "2d04ae56518f90665cc8d9615f9d6bbd29708a2f94a6923a593c72712e2ed44d",
+      "generatedAt": "2026-12-10T08:33:29.093Z",
+      "signature": "2KppueNuAh5A8h2eMEQ3bfuDx8PXEdDkM6UsUrKy94gyASzsXPaEUyYXdZYck4VQ4dQP7ojqRXe9i3WgtGHxGeWt",
+      "slot": 531512372
+    },
+    "zignaly": {
+      "reportHash": "f026409962c01fcbcbd2551bf8e5da539afd445b76c1979c779ee6d3adc74dee",
+      "generatedAt": "2026-12-10T08:33:28.108Z",
+      "signature": "2KppueNuAh5A8h2eMEQ3bfuDx8PXEdDkM6UsUrKy94gyASzsXPaEUyYXdZYck4VQ4dQP7ojqRXe9i3WgtGHxGeWt",
+      "slot": 531512372
+    },
+    "sushi": {
+      "reportHash": "9317a49dc9335354cd4193cb5b1f4023ffe503a5356da3601d4e86b6b5b26e75",
+      "generatedAt": "2026-12-10T08:33:32.442Z",
+      "signature": "2KppueNuAh5A8h2eMEQ3bfuDx8PXEdDkM6UsUrKy94gyASzsXPaEUyYXdZYck4VQ4dQP7ojqRXe9i3WgtGHxGeWt",
+      "slot": 531512372
+    },
+    "threshold-network-token": {
+      "reportHash": "61fc951d54144af035651ab9d90bf9d47056d52d64ae652de0d2ca528f1fc31e",
+      "generatedAt": "2026-12-10T08:33:32.558Z",
+      "signature": "4r8xQzFQFE1Tf2eGehyFA5vPFRwpEr6HeqnFvMGbNmgCLGw4Ch8kVgmvnJv4a1o96Jmg58gibJk9cNh8cyV9NNUu",
+      "slot": 531512380
+    },
+    "usdu": {
+      "reportHash": "cd079158f40f409d76db1467e8a9b628df8e239f6d77ce1b5f0a711a024a34ce",
+      "generatedAt": "2026-12-10T08:33:33.803Z",
+      "signature": "4r8xQzFQFE1Tf2eGehyFA5vPFRwpEr6HeqnFvMGbNmgCLGw4Ch8kVgmvnJv4a1o96Jmg58gibJk9cNh8cyV9NNUu",
+      "slot": 531512380
+    },
+    "unitas": {
+      "reportHash": "2fb825e6a2f8134d66ed0a4437ff560902caa06b1e02fdb4da11ae2805f4cfe6",
+      "generatedAt": "2026-12-10T08:33:33.374Z",
+      "signature": "4r8xQzFQFE1Tf2eGehyFA5vPFRwpEr6HeqnFvMGbNmgCLGw4Ch8kVgmvnJv4a1o96Jmg58gibJk9cNh8cyV9NNUu",
+      "slot": 531512380
+    },
+    "arcium": {
+      "reportHash": "5c123605b6e318284b6a115f0ea754b2b006d97e5aeb13dd38e6f8a087d4da52",
+      "generatedAt": "2026-12-10T08:33:34.031Z",
+      "signature": "4r8xQzFQFE1Tf2eGehyFA5vPFRwpEr6HeqnFvMGbNmgCLGw4Ch8kVgmvnJv4a1o96Jmg58gibJk9cNh8cyV9NNUu",
+      "slot": 531512380
+    },
+    "nvidia-ondo-tokenized-stock": {
+      "reportHash": "428bcd93b8504f6800088b8a1967da7a4a2bd23c663dc601ad7e55b13b8412d4",
+      "generatedAt": "2026-12-10T08:33:34.954Z",
+      "signature": "2vvCr1rGvdZQU7tgqaCEjJEPwqAg9pHJB6c2kFL4hFXuNzRVLHFQBTrXAqFQhvh2so7ivG97Wccc1dZc8AXchXbs",
+      "slot": 531512393
+    },
+    "holoworld": {
+      "reportHash": "a56dca5af75e2d00f508658f4dc1db43f2d5e4c0ebb037695c27ddc65d6ecb17",
+      "generatedAt": "2026-12-10T08:33:37.123Z",
+      "signature": "2vvCr1rGvdZQU7tgqaCEjJEPwqAg9pHJB6c2kFL4hFXuNzRVLHFQBTrXAqFQhvh2so7ivG97Wccc1dZc8AXchXbs",
+      "slot": 531512393
+    },
+    "deapcoin": {
+      "reportHash": "e533028b67dd713c2f8b7fc339f27ef63fa1c5d614f60965d9b16022d2e56ea6",
+      "generatedAt": "2026-12-10T08:33:37.291Z",
+      "signature": "2vvCr1rGvdZQU7tgqaCEjJEPwqAg9pHJB6c2kFL4hFXuNzRVLHFQBTrXAqFQhvh2so7ivG97Wccc1dZc8AXchXbs",
+      "slot": 531512393
+    },
+    "bio-protocol": {
+      "reportHash": "cdf1503adeba38104ac6ced491ddd105b344cde9e8ecfe068e5ea4e8fe1e4bbd",
+      "generatedAt": "2026-12-10T08:33:38.314Z",
+      "signature": "2vvCr1rGvdZQU7tgqaCEjJEPwqAg9pHJB6c2kFL4hFXuNzRVLHFQBTrXAqFQhvh2so7ivG97Wccc1dZc8AXchXbs",
+      "slot": 531512393
+    },
+    "tokenised-gbp": {
+      "reportHash": "3a73726cd4fed6ccf1711c3adfd6d7c9cb0398cb595bddda63f2e4e0fdb80737",
+      "generatedAt": "2026-12-10T08:33:38.942Z",
+      "signature": "qxLgUPRtQf7Ebu6iUk9siSUc6yJ3fVuMubVw7rpaGXtjL7fshZyLarYHr9uAd7hxDK8Dcp3Zdy6E51Vmkg3QCja",
+      "slot": 531512411
+    },
+    "tesla-ondo-tokenized-stock": {
+      "reportHash": "ea9a3297a63cf8864b23b840f341dffa82278efb8282dc3308befea2ab3ec67d",
+      "generatedAt": "2026-12-10T08:33:39.321Z",
+      "signature": "qxLgUPRtQf7Ebu6iUk9siSUc6yJ3fVuMubVw7rpaGXtjL7fshZyLarYHr9uAd7hxDK8Dcp3Zdy6E51Vmkg3QCja",
+      "slot": 531512411
+    },
+    "ishares-0-3-month-treasury-bond-etf-ondo-tokenized-etf": {
+      "reportHash": "40e1bb9aec20448f110c2fee977d013ea97e6ca83d09911d89f5b336b1abe17d",
+      "generatedAt": "2026-12-10T08:33:40.853Z",
+      "signature": "qxLgUPRtQf7Ebu6iUk9siSUc6yJ3fVuMubVw7rpaGXtjL7fshZyLarYHr9uAd7hxDK8Dcp3Zdy6E51Vmkg3QCja",
+      "slot": 531512411
+    },
+    "micron-technology-ondo-tokenized-stock": {
+      "reportHash": "d878b16bff88241c607c4d48d82aa15f4f69e8675823778cea73e2deadc178fc",
+      "generatedAt": "2026-12-10T08:33:43.696Z",
+      "signature": "4vaKpXaQmsh3ti3b95BtzG9NHLW7AEzNN2GfLRpkSCdTKYhv734LBzu65SothaHPa924spG9Kq9XFFua5E55uDUU",
+      "slot": 531512427
+    },
+    "loaded-lions": {
+      "reportHash": "66a38a041253adb6278d2d729b9117ddb842f08a18318e7131ef660e23aad28a",
+      "generatedAt": "2026-12-10T08:33:44.732Z",
+      "signature": "4vaKpXaQmsh3ti3b95BtzG9NHLW7AEzNN2GfLRpkSCdTKYhv734LBzu65SothaHPa924spG9Kq9XFFua5E55uDUU",
+      "slot": 531512427
+    },
+    "rekt-4": {
+      "reportHash": "d8965425d2ce6cd4968ff502943348526eec5803fd707d6cb0eae410c4fe7dc1",
+      "generatedAt": "2026-12-10T08:33:45.785Z",
+      "signature": "4vaKpXaQmsh3ti3b95BtzG9NHLW7AEzNN2GfLRpkSCdTKYhv734LBzu65SothaHPa924spG9Kq9XFFua5E55uDUU",
+      "slot": 531512427
+    },
+    "metaplex": {
+      "reportHash": "b138c0102ff842c4656f7470590d08008bf410299f452241632dd9e1199e7bb0",
+      "generatedAt": "2026-12-10T08:34:22.217Z",
+      "signature": "4vaKpXaQmsh3ti3b95BtzG9NHLW7AEzNN2GfLRpkSCdTKYhv734LBzu65SothaHPa924spG9Kq9XFFua5E55uDUU",
+      "slot": 531512427
+    },
+    "ishares-silver-trust-ondo-tokenized-stock": {
+      "reportHash": "2b3d59d57d980e41654756fabc4dab19358a8ff787bad01190877820d5442585",
+      "generatedAt": "2026-12-10T08:34:25.130Z",
+      "signature": "5XPHb3JoGYrpaCgHX5Ms4dHhLehzDG3QNmLp7mi8wbz2AFZTYFK3qSk2XgjtesNcUtfnK5xBw9Y6K5q9DneEmkT9",
+      "slot": 531512438
+    },
+    "frax-share": {
+      "reportHash": "d6266c8ed8d2a7de53baa6451f5a3247132f6b04a247cc977ac1ee6cf40710eb",
+      "generatedAt": "2026-12-10T08:34:29.372Z",
+      "signature": "5XPHb3JoGYrpaCgHX5Ms4dHhLehzDG3QNmLp7mi8wbz2AFZTYFK3qSk2XgjtesNcUtfnK5xBw9Y6K5q9DneEmkT9",
+      "slot": 531512438
+    },
+    "woo-network": {
+      "reportHash": "bdaf5b69674fab47572d5a55789c40e5229d2b91a346a2697fb7b4bbfdbd0b57",
+      "generatedAt": "2026-12-10T08:34:30.785Z",
+      "signature": "5XPHb3JoGYrpaCgHX5Ms4dHhLehzDG3QNmLp7mi8wbz2AFZTYFK3qSk2XgjtesNcUtfnK5xBw9Y6K5q9DneEmkT9",
+      "slot": 531512438
+    },
+    "stable-coin-2": {
+      "reportHash": "ac2208be94bda0b313e93d4b26b2becf6c8e98747f633ce2bc263ed069d18b7d",
+      "generatedAt": "2026-12-10T08:34:31.385Z",
+      "signature": "2XVvyKMXxb7jcC7ezHeyHNqRTgj9rSqLWogsJe7LaA1psXT53pSMem1ERP9zCSje2m813gqTzE2kkuPjuRLcYhxE",
+      "slot": 531512448
+    },
+    "degen-base": {
+      "reportHash": "b14844c6aeee31e960532b255b78eedd3e99f180fea970db4bfea038f203cec1",
+      "generatedAt": "2026-12-10T08:34:32.199Z",
+      "signature": "2XVvyKMXxb7jcC7ezHeyHNqRTgj9rSqLWogsJe7LaA1psXT53pSMem1ERP9zCSje2m813gqTzE2kkuPjuRLcYhxE",
+      "slot": 531512448
+    },
+    "hims-hers-health-ondo-tokenized-stock": {
+      "reportHash": "7fb5ccd5a3cdce84ae6035b16e1e5345d3bfbd25aee9b9479108893baa83b845",
+      "generatedAt": "2026-12-10T08:34:32.355Z",
+      "signature": "2XVvyKMXxb7jcC7ezHeyHNqRTgj9rSqLWogsJe7LaA1psXT53pSMem1ERP9zCSje2m813gqTzE2kkuPjuRLcYhxE",
+      "slot": 531512448
+    },
+    "cad-digital": {
+      "reportHash": "68a3b4f19df01a109170b500cff05ab048ae6a8d2e1c644599c87e6a04554dfb",
+      "generatedAt": "2026-12-10T08:34:33.082Z",
+      "signature": "2XVvyKMXxb7jcC7ezHeyHNqRTgj9rSqLWogsJe7LaA1psXT53pSMem1ERP9zCSje2m813gqTzE2kkuPjuRLcYhxE",
+      "slot": 531512448
+    },
+    "spacex-ondo-tokenized-stock": {
+      "reportHash": "6db364f0a360f1c3ff9497e3fe216c83c21dc496c955c30db604e38252dd5908",
+      "generatedAt": "2026-12-10T08:34:33.606Z",
+      "signature": "4jMXjeAnV2wRw8yrAhxzqXmVZcYMoUtoRjrqPrfXaWEPzEid747ArJmjLHAGzaGApZUU8G25BCETrm6oLY9wpiZC",
+      "slot": 531512459
+    },
+    "carv": {
+      "reportHash": "c9cec19fa9be3163aab6589a71ee8e355b352a2fd7dd3df7faee1d43e042668d",
+      "generatedAt": "2026-12-10T08:34:35.927Z",
+      "signature": "4jMXjeAnV2wRw8yrAhxzqXmVZcYMoUtoRjrqPrfXaWEPzEid747ArJmjLHAGzaGApZUU8G25BCETrm6oLY9wpiZC",
+      "slot": 531512459
+    },
+    "defi-janus-henderson-anemoy-aaa-clo-fund": {
+      "reportHash": "00c2be766d91a22be690b4192739e005e977dcd2984b5fc30628430ff78d1be2",
+      "generatedAt": "2026-12-10T08:34:36.681Z",
+      "signature": "4jMXjeAnV2wRw8yrAhxzqXmVZcYMoUtoRjrqPrfXaWEPzEid747ArJmjLHAGzaGApZUU8G25BCETrm6oLY9wpiZC",
+      "slot": 531512459
+    },
+    "tree-capital": {
+      "reportHash": "dd1e12da9b086634a0ec8c196d2c19ff4a1e3a49969fd43c1cbfdfdb57f59c19",
+      "generatedAt": "2026-12-10T08:34:37.104Z",
+      "signature": "FtYv6XzS66vzD1sH6dkLvdCGApa6y42RWkNJ4DH9trjyascmYVze2RcT2pa4VYvb1xhFTkLfeVbFQGPAukmqr3A",
+      "slot": 531512468
+    },
+    "strikecoin": {
+      "reportHash": "8e6e0178924d14963d1129c1963ca4b47a56db0695cf898d23db84bcc82a8dab",
+      "generatedAt": "2026-12-10T08:34:37.638Z",
+      "signature": "FtYv6XzS66vzD1sH6dkLvdCGApa6y42RWkNJ4DH9trjyascmYVze2RcT2pa4VYvb1xhFTkLfeVbFQGPAukmqr3A",
+      "slot": 531512468
+    },
+    "xsgd": {
+      "reportHash": "af7b8d353b7c5db38022d79ad86358082a757060c655769fa4d275c850409495",
+      "generatedAt": "2026-12-10T08:34:39.333Z",
+      "signature": "FtYv6XzS66vzD1sH6dkLvdCGApa6y42RWkNJ4DH9trjyascmYVze2RcT2pa4VYvb1xhFTkLfeVbFQGPAukmqr3A",
+      "slot": 531512468
+    },
+    "silencio": {
+      "reportHash": "65075919be7ec1df8247eea4c57e00d85b42f8ec28c7a9bd0dbaf76b561bb069",
+      "generatedAt": "2026-12-10T08:34:41.786Z",
+      "signature": "FtYv6XzS66vzD1sH6dkLvdCGApa6y42RWkNJ4DH9trjyascmYVze2RcT2pa4VYvb1xhFTkLfeVbFQGPAukmqr3A",
+      "slot": 531512468
+    },
+    "schuman-europ": {
+      "reportHash": "06aa6e6582d8cce7a6f5365421b5c226fddb1d69ee998622a1b42e7cca10a2d5",
+      "generatedAt": "2026-12-10T08:34:42.678Z",
+      "signature": "2ATRwzQ3zEs69oUUh8fizCNvteK44LPUjJukdRTR4sjwZCSgxqgWbswuEZ86ebDT9d8ubtjHpbcNEHtnhFs83A26",
+      "slot": 531512479
+    },
+    "concierge-io": {
+      "reportHash": "fb198e3fbc06170d93a76d3cf077b1b108dd707178abbcff6023e21f02069664",
+      "generatedAt": "2026-12-10T08:34:42.241Z",
+      "signature": "2ATRwzQ3zEs69oUUh8fizCNvteK44LPUjJukdRTR4sjwZCSgxqgWbswuEZ86ebDT9d8ubtjHpbcNEHtnhFs83A26",
+      "slot": 531512479
+    },
+    "stepn": {
+      "reportHash": "11251cf99263192bc1f81af75b775943252082f43b090168b347d89a72cc13b4",
+      "generatedAt": "2026-12-10T08:34:44.919Z",
+      "signature": "2ATRwzQ3zEs69oUUh8fizCNvteK44LPUjJukdRTR4sjwZCSgxqgWbswuEZ86ebDT9d8ubtjHpbcNEHtnhFs83A26",
+      "slot": 531512479
+    },
+    "flock-2": {
+      "reportHash": "f8b4f8e378d5abee2d4531466aa1ff0829c5f350a98daf27cb7603182f0a11df",
+      "generatedAt": "2026-12-10T08:34:45.687Z",
+      "signature": "2ATRwzQ3zEs69oUUh8fizCNvteK44LPUjJukdRTR4sjwZCSgxqgWbswuEZ86ebDT9d8ubtjHpbcNEHtnhFs83A26",
+      "slot": 531512479
+    },
+    "world-mobile-token": {
+      "reportHash": "53df5aac9189bb4ddebb69dfdca7f15da968eba994bdd53f5fc3cc321aba120e",
+      "generatedAt": "2026-12-10T08:35:23.047Z",
+      "signature": "4828SXrMtQ2TscfTQLpiMDQZ7DsG2pdHGh11a2mWue9r21maJcPjRSPg2BnzAvstF7wYhacxX6LAgdbezCz7akxT",
+      "slot": 531512488
+    },
+    "quantus": {
+      "reportHash": "6f8d77ad176c4fc662943b02128db562d5c18718f6ed76c9a8a6678d87c5696b",
+      "generatedAt": "2026-12-10T08:35:29.115Z",
+      "signature": "4828SXrMtQ2TscfTQLpiMDQZ7DsG2pdHGh11a2mWue9r21maJcPjRSPg2BnzAvstF7wYhacxX6LAgdbezCz7akxT",
+      "slot": 531512488
+    },
+    "dogelon-mars": {
+      "reportHash": "67159c4d19c21554eb7d694c185e63216cd4493addc122a0e3b08f05d380fa63",
+      "generatedAt": "2026-12-10T08:35:33.591Z",
+      "signature": "4828SXrMtQ2TscfTQLpiMDQZ7DsG2pdHGh11a2mWue9r21maJcPjRSPg2BnzAvstF7wYhacxX6LAgdbezCz7akxT",
+      "slot": 531512488
+    },
+    "antfun": {
+      "reportHash": "77d7eeb1b20a66b2779534c065fc5ba0ff4b26f24641b1f45f1b195687a95926",
+      "generatedAt": "2026-12-10T08:35:34.546Z",
+      "signature": "4828SXrMtQ2TscfTQLpiMDQZ7DsG2pdHGh11a2mWue9r21maJcPjRSPg2BnzAvstF7wYhacxX6LAgdbezCz7akxT",
+      "slot": 531512488
+    },
+    "gold-token-sa-dgld-tokenized-gold": {
+      "reportHash": "bad07c6611cb5f87188992343b63337ff904406c311b0db99a20d0ab7b840998",
+      "generatedAt": "2026-12-10T08:35:35.440Z",
+      "signature": "672fpg1vE5nCQQBPkcTi2tTvYLWqDiEH4nDnFjbVMy8KpTqH2emU3mYoP6gb1fyFcd2Cn9jZqmUfndBDBu8caoXA",
+      "slot": 531512499
+    },
+    "bubblemaps": {
+      "reportHash": "2feea31a72b17d7791c2c8ad559a05c31f2fc5fb81eba003bddaff0925476b64",
+      "generatedAt": "2026-12-10T08:35:36.694Z",
+      "signature": "672fpg1vE5nCQQBPkcTi2tTvYLWqDiEH4nDnFjbVMy8KpTqH2emU3mYoP6gb1fyFcd2Cn9jZqmUfndBDBu8caoXA",
+      "slot": 531512499
+    },
+    "rhea-2": {
+      "reportHash": "70abad501038a0911bad41b70f40f84c65936d471c381af7c912bb45c92bdf3d",
+      "generatedAt": "2026-12-10T08:35:38.439Z",
+      "signature": "672fpg1vE5nCQQBPkcTi2tTvYLWqDiEH4nDnFjbVMy8KpTqH2emU3mYoP6gb1fyFcd2Cn9jZqmUfndBDBu8caoXA",
+      "slot": 531512499
+    },
+    "aixbt": {
+      "reportHash": "751092f1a0fca0474a65d867408b73fe4cdca60aa1cfedac15e309f5caf4ba9d",
+      "generatedAt": "2026-12-10T08:35:38.952Z",
+      "signature": "672fpg1vE5nCQQBPkcTi2tTvYLWqDiEH4nDnFjbVMy8KpTqH2emU3mYoP6gb1fyFcd2Cn9jZqmUfndBDBu8caoXA",
+      "slot": 531512499
+    },
+    "eusd-2": {
+      "reportHash": "9c1fea4d47c3d3c79f6a607a01a8ffc23803decf5a5623545db16c59ebdf3514",
+      "generatedAt": "2026-12-10T08:35:40.874Z",
+      "signature": "2ZjXjRdr2nZkCnwuoucmi3BJXVTBfZctiPafxtbRTzFBLpbS8hkECTWQMyvJ8ymkzUvvKehF85JwqunL3gVZoSTk",
+      "slot": 531512508
+    },
+    "osaka-protocol": {
+      "reportHash": "403ee07a88aadb04a8a0c9911b89f4bb527ee460d1c39cce697739bfb676e3a1",
+      "generatedAt": "2026-12-10T08:35:47.553Z",
+      "signature": "2ZjXjRdr2nZkCnwuoucmi3BJXVTBfZctiPafxtbRTzFBLpbS8hkECTWQMyvJ8ymkzUvvKehF85JwqunL3gVZoSTk",
+      "slot": 531512508
+    },
+    "orderly-network": {
+      "reportHash": "1270b668f37d69ea95bc6281f23337c00840113c92a6d88876b0bc29929e8b17",
+      "generatedAt": "2026-12-10T08:35:46.302Z",
+      "signature": "2ZjXjRdr2nZkCnwuoucmi3BJXVTBfZctiPafxtbRTzFBLpbS8hkECTWQMyvJ8ymkzUvvKehF85JwqunL3gVZoSTk",
+      "slot": 531512508
+    },
+    "chaingpt": {
+      "reportHash": "8421bebbaec1bd4229102495fb8414f56cbaaefbc0405675d659c2458b46b7e7",
+      "generatedAt": "2026-12-10T08:35:48.981Z",
+      "signature": "2ZjXjRdr2nZkCnwuoucmi3BJXVTBfZctiPafxtbRTzFBLpbS8hkECTWQMyvJ8ymkzUvvKehF85JwqunL3gVZoSTk",
+      "slot": 531512508
+    },
+    "billions-network": {
+      "reportHash": "ad356728bd6efd72be4b86423ed93254c36e736f3ae7565b0b85338e25238de3",
+      "generatedAt": "2026-12-10T08:35:51.140Z",
+      "signature": "ru7XsZzZrdWgFtpdrmrBUCPeS7L9zT57k1F1BC6mrKrZ3aaaKV9KiY1ZnPLzWKjW53TbjXWdfujFF558YLgARje",
+      "slot": 531512517
+    },
+    "huma-finance": {
+      "reportHash": "835b1afaf165600535bb7704657c9cfd934617184bbfde6af629f57ec0df9517",
+      "generatedAt": "2026-12-10T08:35:52.232Z",
+      "signature": "ru7XsZzZrdWgFtpdrmrBUCPeS7L9zT57k1F1BC6mrKrZ3aaaKV9KiY1ZnPLzWKjW53TbjXWdfujFF558YLgARje",
+      "slot": 531512517
+    },
+    "autonolas": {
+      "reportHash": "7987cf201b7d378f548618324fd244159e6a5993cd83c30e007387c52a8f6069",
+      "generatedAt": "2026-12-10T08:36:22.448Z",
+      "signature": "ru7XsZzZrdWgFtpdrmrBUCPeS7L9zT57k1F1BC6mrKrZ3aaaKV9KiY1ZnPLzWKjW53TbjXWdfujFF558YLgARje",
+      "slot": 531512517
+    },
+    "chex-token": {
+      "reportHash": "d38b193215f7d1114854084d2e2a6ff54b9d17011e9dfd9cc2fd42bc4835dabe",
+      "generatedAt": "2026-12-10T08:35:51.906Z",
+      "signature": "ru7XsZzZrdWgFtpdrmrBUCPeS7L9zT57k1F1BC6mrKrZ3aaaKV9KiY1ZnPLzWKjW53TbjXWdfujFF558YLgARje",
+      "slot": 531512517
+    },
+    "sofi-technologies-ondo-tokenized-stock": {
+      "reportHash": "6783fdefd64c9363e56ceea8780d4401e3c41d9d1f345746130381d3b6410cce",
+      "generatedAt": "2026-12-10T08:36:23.131Z",
+      "signature": "49N9KDPjvpL8brJvXj2ydAJb2Mp6p3Bz7gpegm4HYyTPmN4y55Wra9L2DsBTPooPipoj2mH4CrHRSKA6rNLYmgvK",
+      "slot": 531512527
+    },
+    "simon-s-cat": {
+      "reportHash": "734af2f0caa9c7c467f6cfa6654fd19a55e5542619daaae359530cb141711ba6",
+      "generatedAt": "2026-12-10T08:36:26.452Z",
+      "signature": "49N9KDPjvpL8brJvXj2ydAJb2Mp6p3Bz7gpegm4HYyTPmN4y55Wra9L2DsBTPooPipoj2mH4CrHRSKA6rNLYmgvK",
+      "slot": 531512527
+    },
+    "meta-platforms-ondo-tokenized-stock": {
+      "reportHash": "4f1b1927bce377bef88942e61ce85af4782be49828bc5e96e095e6000fe6cab4",
+      "generatedAt": "2026-12-10T08:36:28.749Z",
+      "signature": "49N9KDPjvpL8brJvXj2ydAJb2Mp6p3Bz7gpegm4HYyTPmN4y55Wra9L2DsBTPooPipoj2mH4CrHRSKA6rNLYmgvK",
+      "slot": 531512527
+    },
+    "doodles": {
+      "reportHash": "a10c6fdfcc4168c70db01ae4ca54cdacaa4abce7af69808a1e46a5bff677006a",
+      "generatedAt": "2026-12-10T08:36:33.477Z",
+      "signature": "2AvJm3qhfjMtAbbExH8v1TVGExsVSF6cAovASGpeZMJSwn3WNRHUznShZQRDHqsHbn426fdXwd2cijaED8R1uMBL",
+      "slot": 531512536
+    },
+    "harrypotterobamasonic10in": {
+      "reportHash": "ab3cceee71955355c21745511996e305c77023257fb6244e1fde39eb20fda0d6",
+      "generatedAt": "2026-12-10T08:36:34.705Z",
+      "signature": "2AvJm3qhfjMtAbbExH8v1TVGExsVSF6cAovASGpeZMJSwn3WNRHUznShZQRDHqsHbn426fdXwd2cijaED8R1uMBL",
+      "slot": 531512536
+    },
+    "realio-network": {
+      "reportHash": "8b97964891aad5367d1e4d7e59a0d4c0e2e151fb159ec578fe3f31c92289ac1e",
+      "generatedAt": "2026-12-10T08:36:35.493Z",
+      "signature": "2AvJm3qhfjMtAbbExH8v1TVGExsVSF6cAovASGpeZMJSwn3WNRHUznShZQRDHqsHbn426fdXwd2cijaED8R1uMBL",
+      "slot": 531512536
+    },
+    "wecan": {
+      "reportHash": "2de77ddd1d23ee5d416391045b4c844f1bd4342fa944788b3055c21141ee5925",
+      "generatedAt": "2026-12-10T08:36:36.443Z",
+      "signature": "2AvJm3qhfjMtAbbExH8v1TVGExsVSF6cAovASGpeZMJSwn3WNRHUznShZQRDHqsHbn426fdXwd2cijaED8R1uMBL",
+      "slot": 531512536
+    },
+    "imo": {
+      "reportHash": "7704458b44918aa4cac56eef753c4f9936338b2f9498316154b827cf8fdee01c",
+      "generatedAt": "2026-12-10T08:36:36.955Z",
+      "signature": "5CASfvDrVSgyVa86kXNBSKqTdcrPUYceLKdpaQm5V83q7iZHNSDHiPnkXveCYmSNnBhXwVLVA6fkjXmDsaWJ1vrH",
+      "slot": 531512545
+    },
+    "taiwan-semiconductor-manufacturing-ondo-tokenized-stock": {
+      "reportHash": "90f75db4efd07c0c3769b7ed636c8600ee43e7bfea827359a0485c0239d2efe3",
+      "generatedAt": "2026-12-10T08:36:36.934Z",
+      "signature": "5CASfvDrVSgyVa86kXNBSKqTdcrPUYceLKdpaQm5V83q7iZHNSDHiPnkXveCYmSNnBhXwVLVA6fkjXmDsaWJ1vrH",
+      "slot": 531512545
+    },
+    "coin98": {
+      "reportHash": "5bd95ef13307cd4e75e78f52ebf33a1dd1e052442043c5a6c5f2c20ab43bddfb",
+      "generatedAt": "2026-12-10T08:36:40.272Z",
+      "signature": "5CASfvDrVSgyVa86kXNBSKqTdcrPUYceLKdpaQm5V83q7iZHNSDHiPnkXveCYmSNnBhXwVLVA6fkjXmDsaWJ1vrH",
+      "slot": 531512545
+    },
+    "ninja-squad": {
+      "reportHash": "08331393056859197bca0e5705d6c940f2dcf80c4eac07b7a3f5198dd503cb26",
+      "generatedAt": "2026-12-10T08:36:41.976Z",
+      "signature": "3itrWo5fwz1NnTZfyWxMA4mkyWT9bQQXepSBu17bD5ybe7LG2SVGdPmqEeNrpGHdAcjBaeAWiYvT76wqYWNibucD",
+      "slot": 531512556
+    },
+    "pepecoin-2": {
+      "reportHash": "d320607a19b6b266da636a32b50d2a0aa9f59aed2c800a52565d95d3cd7ac25b",
+      "generatedAt": "2026-12-10T08:36:43.920Z",
+      "signature": "3itrWo5fwz1NnTZfyWxMA4mkyWT9bQQXepSBu17bD5ybe7LG2SVGdPmqEeNrpGHdAcjBaeAWiYvT76wqYWNibucD",
+      "slot": 531512556
+    },
+    "corgiai": {
+      "reportHash": "d7c6fb66f5c2c36caa9cd312a5a276438f9b88a57208b46b27aff03caf0f9dac",
+      "generatedAt": "2026-12-10T08:36:46.916Z",
+      "signature": "3itrWo5fwz1NnTZfyWxMA4mkyWT9bQQXepSBu17bD5ybe7LG2SVGdPmqEeNrpGHdAcjBaeAWiYvT76wqYWNibucD",
+      "slot": 531512556
+    },
+    "intel-ondo-tokenized-stock": {
+      "reportHash": "477228683a7ccbeb7750739737e5aa5329b78176ae60d51693519ce678acd191",
+      "generatedAt": "2026-12-10T08:36:46.012Z",
+      "signature": "3itrWo5fwz1NnTZfyWxMA4mkyWT9bQQXepSBu17bD5ybe7LG2SVGdPmqEeNrpGHdAcjBaeAWiYvT76wqYWNibucD",
+      "slot": 531512556
+    },
+    "infinex-2": {
+      "reportHash": "f30e15b136b4789b429a9390343a62f875087b379e87fa677e49660f40df5ba1",
+      "generatedAt": "2026-12-10T08:36:51.430Z",
+      "signature": "388cPc69vunBvo3LFzqWXwqc4egsUuhLo74bR8U7MjEU92whoToRJzLZGxMg7hoZA3LeWLctcpYjK6SQ2DdnLQzX",
+      "slot": 531512566
+    },
+    "ponke": {
+      "reportHash": "a530d1d41441ba772b70b37b48645a6a058270a0817baef1dc016a13387c7be0",
+      "generatedAt": "2026-12-10T08:36:51.841Z",
+      "signature": "388cPc69vunBvo3LFzqWXwqc4egsUuhLo74bR8U7MjEU92whoToRJzLZGxMg7hoZA3LeWLctcpYjK6SQ2DdnLQzX",
+      "slot": 531512566
+    },
+    "sonic-svm": {
+      "reportHash": "9a5280b9e60d5a7dbe38e5518ba07c6da57fd1e93cfaaaf798c1cc151b1d21f5",
+      "generatedAt": "2026-12-10T08:37:22.957Z",
+      "signature": "388cPc69vunBvo3LFzqWXwqc4egsUuhLo74bR8U7MjEU92whoToRJzLZGxMg7hoZA3LeWLctcpYjK6SQ2DdnLQzX",
+      "slot": 531512566
+    },
+    "edel": {
+      "reportHash": "4d214a78f7a8b6b424c2b8c229bc0065e3705b9aac0800b434e1d7eced57c606",
+      "generatedAt": "2026-12-10T08:36:52.777Z",
+      "signature": "388cPc69vunBvo3LFzqWXwqc4egsUuhLo74bR8U7MjEU92whoToRJzLZGxMg7hoZA3LeWLctcpYjK6SQ2DdnLQzX",
+      "slot": 531512566
+    },
+    "wrapped-bitcoin": {
+      "reportHash": "aee291aef920192e3dc4d1d67d10e197190a914e3ed16910d9d7b8e355b6b435",
+      "generatedAt": "2026-12-10T08:28:39.795Z",
+      "signature": "2z7JgCPYXutKWV7tQhaiWwesqRsVNysGxZAeeXX6ExpzsK2ERr2As39Z62kv3WADCsuWaobz6SyudEWTzUxSGy3p",
+      "slot": 531512576
+    },
+    "coinbase-wrapped-btc": {
+      "reportHash": "e65e6ca73cd69850a3bbf9e685218c3bdf91c61f724b8545bba79ffd26fa2be1",
+      "generatedAt": "2026-12-10T08:28:38.118Z",
+      "signature": "2z7JgCPYXutKWV7tQhaiWwesqRsVNysGxZAeeXX6ExpzsK2ERr2As39Z62kv3WADCsuWaobz6SyudEWTzUxSGy3p",
+      "slot": 531512576
+    },
+    "ethena-staked-usde": {
+      "reportHash": "5fa57eeb2ed520815687552c8adfba5db9c12a03c4a7b873791ffa19cd37923f",
+      "generatedAt": "2026-12-10T08:29:37.715Z",
+      "signature": "2z7JgCPYXutKWV7tQhaiWwesqRsVNysGxZAeeXX6ExpzsK2ERr2As39Z62kv3WADCsuWaobz6SyudEWTzUxSGy3p",
+      "slot": 531512576
+    },
+    "syrupusdc": {
+      "reportHash": "ab4a7c948751565c5d7bbc4eaa339f1754f7b876722f07cb52fed54ffefd5c17",
+      "generatedAt": "2026-12-10T08:29:42.380Z",
+      "signature": "2z7JgCPYXutKWV7tQhaiWwesqRsVNysGxZAeeXX6ExpzsK2ERr2As39Z62kv3WADCsuWaobz6SyudEWTzUxSGy3p",
+      "slot": 531512576
+    },
+    "jito-staked-sol": {
+      "reportHash": "97aadb1adbf201b2e6f38dbdf6c17ed7102dd4bde6c4b64d14b6c8e71a8ce143",
+      "generatedAt": "2026-12-10T08:29:43.491Z",
+      "signature": "537CXxgtdGa2kM7VDEAorkyTLEfLhpSvfqn358CtRjmwuig3GsMxCMT3S1EP8XAc6eJDvenYTnUmJDq9oX3ZTP5z",
+      "slot": 531512584
+    },
+    "susdai": {
+      "reportHash": "7b48c9cca3b093bb2712e10cf0476bf116c59c62bcb2cdf91ba865493a551467",
+      "generatedAt": "2026-12-10T08:30:28.293Z",
+      "signature": "537CXxgtdGa2kM7VDEAorkyTLEfLhpSvfqn358CtRjmwuig3GsMxCMT3S1EP8XAc6eJDvenYTnUmJDq9oX3ZTP5z",
+      "slot": 531512584
+    },
+    "ignition-fbtc": {
+      "reportHash": "c6e7dcb4dc952165384e1d6ebd5504bdc20b0a879d8d186034b3cf885a67c43f",
+      "generatedAt": "2026-12-10T08:30:28.567Z",
+      "signature": "537CXxgtdGa2kM7VDEAorkyTLEfLhpSvfqn358CtRjmwuig3GsMxCMT3S1EP8XAc6eJDvenYTnUmJDq9oX3ZTP5z",
+      "slot": 531512584
+    },
+    "hastra-prime": {
+      "reportHash": "c04c0c84c5b2e373a552a0aedeb6d78f28b906792d23f4be9b31e12047dbdb57",
+      "generatedAt": "2026-12-10T08:30:29.066Z",
+      "signature": "537CXxgtdGa2kM7VDEAorkyTLEfLhpSvfqn358CtRjmwuig3GsMxCMT3S1EP8XAc6eJDvenYTnUmJDq9oX3ZTP5z",
+      "slot": 531512584
+    },
+    "usdtb": {
+      "reportHash": "ce52878df5c84431985795f3bdccff30a659401617a857606916d08d44c10f9f",
+      "generatedAt": "2026-12-10T08:30:30.398Z",
+      "signature": "5z2iPXzbe1MYTBfwyN67fywerte6rd76gTmCAi9r4TXpZiQszNibet6NXDtvrESa1rCJ1mt9n9frJVMDntnxany5",
+      "slot": 531512595
+    },
+    "solv-btc": {
+      "reportHash": "c5f49ab40043caf5fbea20ee675eebf9e5ab1b9112ba61e43e422d4204459b91",
+      "generatedAt": "2026-12-10T08:30:33.156Z",
+      "signature": "5z2iPXzbe1MYTBfwyN67fywerte6rd76gTmCAi9r4TXpZiQszNibet6NXDtvrESa1rCJ1mt9n9frJVMDntnxany5",
+      "slot": 531512595
+    },
+    "lombard-staked-btc": {
+      "reportHash": "4ae81fd1b330c5baa601e5fe63d44fe33dc98842823ab390dfbffd4eb749d589",
+      "generatedAt": "2026-12-10T08:30:43.159Z",
+      "signature": "5z2iPXzbe1MYTBfwyN67fywerte6rd76gTmCAi9r4TXpZiQszNibet6NXDtvrESa1rCJ1mt9n9frJVMDntnxany5",
+      "slot": 531512595
+    },
+    "tbtc": {
+      "reportHash": "98aa07dea6101eee99335b62cf1cbbea8f59b0a52a3773f5575138359c2cd2ba",
+      "generatedAt": "2026-12-10T08:31:30.163Z",
+      "signature": "5z2iPXzbe1MYTBfwyN67fywerte6rd76gTmCAi9r4TXpZiQszNibet6NXDtvrESa1rCJ1mt9n9frJVMDntnxany5",
+      "slot": 531512595
+    },
+    "tether-gold-tokens": {
+      "reportHash": "f571c226c422df9579cd6b618c3dc0038d9c9c3ba77c0379dcecf0061d546170",
+      "generatedAt": "2026-12-10T08:31:36.888Z",
+      "signature": "36nEpkcF7F2ByxvA9zkJybwLBMWbrnZ7DDD43DXyAKxdA1Zj1bppoaD5KhQeu3aroWpXa6HidY1ANJmwXDY4ZakH",
+      "slot": 531512604
+    },
+    "universal-btc": {
+      "reportHash": "5ffc68bc93c8a297d0b43c6aad4ba6ed79b2982398ef7694e1e6f54c685ca088",
+      "generatedAt": "2026-12-10T08:32:33.496Z",
+      "signature": "36nEpkcF7F2ByxvA9zkJybwLBMWbrnZ7DDD43DXyAKxdA1Zj1bppoaD5KhQeu3aroWpXa6HidY1ANJmwXDY4ZakH",
+      "slot": 531512604
+    },
+    "wormhole-bridged-hype": {
+      "reportHash": "2e16af41aa1ec37f93a786441cdbe3575544eb7f2bfdfcac3b0675ba25b265d4",
+      "generatedAt": "2026-12-10T08:32:37.370Z",
+      "signature": "36nEpkcF7F2ByxvA9zkJybwLBMWbrnZ7DDD43DXyAKxdA1Zj1bppoaD5KhQeu3aroWpXa6HidY1ANJmwXDY4ZakH",
+      "slot": 531512604
+    },
+    "solv-protocol-solvbtc-bbn": {
+      "reportHash": "23e6fc890a42fae82cc638a9840619df0c7815e9037ad11db6b59f778582d5dd",
+      "generatedAt": "2026-12-10T08:32:44.879Z",
+      "signature": "1rjrenBKerpdEkc9sebyjNaXHhdFadWiGoHaViBmGemV1tHzd4PWyVDSd6iaSNefWF5y88rpePJSDKUXejbuWrQ",
+      "slot": 531512613
+    },
+    "okx-wrapped-btc": {
+      "reportHash": "c2fa8af70ca3aca30ea4e6397b2ad69fb1c47e9007d6ffea7809124781ca5f27",
+      "generatedAt": "2026-12-10T08:33:30.115Z",
+      "signature": "1rjrenBKerpdEkc9sebyjNaXHhdFadWiGoHaViBmGemV1tHzd4PWyVDSd6iaSNefWF5y88rpePJSDKUXejbuWrQ",
+      "slot": 531512613
+    },
+    "wrapped-frax": {
+      "reportHash": "c558366725a3f3e807a5bb1f04c5b82d173932cd57bbce737ee4fe468534f15b",
+      "generatedAt": "2026-12-10T08:35:45.347Z",
+      "signature": "1rjrenBKerpdEkc9sebyjNaXHhdFadWiGoHaViBmGemV1tHzd4PWyVDSd6iaSNefWF5y88rpePJSDKUXejbuWrQ",
+      "slot": 531512613
+    },
+    "rootstock": {
+      "reportHash": "2b4d4b38e571aa729670044336c401b22d82391cfaffcd9caaa3987e4be487d6",
+      "generatedAt": "2026-12-10T08:36:48.006Z",
+      "signature": "1rjrenBKerpdEkc9sebyjNaXHhdFadWiGoHaViBmGemV1tHzd4PWyVDSd6iaSNefWF5y88rpePJSDKUXejbuWrQ",
+      "slot": 531512613
+    }
+  }
+}
