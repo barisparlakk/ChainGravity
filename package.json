@@ -1,0 +1,8 @@
+{
+  "name": "chaingravity",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "probe": "node --env-file=.env scripts/probe/probe.ts"
+  }
+}
