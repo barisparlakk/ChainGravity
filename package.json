@@ -1,8 +1,33 @@
 {
   "name": "chaingravity",
-  "type": "module",
+  "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "probe": "node --env-file=.env scripts/probe/probe.ts"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "probe": "node --env-file=.env scripts/probe/probe.ts",
+    "pipeline": "tsx --env-file=.env scripts/pipeline/run.ts",
+    "test": "tsx --test 'lib/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
   }
 }
