@@ -1,0 +1,389 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--bar-border);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+
+.input:focus {
+  border-color: var(--solana);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: 1px solid var(--solana);
+  background: var(--solana);
+  color: var(--solana-ink);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.primaryButton:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.secondaryButton {
+  border: 1px solid var(--bar-border);
+  background: transparent;
+  color: var(--ink);
+}
+
+.secondaryButton:hover,
+.secondaryButton[aria-expanded="true"] {
+  border-color: var(--ink);
+  background: var(--paper-subtle);
+}
+
+.walletRoot {
+  display: contents;
+}
+
+.walletPanel {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  width: min(20rem, calc(100vw - 2 * var(--gutter)));
+  padding: 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.walletNote {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.walletList {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.walletOption {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.walletOption:hover {
+  background: var(--paper-subtle);
+}
+
+.walletOption img {
+  border-radius: 6px;
+}
+
+.walletProblem {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--warning);
+  max-width: 36ch;
+}
+
+.walletProblem:empty {
+  display: none;
+}
+
+.results {
+  margin-top: 2.5rem;
+  min-height: 2rem;
+}
+
+.status {
+  color: var(--muted);
+}
+
+.error {
+  max-width: var(--measure);
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--warning);
+  background: var(--warning-bg);
+  color: var(--ink);
+}
+
+.errorTitle {
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.resultsHeading {
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  max-width: 28ch;
+}
+
+.summary {
+  margin-top: 0.6rem;
+  font-size: var(--text-lg);
+  color: var(--ink);
+}
+
+.empty {
+  margin-top: 0.75rem;
+  max-width: var(--measure);
+}
+
+.table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.table thead th {
+  border-bottom: 1px solid var(--ink);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: bottom;
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.table thead th:first-child,
+.row td:first-child {
+  padding-left: 0;
+}
+
+.table thead th:last-child,
+.row td:last-child {
+  padding-right: 0;
+}
+
+.row td {
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.row:hover {
+  background: var(--paper-subtle);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table thead .num {
+  white-space: normal;
+}
+
+.tokenLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tokenLink:hover .tokenSymbol {
+  color: var(--solana);
+  text-decoration: underline;
+}
+
+.tokenIdentity {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.tokenSymbol {
+  font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.tokenName {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+}
+
+.regimeInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bridge {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.cellShare {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mobileLabel {
+  display: none;
+}
+
+.definition {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.provenance {
+  margin-top: 1.75rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+@media (max-width: 719px) {
+  .table,
+  .table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .row td {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    text-align: left;
+    font-size: 0.8125rem;
+  }
+
+  .row td:first-child,
+  .row td:last-child {
+    padding: 0;
+  }
+
+  .row td.cellToken {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .row td.cellShare {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-family: var(--font-display), "Bricolage Grotesque", sans-serif;
+    font-size: 1.25rem;
+  }
+
+  .row td.cellRegime {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .bridge {
+    display: inline;
+    margin: 0 0 0 0.5rem;
+  }
+
+  .row td.cellAmount {
+    grid-column: 1;
+    grid-row: 3;
+    color: var(--muted);
+  }
+
+  .row td.cellValue {
+    grid-column: 2;
+    grid-row: 3;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  .mobileLabel {
+    display: inline;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}

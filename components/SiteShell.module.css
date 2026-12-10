@@ -110,3 +110,16 @@
   align-items: center;
   min-height: 44px;
 }
+
+/* Three nav links plus the brand do not fit on one line at 375px: let the nav drop below. */
+@media (max-width: 519px) {
+  .headerInner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-block: 0.25rem;
+  }
+
+  .nav {
+    margin-left: -0.75rem;
+  }
+}

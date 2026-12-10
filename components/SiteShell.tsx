@@ -56,6 +56,9 @@ export function SiteShell({ showFixtureBanner, children }: SiteShellProps) {
             <Link href="/" className={styles.navLink}>
               Findings
             </Link>
+            <Link href="/holdings" className={styles.navLink}>
+              Your tokens
+            </Link>
             <Link href="/methods" className={styles.navLink}>
               Methods
             </Link>

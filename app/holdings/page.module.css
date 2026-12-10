@@ -1,0 +1,22 @@
+.page {
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  padding-bottom: 4rem;
+}
+
+.inner {
+  padding-left: var(--headline-indent);
+}
+
+.headline {
+  max-width: 22ch;
+}
+
+.lead {
+  margin-top: 1rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.body {
+  margin-top: 2rem;
+}
