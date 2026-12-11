@@ -177,15 +177,15 @@ export function formatRegimeRule(regime: Regime, thresholds: RegimeRuleThreshold
 export function formatVerdict(regime: Regime): string {
   switch (regime) {
     case "ghost-bridge":
-      return "No. Ghost bridge.";
+      return "No, it is a ghost bridge.";
     case "moved-in":
       return "Yes, it moved in.";
     case "outpost":
-      return "Partly. An outpost.";
+      return "Partly, it has an outpost.";
     case "solana-native":
       return "It started here.";
     case "insufficient-data":
-      return "Not enough data.";
+      return "There is not enough data to say.";
   }
 }
 

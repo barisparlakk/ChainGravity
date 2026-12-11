@@ -57,14 +57,14 @@ export default async function OpenGraphImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            marginTop: 34,
-            fontSize: 68,
+            marginTop: 40,
+            fontSize: 60,
             fontWeight: 700,
             lineHeight: 1.04,
             letterSpacing: "-0.035em",
           }}
         >
-          <span>{n.studied} tokens expanded to Solana.</span>
+          <span>{n.studied} crypto tokens expanded to Solana.</span>
           <span>{n.ghostAt2pct} are barely there.</span>
         </div>
         <ShareField

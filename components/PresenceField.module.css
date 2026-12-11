@@ -77,6 +77,7 @@
 
 .plot {
   --row: 61px;
+  container-type: inline-size;
   position: relative;
   height: calc(var(--lanes) * var(--row) + 100px);
 }
@@ -107,7 +108,19 @@
   text-decoration: none;
 }
 
+/* The longest tickers need a narrower cut once the slots shrink. */
+@container (max-width: 1200px) {
+  .token .ticker {
+    max-width: none;
+    font-stretch: 64%;
+  }
+}
+
 .token .logo {
+  /* Keeps its proportion to the slot, so neighbours never touch on narrower windows. */
+  width: min(44px, 3.5cqw);
+  height: auto;
+  aspect-ratio: 1;
   transition: scale 140ms ease-out;
 }
 

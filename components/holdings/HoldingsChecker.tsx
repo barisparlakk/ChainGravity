@@ -262,7 +262,7 @@ function Results({
 
   const placed = data.holdings.flatMap((h) => {
     const p = presence[h.id];
-    return p === null || p === undefined ? [] : [{ id: h.id, symbol: h.symbol, presence: p, weight: h.valueUsd ?? 0 }];
+    return p === null || p === undefined || h.regime === "solana-native" ? [] : [{ id: h.id, symbol: h.symbol, presence: p, weight: h.valueUsd ?? 0 }];
   });
   const { positions, lanes } = pileTokens(placed, STRIP_CELL, [
     thresholds.ghostMaxShare,
@@ -287,14 +287,16 @@ function Results({
         </p>
       </div>
 
-      <div className={styles.strip}>
-        <PresenceStrip
-          thresholds={thresholds}
-          tokens={placed.map((t) => ({ ...t, lane: laneOf.get(t.id) ?? 0 }))}
-          peers={[]}
-          lanes={Math.max(1, lanes)}
-        />
-      </div>
+      {placed.length > 0 && (
+        <div className={styles.strip}>
+          <PresenceStrip
+            thresholds={thresholds}
+            tokens={placed.map((t) => ({ ...t, lane: laneOf.get(t.id) ?? 0 }))}
+            peers={[]}
+            lanes={Math.max(1, lanes)}
+          />
+        </div>
+      )}
 
       <div className="container">
         <table className={`${styles.table} num`}>

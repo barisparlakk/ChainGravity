@@ -49,6 +49,11 @@
   color: var(--ink);
 }
 
+.measured {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
 .stripNote {
   margin-top: 0.75rem;
   font-size: 0.9375rem;
@@ -65,12 +70,7 @@
 
 /* ---- Chains ---- */
 
-.scroll {
-  overflow-x: auto;
-}
-
 .chains {
-  min-width: 860px;
   table-layout: fixed;
   font-size: 0.9375rem;
 }
@@ -262,14 +262,58 @@
 }
 
 @media (max-width: 720px) {
-  .chains {
-    min-width: 700px;
+  /* One block per chain: name and pool, then the two shares, then holders. */
+  .chains thead {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
 
-  .chains thead th,
+  .chains tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1.25rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
   .chains tbody th,
-  .chains td {
-    padding-left: 1rem;
+  .chains tbody td,
+  .chains [data-solana] > * {
+    width: auto !important;
+    padding: 0;
+    border: 0;
+  }
+
+  .chains tbody th {
+    order: 1;
+  }
+
+  .chains .pool {
+    order: 2;
+    text-align: right;
+  }
+
+  .chains .money {
+    order: 3;
+  }
+
+  .chains .right {
+    order: 4;
+    text-align: left;
+  }
+
+  .chains td[data-label]::before {
+    content: attr(data-label) " ";
+    color: var(--ink-2);
+  }
+
+  .chains .money::before {
+    display: block;
+    font-size: 0.8125rem;
   }
 
   .sources li {

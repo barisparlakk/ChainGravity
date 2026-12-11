@@ -67,7 +67,37 @@ export default async function TokenOpenGraphImage({ params }: { params: Promise<
             </div>
           </div>
         )}
-        {report && presence !== null && (
+        {report?.regime === "solana-native" && (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 28,
+              position: "absolute",
+              left: 0,
+              bottom: 0,
+              width: SHARE_SIZE.width,
+              height: 212,
+              paddingLeft: SHARE_MARGIN,
+              background: "#16b981",
+              fontSize: 34,
+              fontWeight: 600,
+            }}
+          >
+            {logo && (
+               
+              <img
+                src={logo}
+                alt=""
+                width={126}
+                height={126}
+                style={{ borderRadius: 126, border: "5px solid #ffffff", background: "#ffffff" }}
+              />
+            )}
+            {report.name} started on Solana
+          </div>
+        )}
+        {report && report.regime !== "solana-native" && presence !== null && (
           <ShareField
             tokens={[{ id, logo, symbol: report.symbol, presence, regime: report.regime }]}
             ghostMaxShare={thresholds.ghostMaxShare}

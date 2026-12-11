@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getIndex, getToken } from "@/lib/data";
-import type { ChainSide, Regime, SourceRef } from "@/lib/types";
+import type { ChainSide, SourceRef } from "@/lib/types";
 import {
   formatAddress,
   formatCount,
@@ -46,14 +46,6 @@ import styles from "./page.module.css";
 interface PageProps {
   params: Promise<{ id: string }>;
 }
-
-const ANSWERS: Record<Regime, string> = {
-  "ghost-bridge": "No, it is a ghost bridge.",
-  outpost: "Partly, it has an outpost.",
-  "moved-in": "Yes, it moved in.",
-  "solana-native": "It started here.",
-  "insufficient-data": "There is not enough data to say.",
-};
 
 const PROVIDERS: Record<SourceRef["provider"], string> = {
   coingecko: "CoinGecko",
@@ -115,7 +107,8 @@ export default async function TokenReportPage({ params }: PageProps) {
 
   const { thresholds, tokens } = await getIndex();
   const { solLiquidityShare: liqShare, solVolumeShare24h: volShare } = report.metrics;
-  const presence = presenceOf(report.metrics);
+  // The axis is about tokens that came from elsewhere, so Solana-native ones are not placed on it.
+  const presence = report.regime === "solana-native" ? null : presenceOf(report.metrics);
   const peers = tokens
     .filter((t) => t.group === report.group && t.id !== report.id && t.regime !== "solana-native")
     .map((t) => presenceOf(t.metrics))
@@ -155,11 +148,17 @@ export default async function TokenReportPage({ params }: PageProps) {
     </thead>
   );
 
-  function money(usd: number | null, total: number, solana: boolean) {
-    if (usd === null) return <td className={styles.money}>—</td>;
+  function money(label: string, usd: number | null, total: number, solana: boolean) {
+    if (usd === null) {
+      return (
+        <td className={styles.money} data-label={label}>
+          <span>—</span>
+        </td>
+      );
+    }
     const share = total > 0 ? usd / total : null;
     return (
-      <td className={styles.money}>
+      <td className={styles.money} data-label={label}>
         <span className={styles.moneyRow}>
           <span>{formatUsd(usd)}</span>
           <span className={styles.share}>{formatShare(share)}</span>
@@ -175,11 +174,14 @@ export default async function TokenReportPage({ params }: PageProps) {
     return (
       <tr key={chain.network} data-solana={chain.isSolana || undefined}>
         <th scope="row">{chain.networkName}</th>
-        {money(chain.liquidityUsd, totalLiquidity, chain.isSolana)}
-        {money(chain.volume24hUsd, totalVolume, chain.isSolana)}
-        <td className={styles.right}>{formatCount(chain.holders?.latest)}</td>
+        {money("Liquidity", chain.liquidityUsd, totalLiquidity, chain.isSolana)}
+        {money("24h volume", chain.volume24hUsd, totalVolume, chain.isSolana)}
+        <td className={styles.right} data-label="Holders">
+          {formatCount(chain.holders?.latest)}
+        </td>
         <td
           className={styles.right}
+          data-label="90 days"
           data-fall={(growth !== null && growth <= thresholds.fadingHolderDrop) || undefined}
         >
           {formatSignedPct(growth)}
@@ -217,7 +219,7 @@ export default async function TokenReportPage({ params }: PageProps) {
         </div>
 
         <h1>
-          <span>Did {report.symbol} move to Solana?</span> <span>{ANSWERS[report.regime]}</span>
+          <span>Did {report.symbol} move to Solana?</span> <span>{formatVerdict(report.regime)}</span>
         </h1>
 
         <div className={`${styles.verdict} num`}>
@@ -235,7 +237,9 @@ export default async function TokenReportPage({ params }: PageProps) {
         </div>
       </header>
 
-      {presence !== null && (
+      {presence === null ? (
+        <p className={`container ${styles.measured}`}>Measured {formatUtcDateTime(report.generatedAt)}.</p>
+      ) : (
         <>
           <PresenceStrip
             thresholds={thresholds}
@@ -251,7 +255,7 @@ export default async function TokenReportPage({ params }: PageProps) {
 
       <section className={`container ${styles.section}`} aria-labelledby="chains-heading">
         <h2 id="chains-heading">Where {report.symbol} trades</h2>
-        <div className={styles.scroll} tabIndex={0} role="region" aria-labelledby="chains-heading">
+        <div>
           <table className={`${styles.chains} num`}>
             {head}
             <tbody>{mainChains.map(row)}</tbody>

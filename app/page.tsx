@@ -33,7 +33,7 @@ export default async function HomePage() {
     <>
       <div className={`container ${styles.hero}`}>
         <h1 className="num">
-          <span>{n.studied} tokens expanded to Solana.</span>{" "}
+          <span>{n.studied} crypto tokens expanded to Solana.</span>{" "}
           <span>{n.ghostAt2pct} are barely there.</span>
         </h1>
         <div className={styles.intro}>

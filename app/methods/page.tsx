@@ -163,7 +163,7 @@ export default async function MethodsPage() {
             <dt>Holders, 90 days</dt>
             <dd>
               The latest holder count against the count 90 days earlier. Holder history is fetched for
-              Solana and for up to 8 other chains with at least{" "}
+              Solana and for up to 7 other chains with at least{" "}
               {formatThresholdUsd(thresholds.minSideLiquidityUsd)} of liquidity, and stored at one point per
               week.
             </dd>
