@@ -4,34 +4,33 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { WalletProvider } from "@solana/wallet-adapter-react";
 import type { HoldingsResponse } from "@/lib/holdings";
-import type { Regime } from "@/lib/types";
 import {
   formatAddress,
   formatExactInt,
-  formatRegimeRule,
   formatShare,
   formatUsd,
   formatUtcDateTime,
   type RegimeRuleThresholds,
 } from "@/lib/format";
+import { pileTokens } from "@/lib/presence";
 import { Attribution } from "../Attribution";
-import { RegimeBadge } from "../RegimeMark";
-import { TokenAvatar } from "../TokenAvatar";
+import { PresenceStrip } from "../PresenceStrip";
+import { RegimeLabel } from "../Regime";
+import { ShareBar } from "../ShareBar";
+import { TokenLogo } from "../TokenLogo";
 import { WalletMenu } from "./WalletMenu";
 import styles from "./Holdings.module.css";
 
 interface HoldingsCheckerProps {
   studySize: number;
   thresholds: RegimeRuleThresholds;
-  counts: Record<Regime, number>;
+  /** Each study token's place on the Solana axis, 0 to 1. */
+  presence: Record<string, number | null>;
+  /** Shown until a wallet has been checked. */
+  children: React.ReactNode;
 }
 
 const EXAMPLE_WALLET = "7YRKyGCHBJYAE2uyAGRDiz5WNq68FPzh2uDvDaYv1cNE";
-const PREVIEW_REGIMES: readonly Regime[] = [
-  "ghost-bridge",
-  "outpost",
-  "moved-in",
-];
 
 type State =
   | { status: "idle" }
@@ -59,11 +58,6 @@ function formatValue(value: number): string {
 
 function plural(n: number, one: string, many: string): string {
   return n === 1 ? one : many;
-}
-
-function shareBarPercent(share: number | null): number {
-  if (share === null || !Number.isFinite(share) || share <= 0) return 0;
-  return Math.max(4, Math.min(100, share * 100));
 }
 
 /** "2 are ghost bridges, 1 is an outpost and 1 moved in." Counts come from the response. */
@@ -97,15 +91,10 @@ function regimeSentence(data: HoldingsResponse): string {
   return `${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
 }
 
-function CheckerBody({
-  studySize,
-  thresholds,
-  counts,
-}: HoldingsCheckerProps) {
+function CheckerBody({ studySize, thresholds, presence, children }: HoldingsCheckerProps) {
   const [address, setAddress] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
   const latest = useRef(0);
-  const resultsRef = useRef<HTMLDivElement>(null);
 
   const run = useCallback(async (raw: string) => {
     const value = raw.trim();
@@ -166,381 +155,193 @@ function CheckerBody({
     [run],
   );
 
+  const busy = state.status === "loading";
+
   return (
     <>
-      <section className={styles.consoleCard} aria-label="Wallet lookup">
-        <form
-          className={styles.form}
-          onSubmit={(e) => {
-            e.preventDefault();
-            void run(address);
-          }}
-        >
-          <div className={styles.field}>
-            <label htmlFor="wallet-address" className={styles.label}>
-              Solana wallet address
-            </label>
-            <div className={styles.inputRow}>
-              <input
-                id="wallet-address"
-                name="address"
-                type="text"
-                className={`${styles.input} mono`}
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                placeholder="Paste a base58 Solana address (e.g. 9xQeWvG8…)"
-                autoComplete="off"
-                autoCapitalize="off"
-                autoCorrect="off"
-                spellCheck={false}
-                aria-describedby="wallet-hint"
-              />
-              <div className={styles.actions}>
-                <button
-                  type="submit"
-                  className={styles.primaryButton}
-                  disabled={state.status === "loading"}
-                >
-                  {state.status === "loading" ? "Checking…" : "Check wallet"}
-                </button>
-                <WalletMenu onAddress={onWalletAddress} />
-              </div>
-            </div>
-            <p id="wallet-hint" className={styles.hint}>
-              Public address only. Balances are fetched from Solana mainnet via
-              read-only RPC. No signature or payment is ever requested.
-            </p>
-          </div>
-        </form>
-      </section>
-
-      <div
-        ref={resultsRef}
-        className={styles.results}
-        aria-live="polite"
-        aria-busy={state.status === "loading"}
+      <form
+        className={`container ${styles.form}`}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void run(address);
+        }}
       >
-        {state.status === "idle" && (
-          <section
-            className={styles.idleCard}
-            aria-labelledby="idle-preview-heading"
+        <label htmlFor="wallet-address" className="sr-only">
+          Solana wallet address
+        </label>
+        <input
+          id="wallet-address"
+          name="address"
+          type="text"
+          className={styles.input}
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          placeholder="Solana wallet address"
+          autoComplete="off"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
+          aria-describedby="wallet-hint"
+        />
+        <button type="submit" className={`button button-primary ${styles.submit}`} disabled={busy}>
+          {busy ? "Checking…" : "Check wallet"}
+        </button>
+        <WalletMenu onAddress={onWalletAddress} />
+        <p id="wallet-hint" className={styles.hint}>
+          Reads public balances only. You never sign or pay anything.{" "}
+          <button
+            type="button"
+            className={styles.example}
+            disabled={busy}
+            onClick={() => {
+              setAddress(EXAMPLE_WALLET);
+              void run(EXAMPLE_WALLET);
+            }}
           >
-            <div className={styles.idleHeader}>
-              <h2 id="idle-preview-heading" className={styles.idleHeading}>
-                What you&apos;ll see
-              </h2>
-              <Link href="/methods" className={styles.idleMethodsLink}>
-                Read full methodology
-              </Link>
-            </div>
+            Try an example wallet
+          </button>
+        </p>
+      </form>
 
-            <ul className={styles.idleRegimeList}>
-              {PREVIEW_REGIMES.map((regime) => {
-                const count = counts[regime] ?? 0;
-                return (
-                  <li key={regime} className={styles.idleRegimeRow}>
-                    <div className={styles.idleRegimeBadge}>
-                      <RegimeBadge regime={regime} />
-                    </div>
-                    <p className={styles.idleRegimeRule}>
-                      {formatRegimeRule(regime, thresholds)}
-                    </p>
-                    <span className={`${styles.idleRegimeCount} mono tabular`}>
-                      {formatExactInt(count)}{" "}
-                      {plural(count, "study token", "study tokens")}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className={styles.idleExampleBar}>
-              <button
-                type="button"
-                className={styles.secondaryButton}
-                onClick={() => {
-                  setAddress(EXAMPLE_WALLET);
-                  void run(EXAMPLE_WALLET);
-                }}
-              >
-                Try an example wallet
-              </button>
-              <p className={styles.idleExampleNote}>
-                Example public address (
-                <span className="mono">
-                  {formatAddress(EXAMPLE_WALLET, 6, 4)}
-                </span>
-                ), no relation to ChainGravity.
-              </p>
-            </div>
-          </section>
+      <div aria-live="polite" aria-busy={busy}>
+        {state.status === "idle" && (
+          <div className={styles.idle}>
+            <div className="container">{children}</div>
+          </div>
         )}
-
         {state.status === "loading" && (
-          <div className={styles.loadingCard}>
-            <span className={styles.loadingDot} aria-hidden="true" />
-            <div>
-              <p className={styles.loadingTitle}>
-                Reading token accounts from Solana mainnet…
-              </p>
-              <p className={styles.loadingSub}>
-                Scanning{" "}
-                <span className="mono">{formatAddress(state.address, 8, 6)}</span>{" "}
-                against {formatExactInt(studySize)} multi-chain study tokens.
-              </p>
-            </div>
-          </div>
+          <p className={`container ${styles.message}`}>
+            Reading <code>{formatAddress(state.address, 6, 6)}</code> from Solana mainnet…
+          </p>
         )}
-
         {state.status === "error" && (
-          <div className={styles.error} role="alert">
-            <p className={styles.errorTitle}>Wallet lookup did not complete</p>
-            <p className={styles.errorBody}>{state.message}</p>
-          </div>
+          <p className={`container ${styles.message} ${styles.error}`} role="alert">
+            {state.message}
+          </p>
         )}
-
         {state.status === "done" && (
-          <Results
-            data={state.data}
-            thresholds={thresholds}
-            studySize={studySize}
-          />
+          <Results data={state.data} thresholds={thresholds} studySize={studySize} presence={presence} />
         )}
       </div>
     </>
   );
 }
 
+const STRIP_CELL = 0.062;
+
 function Results({
   data,
   studySize,
   thresholds,
+  presence,
 }: {
   data: HoldingsResponse;
   studySize: number;
   thresholds: RegimeRuleThresholds;
+  presence: Record<string, number | null>;
 }) {
-  const summary = regimeSentence(data);
+  if (data.matched === 0) {
+    return (
+      <section className={`container ${styles.results}`}>
+        <h2>
+          {data.holdingCount === 0
+            ? "This wallet holds no tokens"
+            : `None of its ${data.holdingCount} ${plural(data.holdingCount, "token is", "tokens are")} in the study`}
+        </h2>
+        <p className={styles.lead}>
+          The study covers {formatExactInt(studySize)} tokens that exist on Solana and at least one
+          other chain. <Link href="/">See all of them</Link>, or try another address.
+        </p>
+      </section>
+    );
+  }
 
-  const ghostHoldings = data.holdings.filter(
-    (h) => h.regime === "ghost-bridge",
-  );
-  const ghostCount = ghostHoldings.length;
-  const ghostPriced = ghostHoldings.filter((h) => h.valueUsd !== null);
-  const ghostValueUsd =
-    ghostPriced.length > 0
-      ? ghostPriced.reduce((sum, h) => sum + (h.valueUsd ?? 0), 0)
-      : null;
+  const ghosts = data.holdings.filter((h) => h.regime === "ghost-bridge");
+  const pricedGhosts = ghosts.filter((h) => h.valueUsd !== null);
+  const ghostValue = pricedGhosts.reduce((total, h) => total + (h.valueUsd ?? 0), 0);
 
-  const pricedHoldings = data.holdings.filter((h) => h.valueUsd !== null);
-  const unpricedCount = data.holdings.length - pricedHoldings.length;
-  const totalValueUsd =
-    pricedHoldings.length > 0
-      ? pricedHoldings.reduce((sum, h) => sum + (h.valueUsd ?? 0), 0)
-      : null;
+  const placed = data.holdings.flatMap((h) => {
+    const p = presence[h.id];
+    return p === null || p === undefined ? [] : [{ id: h.id, symbol: h.symbol, presence: p, weight: h.valueUsd ?? 0 }];
+  });
+  const { positions, lanes } = pileTokens(placed, STRIP_CELL, [
+    thresholds.ghostMaxShare,
+    thresholds.movedInMinShare,
+  ]);
+  const laneOf = new Map(positions.map((p) => [p.id, p.lane]));
 
   return (
-    <section
-      aria-labelledby="results-heading"
-      className={styles.resultsSection}
-    >
-      <div className={styles.resultsHeader}>
-        <div className={styles.resultsHeaderCopy}>
-          <h2 id="results-heading" className={styles.resultsHeading}>
-            {data.matched > 0
-              ? `${data.matched} of ${data.holdingCount} wallet ${plural(data.holdingCount, "token", "tokens")} matched in study`
-              : data.holdingCount === 0
-                ? "This wallet holds no SPL tokens"
-                : `0 of ${data.holdingCount} wallet ${plural(data.holdingCount, "token", "tokens")} matched in study`}
-          </h2>
-          {summary && <p className={styles.summary}>{summary}</p>}
-        </div>
-        <span className={`${styles.addressBadge} mono`}>
-          {formatAddress(data.address, 6, 6)}
-        </span>
+    <section aria-labelledby="results-heading" className={styles.results}>
+      <div className="container">
+        <h2 id="results-heading" className="num">
+          {ghosts.length === 0
+            ? "No ghost bridges in this wallet"
+            : `${ghosts.length} ghost ${plural(ghosts.length, "bridge", "bridges")}${
+                pricedGhosts.length > 0 ? `, worth ${formatValue(ghostValue)}` : ""
+              }`}
+        </h2>
+        <p className={`${styles.lead} num`}>
+          {data.matched} of the {data.holdingCount} {plural(data.holdingCount, "token", "tokens")} in{" "}
+          <code>{formatAddress(data.address, 6, 6)}</code> {plural(data.matched, "is", "are")} in the
+          study. {regimeSentence(data)}
+        </p>
       </div>
 
-      <dl className={styles.kpiStrip}>
-        <div className={styles.kpiCard}>
-          <dt className={styles.kpiLabel}>Matched study tokens</dt>
-          <dd className={`${styles.kpiValue} tabular`}>
-            {formatExactInt(data.matched)}
-          </dd>
-          <dd className={styles.kpiSub}>
-            {data.holdingCount === 0
-              ? "No non-zero SPL balances"
-              : `of ${formatExactInt(data.holdingCount)} non-zero wallet ${plural(data.holdingCount, "token", "tokens")}`}
-          </dd>
-        </div>
+      <div className={styles.strip}>
+        <PresenceStrip
+          thresholds={thresholds}
+          tokens={placed.map((t) => ({ ...t, lane: laneOf.get(t.id) ?? 0 }))}
+          peers={[]}
+          lanes={Math.max(1, lanes)}
+        />
+      </div>
 
-        <div
-          className={`${styles.kpiCard} ${ghostCount > 0 ? styles.kpiCardDanger : styles.kpiCardSafe}`}
-        >
-          <dt className={styles.kpiLabel}>Ghost bridge exposure</dt>
-          <dd
-            className={`${styles.kpiValue} tabular ${ghostCount > 0 ? styles.kpiDangerText : styles.kpiSafeText}`}
-          >
-            {ghostCount > 0
-              ? `${formatExactInt(ghostCount)} ${plural(ghostCount, "token", "tokens")}`
-              : "0 tokens"}
-          </dd>
-          <dd className={styles.kpiSub}>
-            {ghostCount > 0
-              ? ghostValueUsd !== null
-                ? `${formatValue(ghostValueUsd)} at snapshot prices`
-                : "No snapshot price available"
-              : "No matched tokens in ghost bridge regime"}
-          </dd>
-        </div>
-
-        <div className={styles.kpiCard}>
-          <dt className={styles.kpiLabel}>Tracked snapshot value</dt>
-          <dd className={`${styles.kpiValue} tabular`}>
-            {totalValueUsd === null ? "—" : formatValue(totalValueUsd)}
-          </dd>
-          <dd className={styles.kpiSub}>
-            {data.matched === 0
-              ? "No study tokens to price"
-              : unpricedCount > 0
-                ? `Snapshot prices (${unpricedCount} unpriced)`
-                : "Valued at study snapshot prices"}
-          </dd>
-        </div>
-      </dl>
-
-      {data.matched > 0 ? (
-        <>
-          <div className={styles.tableCard}>
-            <table className={styles.table}>
-              <caption className="sr-only">
-                Your tokens that are in the study, with how much of each
-                token&apos;s DEX liquidity is on Solana
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Token</th>
-                  <th scope="col">Status</th>
-                  <th scope="col" className={styles.num}>
-                    Solana liquidity share
-                  </th>
-                  <th scope="col" className={styles.num}>
-                    Balance
-                  </th>
-                  <th scope="col" className={styles.num}>
-                    Snapshot value
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.holdings.map((h) => {
-                  const barPct = shareBarPercent(h.solLiquidityShare);
-                  return (
-                    <tr key={h.id} className={styles.row}>
-                      <td className={styles.cellToken}>
-                        <Link
-                          href={`/token/${h.id}`}
-                          className={styles.tokenLink}
-                        >
-                          <TokenAvatar
-                            src={h.image}
-                            symbol={h.symbol}
-                            size={28}
-                          />
-                          <span className={styles.tokenIdentity}>
-                            <span className={styles.tokenSymbol}>
-                              {h.symbol}
-                            </span>
-                            <span className={styles.tokenName}>{h.name}</span>
-                          </span>
-                        </Link>
-                      </td>
-                      <td className={styles.cellRegime}>
-                        <div className={styles.statusStack}>
-                          <RegimeBadge regime={h.regime} />
-                          <span className={styles.bridge}>{h.bridge}</span>
-                        </div>
-                      </td>
-                      <td className={`${styles.num} ${styles.cellShare}`}>
-                        <div className={styles.shareMeter}>
-                          <span
-                            className={styles.shareTrack}
-                            aria-hidden="true"
-                          >
-                            <span
-                              className={styles.shareFill}
-                              data-regime={h.regime}
-                              style={{ width: `${barPct}%` }}
-                            />
-                          </span>
-                          <span className={`${styles.sharePct} mono tabular`}>
-                            {formatShare(h.solLiquidityShare)}
-                          </span>
-                        </div>
-                      </td>
-                      <td className={`${styles.num} ${styles.cellAmount}`}>
-                        <span className={styles.mobileLabel}>Balance</span>
-                        <span className="mono tabular">
-                          {formatAmount(h.amount)}
-                        </span>
-                      </td>
-                      <td className={`${styles.num} ${styles.cellValue}`}>
-                        <span className={styles.mobileLabel}>
-                          Snapshot value
-                        </span>
-                        {h.valueUsd === null ? (
-                          <span className={styles.muted}>No price</span>
-                        ) : (
-                          <span className="mono tabular">
-                            {formatValue(h.valueUsd)}
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <p className={styles.definition}>
-            Ghost bridge: {formatRegimeRule("ghost-bridge", thresholds)} Moved
-            in: {formatRegimeRule("moved-in", thresholds)} Outpost:{" "}
-            {formatRegimeRule("outpost", thresholds)} These labels are
-            ChainGravity&apos;s own definitions, not CoinGecko fields. Values
-            use the snapshot price, not a live quote.
+      <div className="container">
+        <table className={`${styles.table} num`}>
+          <caption className="sr-only">Tokens in this wallet that are in the study</caption>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Verdict</th>
+              <th scope="col">Liquidity share</th>
+              <th scope="col">Balance</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.holdings.map((h) => (
+              <tr key={h.id}>
+                <th scope="row">
+                  <Link href={`/token/${h.id}`} className={styles.token}>
+                    <TokenLogo id={h.id} symbol={h.symbol} size={36} />
+                    <span>
+                      <strong>{h.symbol}</strong>
+                      <small>{h.name}</small>
+                    </span>
+                  </Link>
+                </th>
+                <td>
+                  <RegimeLabel regime={h.regime} />
+                  <small>{h.bridge}</small>
+                </td>
+                <td className={styles.share}>
+                  {formatShare(h.solLiquidityShare)}
+                  <ShareBar share={h.solLiquidityShare} />
+                </td>
+                <td>{formatAmount(h.amount)}</td>
+                <td>{h.valueUsd === null ? "No price" : formatValue(h.valueUsd)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className={styles.foot}>
+          <p className="num">
+            Balances read {formatUtcDateTime(data.checkedAt)}
+            {data.slot !== null && `, slot ${data.slot.toLocaleString("en-US")}`}. Verdicts and prices
+            are from {formatUtcDateTime(data.snapshotGeneratedAt)}, not live quotes.
           </p>
-        </>
-      ) : (
-        <div className={styles.emptyCard}>
-          <p className={styles.emptyTitle}>
-            {data.holdingCount === 0
-              ? "No token accounts with a positive balance were found."
-              : "None of this wallet's tokens are in the current study."}
-          </p>
-          <p className={styles.emptyBody}>
-            The active snapshot tracks {formatExactInt(studySize)} multi-chain
-            tokens with verified Solana mints.{" "}
-            <Link href="/">Browse the full token index</Link> or paste another
-            Solana address above.
-          </p>
+          <Attribution kind="both" />
         </div>
-      )}
-
-      <div className={styles.provenanceBox}>
-        <p className={styles.provenance}>
-          Balances read from Solana mainnet at slot{" "}
-          <span className="mono tabular">
-            {data.slot === null ? "unknown" : data.slot.toLocaleString("en-US")}
-          </span>{" "}
-          on{" "}
-          <span className="mono">{formatUtcDateTime(data.checkedAt)}</span>.
-          Regimes and snapshot prices are from{" "}
-          <span className="mono">
-            {formatUtcDateTime(data.snapshotGeneratedAt)}
-          </span>
-          .
-        </p>
-        <Attribution kind="both" />
       </div>
     </section>
   );

@@ -104,6 +104,22 @@ export function formatGroup(group: Group): string {
   }
 }
 
+/** The same group as a plural noun, for running text. */
+export function formatGroupNoun(group: Group): string {
+  switch (group) {
+    case "crypto":
+      return "crypto tokens";
+    case "stablecoin":
+      return "stablecoins";
+    case "tokenized-asset":
+      return "tokenized assets";
+    case "liquid-staking":
+      return "liquid staking tokens";
+    case "wrapped":
+      return "wrapped coins";
+  }
+}
+
 export function formatRegime(regime: Regime): string {
   switch (regime) {
     case "ghost-bridge":
@@ -116,6 +132,23 @@ export function formatRegime(regime: Regime): string {
       return "Solana-native";
     case "insufficient-data":
       return "Insufficient data";
+  }
+}
+
+/** "17 ghost bridges", "1 outpost", "18 moved in". */
+export function formatRegimeCount(regime: Regime, count: number): string {
+  const one = count === 1;
+  switch (regime) {
+    case "ghost-bridge":
+      return `${count} ghost ${one ? "bridge" : "bridges"}`;
+    case "outpost":
+      return `${count} ${one ? "outpost" : "outposts"}`;
+    case "moved-in":
+      return `${count} moved in`;
+    case "solana-native":
+      return `${count} started on Solana`;
+    case "insufficient-data":
+      return `${count} without enough data`;
   }
 }
 
@@ -192,6 +225,7 @@ export function formatSignedPct(value: number | null | undefined): string {
     return "—";
   }
   const pct = value * 100;
+  if (Math.abs(pct) < 0.05) return "0.0%";
   const sign = pct > 0 ? "+" : "";
   if (Math.abs(pct) >= 100) return `${sign}${Math.round(pct)}%`;
   return `${sign}${pct.toFixed(1)}%`;

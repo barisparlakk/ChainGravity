@@ -7,12 +7,11 @@ import {
   type ParsedTransactionResult,
 } from "@/lib/anchor/verify";
 import type { TokenReport } from "@/lib/types";
-import styles from "./AnchorPanel.module.css";
+import styles from "./AnchorCheck.module.css";
 
 interface AnchorCheckProps {
   report: TokenReport;
   signature: string;
-  recordedHash: string;
 }
 
 type CheckState =
@@ -58,11 +57,7 @@ async function fetchTransaction(
   return body.result ?? null;
 }
 
-export function AnchorCheck({
-  report,
-  signature,
-  recordedHash,
-}: AnchorCheckProps) {
+export function AnchorCheck({ report, signature }: AnchorCheckProps) {
   const [state, setState] = useState<CheckState>({ status: "idle" });
 
   async function run() {
@@ -105,70 +100,33 @@ export function AnchorCheck({
   const busy = state.status === "checking";
 
   return (
-    <div className={styles.check}>
-      <button
-        type="button"
-        className={styles.checkButton}
-        onClick={run}
-        disabled={busy}
-      >
+    <>
+      <button type="button" className="button" onClick={run} disabled={busy}>
         {busy ? "Verifying on devnet…" : "Verify on devnet"}
       </button>
-      <p className={styles.checkHelp}>
-        Reads the devnet transaction directly from your browser and recomputes
-        the report hash locally. No wallet needed.
-      </p>
-
       <div className={styles.result} role="status" aria-live="polite">
         {state.status === "match" && (
-          <div className={styles.resultMatch}>
-            <div className={styles.resultBadgeRow}>
-              <span className={styles.matchBadge}>Hash verified</span>
-              <span className={`${styles.resultSlot} tabular`}>
-                Slot {state.slot.toLocaleString("en-US")}
-              </span>
-            </div>
-            <p className={styles.resultDetail}>
-              Recomputed locally and matched against Solana devnet:{" "}
-              <code className={styles.inlineHash}>{recordedHash}</code>
-            </p>
-          </div>
+          <p>
+            <strong className={styles.match}>Hash verified.</strong> Your browser recomputed the hash
+            from this report and it equals the one in slot {state.slot.toLocaleString("en-US")}.
+          </p>
         )}
         {state.status === "mismatch" && (
-          <div className={styles.resultMismatch}>
-            <div className={styles.resultBadgeRow}>
-              <span className={styles.mismatchBadge}>Hash mismatch</span>
-              <span className={`${styles.resultSlot} tabular`}>
-                Slot {state.slot.toLocaleString("en-US")}
-              </span>
-            </div>
-            <p className={styles.resultDetail}>
-              The report on this page does not match the hash recorded on chain.
+          <>
+            <p>
+              <strong className={styles.mismatch}>Hash mismatch.</strong> This report is not the one
+              recorded in slot {state.slot.toLocaleString("en-US")}.
             </p>
-            <dl className={styles.mismatchList}>
-              <div>
-                <dt>Recorded on chain</dt>
-                <dd>
-                  <code className={styles.inlineHash}>
-                    {state.recordedHash}
-                  </code>
-                </dd>
-              </div>
-              <div>
-                <dt>Computed from this page</dt>
-                <dd>
-                  <code className={styles.inlineHash}>{state.localHash}</code>
-                </dd>
-              </div>
-            </dl>
-          </div>
+            <p>
+              On chain: <code>{state.recordedHash}</code>
+            </p>
+            <p>
+              This page: <code>{state.localHash}</code>
+            </p>
+          </>
         )}
-        {state.status === "problem" && (
-          <div className={styles.resultProblemBox}>
-            <p className={styles.resultProblem}>{state.message}</p>
-          </div>
-        )}
+        {state.status === "problem" && <p className={styles.mismatch}>{state.message}</p>}
       </div>
-    </div>
+    </>
   );
 }

@@ -1,0 +1,90 @@
+.strip {
+  overflow-x: clip;
+}
+
+.plot {
+  --row: 92px;
+  position: relative;
+  height: calc(var(--lanes) * var(--row) + 92px);
+}
+
+.zone {
+  position: absolute;
+  inset-block: 0;
+}
+
+.zone[data-regime="ghost-bridge"] {
+  background: var(--ghost);
+}
+
+.zone[data-regime="outpost"] {
+  background: var(--outpost);
+}
+
+.zone[data-regime="moved-in"] {
+  background: var(--home);
+}
+
+.name {
+  position: absolute;
+  top: 0.85rem;
+  padding-left: 1rem;
+  line-height: 1.25;
+}
+
+.name[data-first] {
+  padding-left: 0;
+}
+
+.name strong {
+  font-weight: 650;
+  font-stretch: var(--wide);
+}
+
+.name span {
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.peer {
+  position: absolute;
+  bottom: 9px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: rgb(18 22 27 / 0.28);
+}
+
+.token {
+  position: absolute;
+  bottom: calc(var(--lane) * var(--row) + 26px);
+  left: clamp(calc(var(--from) + 34px), var(--x), calc(var(--to) - 34px));
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  translate: -50% 0;
+}
+
+.value {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.logo {
+  box-shadow: 0 0 0 3px #fff;
+}
+
+@media (max-width: 720px) {
+  .name {
+    padding-left: 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .name strong,
+  .name span {
+    display: block;
+    font-size: inherit;
+  }
+}

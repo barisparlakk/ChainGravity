@@ -1,169 +1,98 @@
 import Link from "next/link";
 import { getIndex } from "@/lib/data";
 import {
+  formatExactInt,
+  formatShare,
+  formatSignedPct,
   formatThresholdPct,
   formatUtcDateTime,
 } from "@/lib/format";
-import { HomeExplorer } from "@/components/HomeExplorer";
+import { Explorer } from "@/components/Explorer";
 import { toHomeRow } from "@/components/home-rows";
 import styles from "./page.module.css";
-
-function computeMedian(values: number[]): number {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 1
-    ? sorted[mid]
-    : (sorted[mid - 1] + sorted[mid]) / 2;
-}
 
 export default async function HomePage() {
   const index = await getIndex();
   const { headline, generatedAt, thresholds, tokens } = index;
+  const n = headline.numbers;
+  const ghostCutoff = formatThresholdPct(thresholds.ghostMaxShare);
 
-  const rows = tokens.map(toHomeRow);
+  const largestGhost = tokens
+    .filter((t) => t.group === "crypto" && t.regime === "ghost-bridge")
+    .sort((a, b) => (b.marketCapUsd ?? 0) - (a.marketCapUsd ?? 0))[0];
 
-  const cryptoExpansions = tokens.filter(
-    (t) =>
-      t.group === "crypto" &&
-      t.regime !== "solana-native" &&
-      t.regime !== "insufficient-data"
+  const wraps = tokens.filter((t) => t.mint && !t.mint.error && t.mint.bridge.kind === "wormhole-portal");
+  const matches = wraps.filter(
+    (t) => t.mint?.bridge.kind === "wormhole-portal" && t.mint.bridge.matchesCoingecko === true
   );
-
-  const studied =
-    typeof headline.numbers.studied === "number"
-      ? headline.numbers.studied
-      : typeof headline.numbers.totalScoped === "number"
-        ? headline.numbers.totalScoped
-        : cryptoExpansions.length;
-
-  const ghostCount =
-    typeof headline.numbers.ghostAt2pct === "number"
-      ? headline.numbers.ghostAt2pct
-      : cryptoExpansions.filter((t) => t.regime === "ghost-bridge").length;
-
-  const movedInCount =
-    typeof headline.numbers.movedIn === "number"
-      ? headline.numbers.movedIn
-      : cryptoExpansions.filter((t) => t.regime === "moved-in").length;
-
-  const ghost1 =
-    typeof headline.numbers.ghostAt1pct === "number"
-      ? headline.numbers.ghostAt1pct
-      : null;
-  const ghost5 =
-    typeof headline.numbers.ghostAt5pct === "number"
-      ? headline.numbers.ghostAt5pct
-      : null;
-
-  const medianSharePct =
-    typeof headline.numbers.medianSolLiquiditySharePct === "number"
-      ? headline.numbers.medianSolLiquiditySharePct
-      : computeMedian(
-          cryptoExpansions
-            .map((t) => t.metrics.solLiquidityShare)
-            .filter((v): v is number => typeof v === "number" && Number.isFinite(v))
-        ) * 100;
-
-  const ghostShareOfStudiedPct =
-    studied > 0 ? ((ghostCount / studied) * 100).toFixed(1) : "0.0";
-
-  const wormholeWraps = tokens.filter(
-    (t) => t.mint && !t.mint.error && t.mint.bridge.kind === "wormhole-portal"
+  const mismatches = wraps.filter(
+    (t) => t.mint?.bridge.kind === "wormhole-portal" && t.mint.bridge.matchesCoingecko === false
   );
-  const wormholeCheckedCount = wormholeWraps.length;
-  const wormholeMatchedCount = wormholeWraps.filter(
-    (t) =>
-      t.mint &&
-      !t.mint.error &&
-      t.mint.bridge.kind === "wormhole-portal" &&
-      t.mint.bridge.matchesCoingecko === true
-  ).length;
-
-  const ghostCutoffLabel = formatThresholdPct(thresholds.ghostMaxShare);
-  const movedInCutoffLabel = formatThresholdPct(thresholds.movedInMinShare);
 
   return (
-    <div className={styles.page}>
-      <section className={`container ${styles.headerSection}`} aria-labelledby="page-title">
-        <div className={styles.headerRow}>
-          <div className={styles.titleBlock}>
-            <h1 id="page-title" className={`${styles.title} tabular`}>
-              <span className={styles.titleCount}>{ghostCount}</span> of {studied} tokens that
-              expanded to Solana are ghost bridges
-            </h1>
-            <p className={`${styles.subtitle} tabular`}>
-              A ghost bridge is a token where Solana holds under {ghostCutoffLabel} of both its
-              DEX liquidity and its 24h DEX volume. The median token keeps{" "}
-              {medianSharePct.toFixed(1)}% of its liquidity on Solana.
+    <>
+      <div className={`container ${styles.hero}`}>
+        <h1 className="num">
+          <span>{n.studied} tokens expanded to Solana.</span>{" "}
+          <span>{n.ghostAt2pct} are barely there.</span>
+        </h1>
+        <div className={styles.intro}>
+          <p className="num">
+            We call those {n.ghostAt2pct} ghost bridges: Solana holds under {ghostCutoff} of their
+            DEX liquidity and under {ghostCutoff} of their trading. The typical token keeps{" "}
+            {n.medianSolLiquiditySharePct.toFixed(1)}% of its liquidity on Solana.
+          </p>
+          <p className={`${styles.date} num`}>Measured {formatUtcDateTime(generatedAt)}</p>
+        </div>
+      </div>
+
+      <Explorer
+        rows={tokens.map(toHomeRow)}
+        thresholds={{
+          ghostMaxShare: thresholds.ghostMaxShare,
+          movedInMinShare: thresholds.movedInMinShare,
+          fadingHolderDrop: thresholds.fadingHolderDrop,
+        }}
+      >
+        <section className={`container ${styles.findings} num`} aria-label="What stands out">
+          {largestGhost && (
+            <div>
+              <h2>Holders can arrive without liquidity</h2>
+              <p>
+                <Link href={`/token/${largestGhost.id}`}>{largestGhost.name}</Link> is the largest
+                ghost bridge. It has {formatExactInt(largestGhost.solana.holders?.latest)} holders on
+                Solana, {formatSignedPct(largestGhost.metrics.solHolderGrowth90d)} in 90 days, but
+                only {formatShare(largestGhost.metrics.solLiquidityShare)} of its DEX liquidity.
+              </p>
+            </div>
+          )}
+          <div>
+            <h2>The {ghostCutoff} line is our choice</h2>
+            <p>
+              Draw it at 1% and {n.ghostAt1pct} of {n.studied} tokens are ghost bridges. Draw it at
+              5% and {n.ghostAt5pct} are. <Link href="/methods">How it works</Link> lists every rule
+              and limit.
             </p>
           </div>
-
-          <div className={styles.metaChips}>
-            <span className={`${styles.snapshotChip} mono tabular`}>
-              Snapshot: {formatUtcDateTime(generatedAt)}
-            </span>
-            <Link href="/methods" className={`${styles.anchorChip} tabular`}>
-              <span className={styles.anchorDot} aria-hidden="true" />
-              <span>{tokens.length} tokens · Devnet anchored</span>
-            </Link>
+          <div>
+            <h2>
+              {mismatches.length === 1
+                ? "One Wormhole token points elsewhere"
+                : `${matches.length} of ${wraps.length} Wormhole tokens check out`}
+            </h2>
+            <p>
+              We read each Solana mint&apos;s Wormhole record. {matches.length} of {wraps.length}{" "}
+              name the same original contract as CoinGecko.
+              {mismatches.map((t) => (
+                <span key={t.id}>
+                  {" "}
+                  <Link href={`/token/${t.id}`}>{t.name}</Link> names a different one.
+                </span>
+              ))}
+            </p>
           </div>
-        </div>
-
-        <div className={styles.kpiGrid} aria-label="Snapshot summary metrics">
-          <div className={styles.kpiCard}>
-            <span className={styles.kpiLabel}>Ghost bridges</span>
-            <span className={`${styles.kpiValue} mono tabular`}>
-              <span className={styles.kpiGhost}>{ghostCount}</span>
-              <span className={styles.kpiDenom}> / {studied}</span>
-            </span>
-            <span className={`${styles.kpiSub} tabular`}>
-              {ghost1 !== null && ghost5 !== null
-                ? `${ghost1} at a 1% cutoff · ${ghost5} at 5%`
-                : `${ghostShareOfStudiedPct}% of crypto expansions`}
-            </span>
-          </div>
-
-          <div className={styles.kpiCard}>
-            <span className={styles.kpiLabel}>Moved in</span>
-            <span className={`${styles.kpiValue} mono tabular`}>
-              <span className={styles.kpiMovedIn}>{movedInCount}</span>
-              <span className={styles.kpiDenom}> / {studied}</span>
-            </span>
-            <span className={`${styles.kpiSub} tabular`}>
-              {movedInCutoffLabel}+ of liquidity or volume
-            </span>
-          </div>
-
-          <div className={styles.kpiCard}>
-            <span className={styles.kpiLabel}>Median Solana share</span>
-            <span className={`${styles.kpiValue} mono tabular`}>
-              {medianSharePct.toFixed(1)}%
-            </span>
-            <span className={`${styles.kpiSub} tabular`}>
-              of a token&apos;s DEX liquidity
-            </span>
-          </div>
-
-          <div className={styles.kpiCard}>
-            <span className={styles.kpiLabel}>Wormhole wraps checked</span>
-            <span className={`${styles.kpiValue} mono tabular`}>
-              <span>{wormholeMatchedCount}</span>
-              <span className={styles.kpiDenom}> / {wormholeCheckedCount}</span>
-            </span>
-            <span className={`${styles.kpiSub} tabular`}>
-              match CoinGecko&apos;s contract
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <HomeExplorer
-        rows={rows}
-        ghostMaxShare={thresholds.ghostMaxShare}
-        movedInMinShare={thresholds.movedInMinShare}
-        fadingHolderDrop={thresholds.fadingHolderDrop}
-      />
-    </div>
+        </section>
+      </Explorer>
+    </>
   );
 }

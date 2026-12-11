@@ -5,30 +5,22 @@ import { getSiteUrl } from "@/lib/format";
 import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
-const inter = localFont({
-  src: "./fonts/Inter-latin.woff2",
+const archivo = localFont({
+  src: "./fonts/Archivo-latin.woff2",
   weight: "100 900",
-  variable: "--font-sans",
+  variable: "--font-archivo",
   display: "swap",
-});
-
-const jetbrainsMono = localFont({
-  src: "./fonts/JetBrainsMono-latin.woff2",
-  weight: "100 800",
-  variable: "--font-mono",
-  display: "swap",
-  adjustFontFallback: false,
-  fallback: ["ui-monospace", "Menlo", "monospace"],
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "ChainGravity — Solana Cross-Chain Liquidity & Bridge Observatory",
+    default: "ChainGravity: which tokens really moved to Solana?",
     template: "%s | ChainGravity",
   },
   description:
-    "Track whether multi-chain tokens on Solana carry real DEX liquidity, volume, and holders, or sit as ghost bridges.",
+    "When a token expands to Solana, do its liquidity, trading and holders follow? ChainGravity measures it, token by token.",
   openGraph: {
     siteName: "ChainGravity",
     type: "website",
@@ -51,7 +43,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body>
         <SiteShell showFixtureBanner={fixture}>{children}</SiteShell>
       </body>

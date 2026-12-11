@@ -1,0 +1,291 @@
+.field {
+  overflow-x: clip;
+}
+
+/* ---- Desktop: one axis, logos piled on it ---- */
+
+.desktop {
+  display: none;
+}
+
+.zone {
+  position: absolute;
+  inset-block: 0;
+}
+
+.zone[data-regime="ghost-bridge"],
+.mobileZone[data-regime="ghost-bridge"] {
+  background: var(--ghost);
+}
+
+.zone[data-regime="outpost"],
+.mobileZone[data-regime="outpost"] {
+  background: var(--outpost);
+}
+
+.zone[data-regime="moved-in"],
+.mobileZone[data-regime="moved-in"] {
+  background: var(--home);
+}
+
+.zoneCount {
+  font-size: 1.5rem;
+  font-weight: 650;
+  font-stretch: var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.zoneRange {
+  font-size: 0.9375rem;
+}
+
+.logo {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.ticker {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 0.6875rem;
+  font-weight: 550;
+  font-stretch: 78%;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+[data-regime="ghost-bridge"] .logo {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+[data-regime="ghost-bridge"] a:hover .logo,
+[data-regime="ghost-bridge"] a:focus-visible .logo {
+  filter: none;
+  opacity: 1;
+}
+
+@media (min-width: 1040px) {
+  .desktop {
+    display: block;
+  }
+
+  .mobile {
+    display: none;
+  }
+}
+
+.plot {
+  --row: 61px;
+  position: relative;
+  height: calc(var(--lanes) * var(--row) + 100px);
+}
+
+.zoneHead {
+  position: absolute;
+  top: 1.1rem;
+  padding-left: 1rem;
+}
+
+.pile {
+  position: absolute;
+  inset: 0;
+}
+
+.token {
+  position: absolute;
+  bottom: calc(var(--lane) * var(--row) + 8px);
+  width: 4.19%;
+  translate: -50% 0;
+}
+
+.token a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.token .logo {
+  transition: scale 140ms ease-out;
+}
+
+.token a:hover .logo,
+.token a:focus-visible .logo {
+  scale: 1.14;
+}
+
+.token a:focus-visible {
+  outline-offset: 4px;
+}
+
+.tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc((var(--lane) + 1) * var(--row) + 10px);
+  width: 264px;
+  padding: 0.8rem 0.95rem;
+  translate: -50% 0;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 10px;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.tip[data-edge="start"] {
+  translate: -24px 0;
+}
+
+.tip[data-edge="end"] {
+  translate: calc(-100% + 24px) 0;
+}
+
+.tip strong {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.tip dl {
+  margin-top: 0.3rem;
+}
+
+.tip dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tip dt {
+  color: #c4cad2;
+}
+
+.tip dd {
+  font-weight: 600;
+}
+
+.axis {
+  position: relative;
+  height: 2.1rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.axis span {
+  position: absolute;
+  top: 0;
+  padding-top: 0.6rem;
+  translate: -50% 0;
+}
+
+.axis span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 6px;
+  border-left: 1px solid var(--ink-3);
+}
+
+.axis span[data-cutoff] {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.axis span[data-cutoff]::before {
+  height: 9px;
+  border-left: 2px solid var(--ink);
+  margin-left: -1px;
+}
+
+.axis span[data-edge="start"] {
+  translate: 0 0;
+}
+
+.axis span[data-edge="start"]::before {
+  left: 0;
+}
+
+.axis span[data-edge="end"] {
+  translate: -100% 0;
+}
+
+.axis span[data-edge="end"]::before {
+  left: 100%;
+}
+
+.pileNote {
+  display: none;
+}
+
+@media (min-width: 1040px) {
+  .pileNote {
+    display: inline;
+  }
+}
+
+.note {
+  max-width: 78ch;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+/* ---- Narrow screens: the same three zones, stacked ---- */
+
+.mobileZone {
+  padding: 1rem var(--gutter) 1.25rem;
+}
+
+.mobileTokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 0.75rem 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.mobileTokens a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
+/* ---- Key ---- */
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.key > div {
+  padding: 1.15rem 1.25rem 1.35rem;
+}
+
+.key > div[data-regime="ghost-bridge"] {
+  background: var(--ghost);
+}
+
+.key > div[data-regime="outpost"] {
+  background: var(--outpost);
+}
+
+.key > div[data-regime="moved-in"] {
+  background: var(--home);
+}
+
+.key dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+  font-stretch: var(--wide);
+}
+
+.key > div[data-regime="moved-in"] dt svg circle {
+  fill: var(--ink);
+}

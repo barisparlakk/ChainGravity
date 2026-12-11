@@ -1,0 +1,22 @@
+.track {
+  display: block;
+  width: 100%;
+  height: 8px;
+  background: var(--ghost);
+}
+
+.fill {
+  display: block;
+  width: var(--pct);
+  height: 100%;
+  background: #8c95a1;
+}
+
+.fill[data-solana] {
+  background: var(--home);
+}
+
+/* A share that rounds to nothing still gets a visible sliver. */
+.fill[data-sliver] {
+  min-width: 2px;
+}

@@ -20,13 +20,12 @@ export function Attribution({ kind, className }: AttributionProps) {
           rel="noopener noreferrer"
           className={styles.link}
         >
-          <span className={styles.label}>On-chain data powered by</span>
+          <span>On-chain data powered by</span>
           <img
-            src="/brand/GT-Lockup-1.svg"
+            src="/brand/GT-Lockup.svg"
             alt="GeckoTerminal"
             width={105}
             height={20}
-            className={styles.logoGt}
           />
         </a>
       )}
@@ -38,13 +37,12 @@ export function Attribution({ kind, className }: AttributionProps) {
           rel="noopener noreferrer"
           className={styles.link}
         >
-          <span className={styles.label}>Data powered by</span>
+          <span>Data powered by</span>
           <img
-            src="/brand/CG-Lockup.svg"
+            src="/brand/CG-Lockup-2.svg"
             alt="CoinGecko"
             width={91}
             height={20}
-            className={styles.logoCg}
           />
         </a>
       )}

@@ -1,0 +1,101 @@
+.chart {
+  --axis: 3.1rem;
+  --stroke: #7a8491;
+}
+
+.chart[data-solana] {
+  --stroke: #0c9c69;
+}
+
+.plot {
+  position: relative;
+  margin-left: var(--axis);
+  touch-action: pan-y;
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plot polyline {
+  fill: none;
+  stroke: var(--stroke);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tick,
+.reference {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--line);
+}
+
+.tick span,
+.reference span {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.55rem);
+  translate: 0 -50%;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+.reference {
+  z-index: 1;
+  border-top: 1px dashed var(--ink);
+}
+
+.reference span {
+  top: auto;
+  bottom: 3px;
+  right: 0;
+  translate: none;
+  color: var(--ink);
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--stroke);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.readout {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  padding: 0.3rem 0.55rem;
+  translate: 12px -120%;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #d5dae0;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.readout[data-flip] {
+  translate: calc(-100% - 12px) -120%;
+}
+
+.readout strong {
+  color: #fff;
+}
+
+.dates {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.6rem 0 0 var(--axis);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
