@@ -8,18 +8,18 @@ ChainGravity measures that for 146 multi-chain tokens. It sets each token's Sola
 
 **Current snapshot (10 Dec 2026, 08:37 UTC).** Of 60 crypto tokens that expanded to Solana from another chain, 17 are ghost bridges: Solana holds under 2% of their DEX liquidity and of their trading. The median token keeps 11.6% of its liquidity on Solana. The cut-off matters, so the site gives the count at three of them: 11 at 1%, 17 at 2%, 22 at 5%.
 
-![Overview: headline finding, summary tiles and every token plotted by Solana's share of its DEX liquidity](docs/screenshots/overview.png)
+![Overview: every token's logo placed by how much of it is on Solana, from ghost bridges on the left to tokens that moved in on the right](docs/screenshots/overview.png)
 
 ## What's in the app
 
-- **Overview** (`/`). The headline finding, a chart placing every token by Solana's share of its DEX liquidity, ranked views of the biggest ghost bridges and the biggest tokens that moved in, and a sortable table of every token with search, filters by group (crypto, stablecoin, tokenized asset, liquid staking, wrapped) and CSV export.
-- **Token reports** (`/token/[id]`). Each token gets a page showing where its liquidity, volume and holders sit across chains, Solana's holder history set beside up to three other chains, and 30-day volume share. Each report also covers origin evidence, Wormhole verification, the list of upstream requests behind it, and a "Verify on devnet" button for the devnet fingerprint. Every report also has a share card (Open Graph image).
-- **Your wallet** (`/holdings`). Paste a Solana wallet address, or connect a wallet (read only, nothing is signed). It lists which of your SPL tokens are in the study and where each one stands.
-- **Methodology** (`/methods`). Explains the universe rule, every threshold, the formulas, what is excluded and why, and known limits.
+- **Tokens** (`/`). Every token's logo on one axis, placed by Solana's share of its DEX liquidity or 24h volume, whichever is higher. The verdicts use the same cutoffs on the same two shares. Switch between crypto, stablecoins, tokenized assets, wrapped coins and liquid staking. Below it is a sortable table with filters and CSV export. Press `/` on any page to find a token.
+- **Token reports** (`/token/[id]`). Each page answers "Did this token move to Solana?", then shows its liquidity, volume and holders chain by chain, Solana's holder history next to up to three other chains, and Solana's daily share of trading. Each report also covers origin evidence, Wormhole verification, the list of upstream requests behind it, and a "Verify on devnet" button for the devnet fingerprint. Every report also has a share card (Open Graph image).
+- **Check a wallet** (`/holdings`). Paste a Solana address, or connect a wallet (read only, nothing is signed). It shows which of its SPL tokens are ghost bridges and what they are worth.
+- **How it works** (`/methods`). Which tokens are in the study, every cutoff, what each number means, what was left out and why, and the known limits.
 
-| Token report | Your wallet | 375px |
+| Token report | Check a wallet | 375px |
 | --- | --- | --- |
-| ![LINK report: liquidity, volume and holders split across 20 chains](docs/screenshots/token-link.png) | ![Holdings check for a wallet holding LINK and USDC](docs/screenshots/your-wallet.png) | ![Overview on a phone](docs/screenshots/mobile.png) |
+| ![LINK report: the verdict, its place on the axis and its liquidity chain by chain](docs/screenshots/token-link.png) | ![Wallet check for a wallet holding LINK and USDC](docs/screenshots/your-wallet.png) | ![Overview on a phone](docs/screenshots/mobile.png) |
 
 ## How regimes are assigned
 
@@ -77,6 +77,7 @@ The repo ships with a complete snapshot in `data/snapshot/`, so the site runs wi
 | --- | --- |
 | `npm run dev` | Development server |
 | `npm run pipeline` | Take a new snapshot (needs `COINGECKO_API_KEY`; takes a few minutes) |
+| `npm run logos` | Save logos for any new tokens to `public/logos`, so the site never loads images from another host |
 | `npx tsx --env-file=.env scripts/anchor/run.ts` | Write fingerprints for new reports to devnet. On first run it creates a devnet keypair in `.env` and prints the address to fund at [faucet.solana.com](https://faucet.solana.com). Reports already anchored are skipped. |
 | `npm test` | Unit tests for metrics, regimes, origin, holders, hashing, memo packing |
 | `npm run typecheck` / `npm run lint` | Static checks |
@@ -97,7 +98,8 @@ If your network blocks CoinGecko or Solana RPC, Node 24 can route through an HTT
 
 ```
 app/                 Next.js App Router pages, OG images, holdings API route
-components/          UI (liquidity chart, token table, chain bars, anchor check, holdings)
+components/          UI (presence axis, token table, charts, search, anchor check, wallet check)
+lib/presence.ts      The presence axis: its scale, and how logos stack on it
 lib/pipeline/        Snapshot pipeline: CoinGecko client, metrics, regimes, origin, grouping, hashing
 lib/solana/          Mainnet RPC client, Wormhole metadata decoding
 lib/anchor/          Canonical JSON, memo format, in-browser verification
@@ -115,4 +117,4 @@ data/anchors.json    Devnet transaction for each report fingerprint
 
 ---
 
-Data powered by [CoinGecko](https://www.coingecko.com/en/api?utm_source=chaingravity&utm_medium=referral). On-chain data powered by [GeckoTerminal](https://www.geckoterminal.com/?utm_source=chaingravity&utm_medium=referral). ChainGravity is an independent project and is not affiliated with CoinGecko, Wormhole or the Solana Foundation.
+Data powered by [CoinGecko](https://www.coingecko.com/en/api?utm_source=chaingravity&utm_medium=referral). On-chain data powered by [GeckoTerminal](https://www.geckoterminal.com/?utm_source=chaingravity&utm_medium=referral). Token logos belong to their projects. The interface is set in [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License). ChainGravity is an independent project and is not affiliated with CoinGecko, Wormhole or the Solana Foundation.
